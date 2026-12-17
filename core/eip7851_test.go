@@ -405,7 +405,7 @@ func TestEIP7851FrameTx(t *testing.T) {
 		{"zero delegate", nil, slices.Concat(selector, common.Address{}.Bytes()), false, nil, reverted, false},
 	} {
 		frames := []types.Frame{
-			prefixVerifyFrame(),
+			frameTestVerify(),
 			{Mode: types.ModeSender, Target: tc.target, GasLimits: limits, Value: new(uint256.Int), Data: tc.data},
 			{Mode: types.ModeSender, Target: tc.target, GasLimits: limits, Value: new(uint256.Int)},
 		}
@@ -414,8 +414,8 @@ func TestEIP7851FrameTx(t *testing.T) {
 			frames[2].GasLimits = types.Limits{Execution: 100} // Force rollback.
 		}
 		sdb := mkState(alloc)
-		evm := prefixTestEVM(sdb, 5, 0)
-		result, err := ApplyMessage(evm, prefixTestMessage(t, evm, prefixTestTx(t, frames, 10, 2)), nil)
+		evm := frameTestEVM(sdb, 5, 0)
+		result, err := ApplyMessage(evm, frameTestMessage(t, evm, frameTestTx(t, frames, 10, 2)), nil)
 		if err != nil {
 			t.Fatalf("%s: %v", tc.name, err)
 		}

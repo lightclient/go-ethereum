@@ -23,68 +23,13 @@ import (
 	"testing"
 
 	"github.com/ethereum/go-ethereum/common"
-	"github.com/ethereum/go-ethereum/core/state"
 	"github.com/ethereum/go-ethereum/core/tracing"
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/core/vm"
 	"github.com/ethereum/go-ethereum/core/vm/program"
-	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/ethereum/go-ethereum/params"
 	"github.com/holiman/uint256"
 )
-
-func prefixTestEVM(sdb *state.StateDB, baseFee int64, timestamp uint64) *vm.EVM {
-	config := *cfg8037
-	config.BogotaTime = new(uint64)
-	ctx := amsterdamCoreEVM(sdb).Context
-	ctx.BaseFee, ctx.Time = big.NewInt(baseFee), timestamp
-	ctx.Coinbase = common.HexToAddress("0xc01b")
-	return vm.NewEVM(ctx, sdb, &config, vm.Config{})
-}
-
-// prefixTestTx prepends the sender's signature proof. The signature hash
-// commits to the proof length, so allocate the full frame before signing.
-func prefixTestTx(t *testing.T, frames []types.Frame, feeCap, tip uint64) *types.Transaction {
-	t.Helper()
-	data := make([]byte, params.FrameTxClaimLength+65)
-	copy(data[common.HashLength-common.AddressLength:], senderAddr[:])
-	proof := types.Frame{
-		Mode: types.ModeProof, Target: &params.Secp256k1VerifierAddress,
-		GasLimits: types.Limits{Execution: params.WarmAccountAccessAmsterdam + params.Secp256k1VerifierGas},
-		Value:     new(uint256.Int), Data: data,
-	}
-	ftx := &types.FrameTx{
-		ChainID: uint256.MustFromBig(cfg8037.ChainID), Sender: senderAddr,
-		Frames: append([]types.Frame{proof}, frames...),
-	}
-	maxGas, err := types.FrameTxMaxGas(ftx.Frames, ftx.Sender)
-	if err != nil {
-		t.Fatal(err)
-	}
-	ftx.Fees = types.Fees{MaxFee: new(uint256.Int).Mul(uint256.NewInt(feeCap), uint256.NewInt(maxGas)), MaxPriorityFeePerGas: uint256.NewInt(tip)}
-	signer := types.NewBogotaSigner(cfg8037.ChainID)
-	hash := signer.Hash(types.NewTx(ftx))
-	sig, err := crypto.Sign(hash[:], senderKey)
-	if err != nil {
-		t.Fatal(err)
-	}
-	data[params.FrameTxClaimLength] = sig[64]
-	copy(data[params.FrameTxClaimLength+1:], sig[:64])
-	return types.NewTx(ftx)
-}
-
-func prefixTestMessage(t *testing.T, evm *vm.EVM, tx *types.Transaction) *Message {
-	t.Helper()
-	msg, err := TransactionToMessage(tx, types.NewBogotaSigner(cfg8037.ChainID), evm.Context.BaseFee)
-	if err != nil {
-		t.Fatal(err)
-	}
-	return msg
-}
-
-func prefixVerifyFrame() types.Frame {
-	return types.Frame{Mode: types.ModeVerify, Flags: types.ApproveExecutionAndPayment, GasLimits: types.Limits{Execution: 50_000}, Value: new(uint256.Int)}
-}
 
 func TestFramePrefixExecution(t *testing.T) {
 	target := common.HexToAddress("0xcafe")
@@ -94,15 +39,15 @@ func TestFramePrefixExecution(t *testing.T) {
 	})
 	// A tip above the affordable price is capped. The state budget is
 	// not bounded by MaxTxTotalGas. The expiry is inclusive.
-	tx := prefixTestTx(t, []types.Frame{
+	tx := frameTestTx(t, []types.Frame{
 		{Mode: types.ModeVerify, Target: &params.FrameTxExpiryVerifier, GasLimits: types.Limits{Execution: 10_000}, Value: new(uint256.Int), Data: binary.BigEndian.AppendUint64(nil, 100)},
-		prefixVerifyFrame(),
+		frameTestVerify(),
 		{Mode: types.ModeSender, Target: &target, GasLimits: types.Limits{Execution: 100_000, State: params.MaxTxTotalGas + 1}, Value: uint256.NewInt(7)},
 	}, 10, 20)
 	slot := common.BigToHash(big.NewInt(42))
 	sdb := mkState(alloc)
-	evm := prefixTestEVM(sdb, 5, 100)
-	msg := prefixTestMessage(t, evm, tx)
+	evm := frameTestEVM(sdb, 5, 100)
+	msg := frameTestMessage(t, evm, tx)
 	prefix, err := ApplyFramePrefix(evm, msg, nil, 2)
 	if err != nil || prefix.Payer != senderAddr || prefix.PayerFrame != 2 {
 		t.Fatalf("wrong prefix: %+v, err %v", prefix, err)
@@ -115,8 +60,8 @@ func TestFramePrefixExecution(t *testing.T) {
 		t.Fatal("prefix did not escrow the entire budget without settlement")
 	}
 	sdb = mkState(alloc)
-	evm = prefixTestEVM(sdb, 5, 100)
-	result, err := ApplyMessage(evm, prefixTestMessage(t, evm, tx), nil)
+	evm = frameTestEVM(sdb, 5, 100)
+	result, err := ApplyMessage(evm, frameTestMessage(t, evm, tx), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -130,13 +75,13 @@ func TestFramePrefixExecution(t *testing.T) {
 
 func TestFramePrefixFeeChecks(t *testing.T) {
 	// Simulation accepts a transaction below the current base fee.
-	tx := prefixTestTx(t, []types.Frame{prefixVerifyFrame()}, 4, 2)
-	evm := prefixTestEVM(mkState(senderAlloc(nil)), 5, 0)
-	if _, err := ApplyFramePrefix(evm, prefixTestMessage(t, evm, tx), nil, 1); err != nil {
+	tx := frameTestTx(t, []types.Frame{frameTestVerify()}, 4, 2)
+	evm := frameTestEVM(mkState(senderAlloc(nil)), 5, 0)
+	if _, err := ApplyFramePrefix(evm, frameTestMessage(t, evm, tx), nil, 1); err != nil {
 		t.Fatal(err)
 	}
-	evm = prefixTestEVM(mkState(senderAlloc(nil)), 5, 0)
-	if _, err := ApplyMessage(evm, prefixTestMessage(t, evm, tx), nil); !errors.Is(err, ErrFeeCapTooLow) {
+	evm = frameTestEVM(mkState(senderAlloc(nil)), 5, 0)
+	if _, err := ApplyMessage(evm, frameTestMessage(t, evm, tx), nil); !errors.Is(err, ErrFeeCapTooLow) {
 		t.Fatalf("full execution: %v, want fee cap too low", err)
 	}
 }
@@ -148,7 +93,7 @@ func TestFramePrefixFailure(t *testing.T) {
 		Op(vm.POP).Push(0).Push(0).Op(vm.REVERT)
 	code.Bytes()[2] = byte(len(code.Bytes()))
 	code.Op(vm.JUMPDEST).Push(3).Push(0).Push(0).Op(vm.APPROVE)
-	tx := prefixTestTx(t, []types.Frame{prefixVerifyFrame()}, 10, 2)
+	tx := frameTestTx(t, []types.Frame{frameTestVerify()}, 10, 2)
 	for _, tc := range []struct {
 		name    string
 		code    []byte
@@ -161,8 +106,8 @@ func TestFramePrefixFailure(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			sdb := mkState(types.GenesisAlloc{senderAddr: {Balance: new(big.Int).SetUint64(tc.balance), Code: tc.code}})
-			evm := prefixTestEVM(sdb, 5, 0)
-			result, err := ApplyFramePrefix(evm, prefixTestMessage(t, evm, tx), nil, 1)
+			evm := frameTestEVM(sdb, 5, 0)
+			result, err := ApplyFramePrefix(evm, frameTestMessage(t, evm, tx), nil, 1)
 			if result != nil || !errors.Is(err, ErrFrameTxInvalidExecution) {
 				t.Fatalf("result=%+v err=%v, want invalid execution", result, err)
 			}
@@ -184,18 +129,18 @@ func TestFramePrefixFailedDeploy(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			alloc := senderAlloc(types.GenesisAlloc{factory: {Code: tc.code}})
-			tx := prefixTestTx(t, []types.Frame{
+			tx := frameTestTx(t, []types.Frame{
 				{Mode: types.ModeDefault, Target: &factory, GasLimits: types.Limits{Execution: 20_000}, Value: new(uint256.Int)},
-				prefixVerifyFrame(),
+				frameTestVerify(),
 			}, 10, 2)
-			evm := prefixTestEVM(mkState(alloc), 5, 0)
-			result, err := ApplyFramePrefix(evm, prefixTestMessage(t, evm, tx), nil, 2)
+			evm := frameTestEVM(mkState(alloc), 5, 0)
+			result, err := ApplyFramePrefix(evm, frameTestMessage(t, evm, tx), nil, 2)
 			if result != nil || !errors.Is(err, ErrFrameTxInvalidExecution) {
 				t.Fatalf("failed deploy prefix: result=%+v err=%v", result, err)
 			}
 			// Block execution retains its non-fatal DEFAULT-frame semantics.
-			evm = prefixTestEVM(mkState(alloc), 5, 0)
-			full, err := ApplyMessage(evm, prefixTestMessage(t, evm, tx), nil)
+			evm = frameTestEVM(mkState(alloc), 5, 0)
+			full, err := ApplyMessage(evm, frameTestMessage(t, evm, tx), nil)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -216,10 +161,10 @@ func TestFramePrefixBound(t *testing.T) {
 		senderAddr: {Balance: big.NewInt(1e18), Code: verifyCode},
 		payer:      {Balance: big.NewInt(1e18), Code: payerCode},
 	})
-	tx := prefixTestTx(t, []types.Frame{prefixVerifyFrame(), {Mode: types.ModeSender, Flags: types.ApprovePayment, Target: &payer, GasLimits: types.Limits{Execution: 100_000, State: 200_000}, Value: new(uint256.Int)}}, 10, 2)
+	tx := frameTestTx(t, []types.Frame{frameTestVerify(), {Mode: types.ModeSender, Flags: types.ApprovePayment, Target: &payer, GasLimits: types.Limits{Execution: 100_000, State: 200_000}, Value: new(uint256.Int)}}, 10, 2)
 	sdb := mkState(alloc)
-	evm := prefixTestEVM(sdb, 5, 0)
-	if _, err := ApplyFramePrefix(evm, prefixTestMessage(t, evm, tx), nil, 1); !errors.Is(err, ErrFrameTxInvalidExecution) {
+	evm := frameTestEVM(sdb, 5, 0)
+	if _, err := ApplyFramePrefix(evm, frameTestMessage(t, evm, tx), nil, 1); !errors.Is(err, ErrFrameTxInvalidExecution) {
 		t.Fatalf("got %v, want invalid execution", err)
 	}
 	slot := common.BigToHash(big.NewInt(42))
@@ -228,8 +173,8 @@ func TestFramePrefixBound(t *testing.T) {
 	}
 	// Prove the skipped frame really would have chosen a payer.
 	sdb = mkState(alloc)
-	evm = prefixTestEVM(sdb, 5, 0)
-	result, err := ApplyMessage(evm, prefixTestMessage(t, evm, tx), nil)
+	evm = frameTestEVM(sdb, 5, 0)
+	result, err := ApplyMessage(evm, frameTestMessage(t, evm, tx), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -240,10 +185,10 @@ func TestFramePrefixBound(t *testing.T) {
 
 func TestFramePrefixIntrospection(t *testing.T) {
 	later := types.Frame{Mode: types.ModeSender, GasLimits: types.Limits{Execution: 100_000}, Value: new(uint256.Int)}
-	tx := prefixTestTx(t, []types.Frame{prefixVerifyFrame(), later}, 10, 2)
+	tx := frameTestTx(t, []types.Frame{frameTestVerify(), later}, 10, 2)
 	sdb := mkState(senderAlloc(nil))
-	evm := prefixTestEVM(sdb, 5, 0)
-	msg := prefixTestMessage(t, evm, tx)
+	evm := frameTestEVM(sdb, 5, 0)
+	msg := frameTestMessage(t, evm, tx)
 	checks := []struct {
 		selector uint64
 		want     *uint256.Int

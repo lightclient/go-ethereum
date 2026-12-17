@@ -4194,6 +4194,59 @@ func TestEIP7702(t *testing.T) {
 	}
 }
 
+func frameTestEVM(sdb *state.StateDB, baseFee int64, timestamp uint64) *vm.EVM {
+	config := *cfg8037
+	config.BogotaTime = new(uint64)
+	ctx := amsterdamCoreEVM(sdb).Context
+	ctx.BaseFee, ctx.Time = big.NewInt(baseFee), timestamp
+	ctx.Coinbase = common.HexToAddress("0xc01b")
+	return vm.NewEVM(ctx, sdb, &config, vm.Config{})
+}
+
+// frameTestTx prepends the sender's signature proof. The signature hash
+// commits to the proof length, so allocate the full frame before signing.
+func frameTestTx(t *testing.T, frames []types.Frame, feeCap, tip uint64) *types.Transaction {
+	t.Helper()
+	data := make([]byte, params.FrameTxClaimLength+65)
+	copy(data[common.HashLength-common.AddressLength:], senderAddr[:])
+	proof := types.Frame{
+		Mode: types.ModeProof, Target: &params.Secp256k1VerifierAddress,
+		GasLimits: types.Limits{Execution: params.WarmAccountAccessAmsterdam + params.Secp256k1VerifierGas},
+		Value:     new(uint256.Int), Data: data,
+	}
+	ftx := &types.FrameTx{
+		ChainID: uint256.MustFromBig(cfg8037.ChainID), Sender: senderAddr,
+		Frames: append([]types.Frame{proof}, frames...),
+	}
+	maxGas, err := types.FrameTxMaxGas(ftx.Frames, ftx.Sender)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ftx.Fees = types.Fees{MaxFee: new(uint256.Int).Mul(uint256.NewInt(feeCap), uint256.NewInt(maxGas)), MaxPriorityFeePerGas: uint256.NewInt(tip)}
+	signer := types.NewBogotaSigner(cfg8037.ChainID)
+	hash := signer.Hash(types.NewTx(ftx))
+	sig, err := crypto.Sign(hash[:], senderKey)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data[params.FrameTxClaimLength] = sig[64]
+	copy(data[params.FrameTxClaimLength+1:], sig[:64])
+	return types.NewTx(ftx)
+}
+
+func frameTestMessage(t *testing.T, evm *vm.EVM, tx *types.Transaction) *Message {
+	t.Helper()
+	msg, err := TransactionToMessage(tx, types.NewBogotaSigner(cfg8037.ChainID), evm.Context.BaseFee)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return msg
+}
+
+func frameTestVerify() types.Frame {
+	return types.Frame{Mode: types.ModeVerify, Flags: types.ApproveExecutionAndPayment, GasLimits: types.Limits{Execution: 50_000}, Value: new(uint256.Int)}
+}
+
 // TestEIP8141 checks parallel import and traced execution of the same block.
 // The frame transaction reserves the whole state gas limit, so charging
 // execution against the same limit would reject it.
@@ -4210,7 +4263,7 @@ func TestEIP8141(t *testing.T) {
 	gspec := &Genesis{Config: bogotaConfig(), Alloc: alloc, GasLimit: 1_000_000}
 
 	// The proof frame of the sender's signature leads these frames.
-	tx := prefixTestTx(t, []types.Frame{
+	tx := frameTestTx(t, []types.Frame{
 		{Mode: types.ModeVerify, Flags: types.ApproveExecutionAndPayment, GasLimits: types.Limits{Execution: 100_000}, Value: uint256.NewInt(0)},
 		{Mode: types.ModeSender, Target: &aa, GasLimits: types.Limits{Execution: 300_000, State: gspec.GasLimit}, Value: uint256.NewInt(0)},
 		// Runs out of gas, failing the transaction without undoing the others.
