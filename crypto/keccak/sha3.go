@@ -93,6 +93,16 @@ func (d *state) permute() {
 	}
 }
 
+// F1600 applies the Keccak-f[1600] permutation to a state of 25 lanes, where lane
+// (x, y) is a[x+5*y]. It is meant for constructions that this package does not have.
+// The state must not be nil. F1600 panics if it is.
+func F1600(a *[25]uint64) {
+	if a == nil {
+		panic("keccak: nil state")
+	}
+	keccakF1600(a)
+}
+
 // pads appends the domain separation bits in dsbyte, applies
 // the multi-bitrate 10..1 padding rule, and permutes the state.
 func (d *state) padAndPermute() {
