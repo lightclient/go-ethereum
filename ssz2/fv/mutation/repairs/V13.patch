@@ -1,0 +1,72 @@
+--- a/lean/FvSsz2/Proofs/Reader/Numbers.lean
++++ b/lean/FvSsz2/Proofs/Reader/Numbers.lean
+@@ -91,12 +91,13 @@
+ than the limit. -/
+ theorem totalLenFrom_eq {T : Type} (limit : UInt64) (parts : List (List T)) (n : UInt64)
+     (hparts : ∀ part ∈ parts, part.length < 2 ^ 64) (hn : n ≤ limit) :
+-    Model.totalLenFrom limit parts n =
+-      if limit.toNat < n.toNat + parts.flatten.length then (0, some .limit)
++    ∃ k, Model.totalLenFrom limit parts n =
++      if limit.toNat < n.toNat + parts.flatten.length then (k, some .limit)
+       else (UInt64.ofNat (n.toNat + parts.flatten.length), none) := by
+   have hle := UInt64.le_iff_toNat_le.mp hn
+   induction parts generalizing n with
+   | nil =>
++    refine ⟨0, ?_⟩
+     rw [List.flatten_nil, List.length_nil, Nat.add_zero, ite_eq_right (Nat.not_lt.mpr hle),
+       UInt64.ofNat_toNat, Model.totalLenFrom]
+   | cons part parts ih =>
+@@ -106,22 +107,23 @@
+     rw [Model.totalLenFrom, List.flatten_cons, List.length_append]
+     by_cases hover : part.length.toUInt64 > limit - n
+     · have := UInt64.lt_iff_toNat_lt.mp hover
+-      rw [ite_eq_left hover, ite_eq_left (by omega)]
++      exact ⟨n, by rw [ite_eq_left hover, ite_eq_left (by omega)]⟩
+     · have := mt UInt64.lt_iff_toNat_lt.mpr hover
+       have hsum : (n + part.length.toUInt64).toNat = n.toNat + part.length := by
+         rw [UInt64.toNat_add, hsize, Nat.mod_eq_of_lt (by omega)]
+       have hsum_le : (n + part.length.toUInt64).toNat ≤ limit.toNat := by omega
+-      rw [ite_eq_right hover, ih _ (fun part h => hparts part (List.mem_cons_of_mem _ h))
+-        (UInt64.le_iff_toNat_le.mpr hsum_le) hsum_le, hsum, Nat.add_assoc]
++      obtain ⟨k, hk⟩ := ih _ (fun part h => hparts part (List.mem_cons_of_mem _ h))
++        (UInt64.le_iff_toNat_le.mpr hsum_le) hsum_le
++      exact ⟨k, by rw [ite_eq_right hover, hk, hsum, Nat.add_assoc]⟩
+ 
+ /-- `totalLen` returns the number of the elements of all parts, or `ErrLimit` if there are more than
+ the limit. -/
+ theorem totalLen_eq {T : Type} (limit : UInt64) (parts : List (List T))
+     (hparts : ∀ part ∈ parts, part.length < 2 ^ 64) :
+-    Model.totalLen limit parts =
+-      if limit.toNat < parts.flatten.length then (0, some .limit)
++    ∃ k, Model.totalLen limit parts =
++      if limit.toNat < parts.flatten.length then (k, some .limit)
+       else (UInt64.ofNat parts.flatten.length, none) := by
+-  rw [Model.totalLen, totalLenFrom_eq limit parts 0 hparts (UInt64.le_iff_toNat_le.mpr (by simp)),
+-    UInt64.toNat_zero, Nat.zero_add]
++  obtain ⟨k, hk⟩ := totalLenFrom_eq limit parts 0 hparts (UInt64.le_iff_toNat_le.mpr (by simp))
++  exact ⟨k, by rw [Model.totalLen, hk, UInt64.toNat_zero, Nat.zero_add]⟩
+ 
+ end FvSsz2.Proofs.Reader
+--- a/lean/FvSsz2/Proofs/Reader/Values.lean
++++ b/lean/FvSsz2/Proofs/Reader/Values.lean
+@@ -147,7 +147,8 @@
+     (binaryTree : Claims.BinaryTree) {hp : HashPairs} (hhp : Claims.HashPairsCorrect hp) :
+     Claims.ByteList hp := by
+   intro limit parts hparts
+-  rw [Model.ByteList, totalLen_eq limit parts hparts]
++  obtain ⟨k, hk⟩ := totalLen_eq limit parts hparts
++  rw [Model.ByteList, hk]
+   by_cases hover : limit.toNat < parts.flatten.length
+   · exact ⟨_, by rw [ite_eq_left hover], by rw [ite_eq_left hover]⟩
+   simp only [ite_eq_right hover]
+@@ -168,8 +169,8 @@
+     (chunkCount : Claims.ChunkCount) (mixIn : Claims.MixIn) (binaryTree : Claims.BinaryTree)
+     {hp : HashPairs} (hhp : Claims.HashPairsCorrect hp) : Claims.ProgressiveByteList hp := by
+   intro parts hparts
+-  rw [Model.ProgressiveByteList, totalLen_eq _ parts hparts,
+-    show Model.maxUint64.toNat = 2 ^ 64 - 1 from rfl]
++  obtain ⟨k, hk⟩ := totalLen_eq Model.maxUint64 parts hparts
++  rw [Model.ProgressiveByteList, hk, show Model.maxUint64.toNat = 2 ^ 64 - 1 from rfl]
+   by_cases hover : 2 ^ 64 ≤ parts.flatten.length
+   · exact ⟨_, by rw [ite_eq_left (by omega)], by rw [ite_eq_left hover]⟩
+   rw [ite_eq_right (by omega)]

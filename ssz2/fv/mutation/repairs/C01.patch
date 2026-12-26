@@ -1,0 +1,19 @@
+--- a/lean/FvSsz2/Proofs/Hash/MixIn.lean
++++ b/lean/FvSsz2/Proofs/Hash/MixIn.lean
+@@ -60,15 +60,7 @@
+ /-- `mixIn` hashes the root with the chunk of the number. The table entry that it returns for an
+ empty progressive list is that hash. -/
+ theorem mixIn_eq (root : Model.Root) (n : UInt64) :
+-    Model.mixIn root n = Model.hash root (numberChunk n) := by
+-  unfold Model.mixIn
+-  by_cases h : n = 0 ∧ root = Model.zeroRoots[0]
+-  · obtain ⟨rfl, rfl⟩ := h
+-    rw [ite_eq_left ⟨rfl, rfl⟩, getElem_zeroRoots 1 (by decide), getElem_zeroRoots 0 (by decide),
+-      zeroRoot_succ, zeroRoot_zero]
+-    congr 1
+-  · rw [ite_eq_right h]
+-    rfl
++    Model.mixIn root n = Model.hash root (numberChunk n) := rfl
+ 
+ /-- `mixIn` is `mix_in_length`, and `mix_in_selector` for a selector of one byte. -/
+ theorem mixIn_correct (hash : Claims.Hash) : Claims.MixIn := by

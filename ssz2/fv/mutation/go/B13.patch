@@ -1,0 +1,12 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -44,8 +44,8 @@
+ 	KindUint16
+ 	KindUint32
+ 	KindUint64
+-	KindUint128
+ 	KindUint256
++	KindUint128
+ 	KindComposite
+ )
+ 

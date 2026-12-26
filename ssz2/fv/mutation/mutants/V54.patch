@@ -1,0 +1,16 @@
+Id: V54
+Go: value.go:415
+Fault: `Union.None` does not check that the union has `None`.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -392,8 +392,7 @@
+ 
+ /-- value.go:414 `func (u Union) None() Value`. -/
+ def UnionType.None (u : UnionType) : Model.Value :=
+-  if ¬ u.hasNone then fail .selector
+-  else composite (mixIn Root.zero 0)
++  composite (mixIn Root.zero 0)
+ 
+ /-! ## Vectors and lists (list.go) -/
+ 

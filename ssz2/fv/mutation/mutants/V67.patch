@@ -1,0 +1,16 @@
+Id: V67
+Go: list.go:77
+Fault: `Append` goes on after an error, and the next element replaces the error.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -460,8 +460,7 @@
+ /-- list.go:76 `func (s *sequence[S]) Append(elem Value)`: the new value of `*s`. -/
+ def Sequence.Append (s : Sequence) (elem : Model.Value) : Option Sequence :=
+   -- if s.err == nil { s.err = s.append(&elem) }
+-  if s.err = none then (s.append elem).map fun (s, err) => { s with err := err }
+-  else some s
++  (s.append elem).map fun (s, err) => { s with err := err }
+ 
+ /-- list.go:108 `func (s *sequence[S]) Value() Value`. It does not change `*s`. -/
+ def Sequence.Value (s : Sequence) : Option Model.Value :=

@@ -1,0 +1,15 @@
+Id: C02
+Go: hash_amd64.go:48
+Equivalent: The AVX2 path starts at three pairs instead of two. Both paths compute the same.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -237,7 +237,7 @@
+ def hashPairsAvx2Loop (useAVX2 : Bool) (n : Nat) : Nat → Nat → Array Root → Option (Array Root)
+   | 0, _, _ => none
+   | fuel + 1, d, nodes =>
+-    if useAVX2 ∧ n - d > 1 then do
++    if useAVX2 ∧ n - d > 2 then do
+       let m := min (n - d) 4
+       let a ← x4Load nodes d m
+       let a ← keccakF1600x4OnCpu useAVX2 a roundConstants

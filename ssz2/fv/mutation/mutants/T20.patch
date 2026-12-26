@@ -1,0 +1,15 @@
+Id: T20
+Go: tree.go:113
+Fault: `binaryRoot` pads with a zeroed chunk at every level.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -110,7 +110,7 @@
+       let left ← getInt stack (top - 1)
+       foldLoop env stack steps (level + 1) (c >>> 1) (top - 1) (env.hash left node)
+     else do
+-      let zero ← env.zeroRoots[level]?
++      let zero ← env.zeroRoots[0]?
+       foldLoop env stack steps (level + 1) (c >>> 1) top (env.hash node zero)
+ 
+ /-- tree.go:94 `func (t *tree[S]) binaryRoot(depth int) Root`. -/

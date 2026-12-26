@@ -1,0 +1,41 @@
+--- a/lean/FvSsz2/Proofs/Hash/OneBlock.lean
++++ b/lean/FvSsz2/Proofs/Hash/OneBlock.lean
+@@ -13,6 +13,18 @@
+ 
+ /-! ## `shake256` -/
+ 
++/-- A lane past the end of the padded block is zero in the model. -/
++theorem le64At_block_past (data : List UInt8) (h : data.length < 136) (off : Nat)
++    (past : 136 ≤ off) : Model.le64At (block data) off = 0 := by
++  have zero (p : Nat) (hp : 136 ≤ p) : (block data).getD p 0 = 0 := by
++    rw [getD_block data h p, ite_eq_right (by omega), ite_eq_right (by omega),
++      List.getD_eq_getElem?_getD, List.getElem?_eq_none (by omega)]
++    rfl
++  rw [Model.le64At, zero off past, zero (off + 1) (by omega), zero (off + 2) (by omega),
++    zero (off + 3) (by omega), zero (off + 4) (by omega), zero (off + 5) (by omega),
++    zero (off + 6) (by omega), zero (off + 7) (by omega)]
++  rfl
++
+ /-- `shake256` returns the output for the lanes of the padded block, and panics for a block of data
+ or more. -/
+ theorem model_shake256_eq (data : List UInt8) :
+@@ -21,7 +33,18 @@
+   unfold Model.shake256
+   by_cases h : data.length < 136
+   · rw [ite_eq_right (show ¬ Model.blockSize ≤ data.length from Nat.not_le_of_lt h), ite_eq_left h]
+-    rfl
++    refine congrArg (fun a => some (output a)) (?_ : (Vector.ofFn fun i : Fin 25 =>
++      if i.val < Model.blockSize / 8 + 1 then Model.le64At (block data) (8 * i.val) else 0) =
++        blockLanes data)
++    refine Vector.ext fun i hi => ?_
++    rw [getElem_blockLanes _ _ hi, Vector.getElem_ofFn]
++    show (if i < 18 then Model.le64At (block data) (8 * i) else 0) = _
++    by_cases lt : i < 17
++    · rw [ite_eq_left (by omega), ite_eq_left lt]
++    · rw [ite_eq_right lt]
++      split
++      · exact le64At_block_past data h _ (by omega)
++      · rfl
+   · rw [ite_eq_left (show Model.blockSize ≤ data.length from Nat.le_of_not_lt h), ite_eq_right h]
+ 
+ /-- `shake256` computes SHAKE256/320 of less than a block of data, and panics for more. -/

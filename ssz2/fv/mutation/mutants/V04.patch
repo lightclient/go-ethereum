@@ -1,0 +1,15 @@
+Id: V04
+Go: value.go:127
+Fault: `Uint8` returns a value of `KindBool`.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -26,7 +26,7 @@
+   if b then basic kindBool 1 else basic kindBool 0
+ 
+ /-- value.go:127 `func Uint8(x uint64) Value`. -/
+-def Uint8 (x : UInt64) : Value := basic kindUint8 x
++def Uint8 (x : UInt64) : Value := basic kindBool x
+ 
+ /-- value.go:130 `func Uint16(x uint64) Value`. -/
+ def Uint16 (x : UInt64) : Value := basic kindUint16 x

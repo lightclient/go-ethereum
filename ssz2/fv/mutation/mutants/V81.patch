@@ -1,0 +1,17 @@
+Id: V81
+Go: list.go:36
+Fault: `NewList` takes an unknown kind for a composite one.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -422,8 +422,8 @@
+ 
+ /-- list.go:35 `func NewList(elem Kind, limit uint64) List`. -/
+ def NewList (elem : Kind) (limit : UInt64) : Sequence :=
+-  { kind := elem, vector := false, max := limit, count := 0, err := none, chunk := Root.zero,
+-    used := 0, tree := Tree.new Root.zero 64 }
++  { kind := if elem.size = 0 then kindComposite else elem, vector := false, max := limit,
++    count := 0, err := none, chunk := Root.zero, used := 0, tree := Tree.new Root.zero 64 }
+ 
+ /-- list.go:44 `func NewProgressiveList(elem Kind) ProgressiveList`. -/
+ def NewProgressiveList (elem : Kind) : Sequence :=

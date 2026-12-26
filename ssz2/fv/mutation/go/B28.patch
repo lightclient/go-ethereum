@@ -1,0 +1,11 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -100,7 +100,7 @@
+ // firstError returns the first error of the values that a composite one is made of.
+ func firstError(values []Value) error {
+ 	for i := range values {
+-		if err := values[i].Err(); err != nil {
++		if err := values[i].err; err != nil {
+ 			return err
+ 		}
+ 	}

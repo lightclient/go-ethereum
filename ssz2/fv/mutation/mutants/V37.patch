@@ -1,0 +1,14 @@
+Id: V37
+Go: value.go:335
+Fault: `ProgressiveContainer.Value` adds no chunk for an inactive position.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -272,7 +272,6 @@
+   | todo + 1, i, t, fields => do
+     let byte ← c.active[i / 8]?
+     if byte >>> (i % 8).toUInt8 &&& 1 = 0 then do
+-      let t ← t.add rootEnv zeroRoots[0] 0
+       progressiveContainerLoop c todo (i + 1) t fields
+     else
+       match fields with

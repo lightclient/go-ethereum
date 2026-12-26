@@ -1,0 +1,15 @@
+Id: R01
+Go: tree.go:133
+Fault: `next` overwrites a chunk that has bytes already, if the next part has 40 or more.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -59,7 +59,7 @@
+       if whole.length < r.offset then none
+       else
+         let part := whole.drop r.offset
+-        if n = 0 ∧ chunkSize ≤ part.length then
++        if chunkSize ≤ part.length then
+           -- `part[:chunkSize]` panics for fewer bytes, or returns what is behind the part.
+           if part.length < chunkSize then none
+           else some ({ r with offset := r.offset + chunkSize }, Root.ofList (part.take chunkSize))

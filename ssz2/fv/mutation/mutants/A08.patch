@@ -1,0 +1,15 @@
+Id: A08
+Go: hash_amd64.s:97
+Fault: Lane 13 is used in the place of lane 12.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -103,7 +103,7 @@
+   -- LANE(in, 24, D4, 14, B4)
+   let b0 := vpxor d0 inp[0]
+   let b1 := x4Lane inp 6 d1 44
+-  let b2 := x4Lane inp 12 d2 43
++  let b2 := x4Lane inp 13 d2 43
+   let b3 := x4Lane inp 18 d3 21
+   let b4 := x4Lane inp 24 d4 14
+   -- CHI(out, 0, B0, B1, B2, C0); CHI(out, 1, B1, B2, B3, C1); CHI(out, 2, B2, B3, B4, C2);

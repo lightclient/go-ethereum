@@ -1,0 +1,17 @@
+Id: B08
+Go: hash.go:72
+Fault: `PutUint64` writes its 8 bytes big-endian.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -64,8 +64,8 @@
+ 
+ /-- The 8 bytes that `binary.LittleEndian.PutUint64(b, x)` writes. -/
+ def le64Bytes (x : UInt64) : List UInt8 :=
+-  [x.toUInt8, (x >>> 8).toUInt8, (x >>> 16).toUInt8, (x >>> 24).toUInt8,
+-    (x >>> 32).toUInt8, (x >>> 40).toUInt8, (x >>> 48).toUInt8, (x >>> 56).toUInt8]
++  [(x >>> 56).toUInt8, (x >>> 48).toUInt8, (x >>> 40).toUInt8, (x >>> 32).toUInt8,
++    (x >>> 24).toUInt8, (x >>> 16).toUInt8, (x >>> 8).toUInt8, x.toUInt8]
+ 
+ /-- `binary.LittleEndian.Uint64(b[off:])` for a list, with zero for a byte past the end. The
+ callers read inside the list. -/

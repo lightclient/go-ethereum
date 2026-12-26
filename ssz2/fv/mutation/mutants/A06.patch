@@ -1,0 +1,15 @@
+Id: A06
+Go: hash_amd64.s:85
+Fault: `ROW` does not add its last lane to the parity.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -88,7 +88,7 @@
+   let e3 := x4Chi b[3] b[4] b[0]
+   let e4 := x4Chi b[4] b[0] b[1]
+   let out := ((((out.set i e0).set (i + 1) e1).set (i + 2) e2).set (i + 3) e3).set (i + 4) e4
+-  (out, #v[vpxor c[0] e0, vpxor c[1] e1, vpxor c[2] e2, vpxor c[3] e3, vpxor c[4] e4])
++  (out, #v[vpxor c[0] e0, vpxor c[1] e1, vpxor c[2] e2, vpxor c[3] e3, c[4]])
+ 
+ /-- `ROUND(in, out, rc)` (hash_amd64.s:87): "computes out from in. It expects the parity of in, and
+ leaves that of out." It returns `out` and the parity. All 25 lanes of `out` are written. -/

@@ -1,0 +1,11 @@
+--- a/lean/FvSsz2/Proofs/Avx2/Pairs.lean
++++ b/lean/FvSsz2/Proofs/Avx2/Pairs.lean
+@@ -52,7 +52,7 @@
+     exact ⟨nodes, rfl, w⟩
+   | succ todo ih =>
+     have hs := w.size
+-    rw [x4Store, ite_eq_right (show ¬nodes.size ≤ d + i by omega)]
++    rw [x4Store, ite_eq_right (show ¬nodes.size < d + i by omega)]
+     exact ih (i + 1) (by omega) _ (w.write (output a i) (by omega) (ha i (by omega)))
+ 
+ /-- The scalar loop completes the untouched suffix, including when AVX2 is disabled. -/

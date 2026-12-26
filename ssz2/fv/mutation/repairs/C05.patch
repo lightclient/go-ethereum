@@ -1,0 +1,33 @@
+--- a/lean/FvSsz2/Proofs/Composites/Selectors.lean
++++ b/lean/FvSsz2/Proofs/Composites/Selectors.lean
+@@ -152,13 +152,23 @@
+     rw [valid_cons, newCompatibleUnionLoop]
+     split
+     · rename_i bad
+-      exact ⟨fun h => (h.1 bad).elim, fun _ => rfl⟩
+-    · rename_i ok
+-      have bound : s.toNat < 128 := by
+-        have le : ¬ maxSelector.toUInt8 < s := fun h => ok (.inr (.inl h))
+-        rw [UInt8.lt_iff_toNat_lt] at le
+-        change ¬ 127 < s.toNat at le
+-        omega
++      refine ⟨fun h => (h.1 ?_).elim, fun _ => rfl⟩
++      exact bad.elim .inl fun has => .inr (.inr has)
++    · rename_i low
++      by_cases bound : s.toNat < 128
++      case neg =>
++        -- The bit of the selector is past the end of the array.
++        have panics : u.setOption s.toNat = none := by
++          rw [UnionType.setOption, dite_eq_right (by omega)]
++        rw [panics]
++        refine ⟨fun h => (h.1 (.inr (.inl ?_))).elim, fun _ => rfl⟩
++        exact UInt8.lt_iff_toNat_lt.mpr (show 127 < s.toNat by omega)
++      have ok : ¬ (s < 1 ∨ s > maxSelector.toUInt8 ∨ u.has s.toUInt64) := by
++        rintro (h | h | h)
++        · exact low (.inl h)
++        · have h : 127 < s.toNat := UInt8.lt_iff_toNat_lt.mp h
++          omega
++        · exact low (.inr h)
+       obtain ⟨next, set, flag, has⟩ := set_option_bit u s.toNat bound
+       rw [set, Option.bind_eq_bind, Option.bind_some, and_iff_right ok, ← valid_set s ss u next has]
+       refine ⟨fun h => ?_, (ih next).2⟩

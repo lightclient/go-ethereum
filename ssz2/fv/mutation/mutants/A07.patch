@@ -1,0 +1,15 @@
+Id: A07
+Go: hash_amd64.s:96
+Fault: Lane 6 is rotated by 43 bits instead of 44.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -102,7 +102,7 @@
+   -- VPXOR (in), D0, B0; LANE(in, 6, D1, 44, B1); LANE(in, 12, D2, 43, B2); LANE(in, 18, D3, 21, B3);
+   -- LANE(in, 24, D4, 14, B4)
+   let b0 := vpxor d0 inp[0]
+-  let b1 := x4Lane inp 6 d1 44
++  let b1 := x4Lane inp 6 d1 43
+   let b2 := x4Lane inp 12 d2 43
+   let b3 := x4Lane inp 18 d3 21
+   let b4 := x4Lane inp 24 d4 14

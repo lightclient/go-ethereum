@@ -1,0 +1,15 @@
+Id: T16
+Go: tree.go:98
+Fault: The trimming in `binaryRoot` has fuel for 63 subtrees, where 64 can be needed.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -116,7 +116,7 @@
+ /-- tree.go:94 `func (t *tree[S]) binaryRoot(depth int) Root`. -/
+ def Tree.binaryRoot [DecidableEq α] (env : Env α) (t : Tree α) (depth : Nat) : Option α := do
+   -- top, count := t.nodes-1, t.count
+-  let (top, count) ← Tree.trimLoop env t.stack 65 ((t.nodes : Int) - 1) t.count
++  let (top, count) ← Tree.trimLoop env t.stack 64 ((t.nodes : Int) - 1) t.count
+   -- if count == 0 { return zeroRoots[depth] }
+   if count = 0 then env.zeroRoots[depth]?
+   else

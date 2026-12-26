@@ -1,0 +1,46 @@
+--- a/lean/FvSsz2/Proofs/Trees/Root.lean
++++ b/lean/FvSsz2/Proofs/Trees/Root.lean
+@@ -37,7 +37,7 @@
+       = if node = zero then
+           Tree.trimLoop env stack fuel ((top : Int) - 1) (count &&& (count - 1))
+         else some ((top : Int), count) := by
+-  rw [Tree.trimLoop, ite_eq_right nonzero, getInt_natCast, get, table]
++  rw [Tree.trimLoop, ite_eq_right nonzero, getInt_natCast get, table]
+   rfl
+ 
+ /-- The first loop of `binaryRoot`. It leaves a count whose chunks have the same root as all of
+@@ -105,7 +105,7 @@
+     Tree.foldLoop env stack (steps + 1) level c ((top + 1 : Nat) : Int) node
+       = Tree.foldLoop env stack steps (level + 1) (c >>> 1) (top : Int) (env.hash left node) := by
+   have pred : ((top + 1 : Nat) : Int) - 1 = (top : Int) := by omega
+-  rw [Tree.foldLoop, and_one_beq_one, decide_eq_true odd, pred, getInt_natCast, get]
++  rw [Tree.foldLoop, and_one_beq_one, decide_eq_true odd, pred, getInt_natCast get]
+   rfl
+ 
+ /-- An iteration of the second loop of `binaryRoot` at an unset bit: zero padding is to the
+@@ -228,7 +228,7 @@
+       (cut env.zero (padded env.zero cur.toArray) ((2 * m + 1) * 2 ^ z)) base t.stack (depth - z) z
+       (shr count' z - 1)
+     rw [toNat_shr_pred hm] at fold
+-    rw [ite_eq_right zero, top, getInt_natCast, get, hz, hm, node]
++    rw [ite_eq_right zero, top, getInt_natCast get, hz, hm, node]
+     simp only [Option.bind_some]
+     rw [fold (by omega) (fun i le => by unfold cut; rw [ite_eq_right (by omega)]) below,
+       Nat.div_eq_of_lt (by omega), blockRoot_root, show z + (depth - z) = depth by omega]
+--- a/lean/FvSsz2/Proofs/Trees/Stack.lean
++++ b/lean/FvSsz2/Proofs/Trees/Stack.lean
+@@ -65,9 +65,11 @@
+     exact h i (by assumption)
+   · rw [List.getElem?_eq_none (by omega)]
+ 
+-/-- `stack[i]` for an index that is not negative. -/
+-theorem getInt_natCast (stack : Array α) (i : Nat) : getInt stack (i : Int) = stack[i]? := by
++/-- `stack[i]` for an index in range. -/
++theorem getInt_natCast {stack : Array α} {i : Nat} {x : α} (get : stack[i]? = some x) :
++    getInt stack (i : Int) = some x := by
+   unfold getInt
+-  rw [ite_eq_right (by omega), Int.toNat_natCast]
++  rw [ite_eq_right (by omega), Int.toNat_natCast, get]
++  rfl
+ 
+ end FvSsz2.Proofs.Trees

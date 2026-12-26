@@ -1,0 +1,15 @@
+Id: V60
+Go: list.go:83
+Fault: `Append` checks the kind of an element before its error.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -434,7 +434,7 @@
+ error. -/
+ def Sequence.append (s : Sequence) (elem : Model.Value) : Option (Sequence × Option Err) :=
+   match elem.Err with
+-  | some err => some (s, some err)
++  | some err => some (s, some (if elem.kind ≠ s.kind then .elementType else err))
+   | none =>
+     if elem.kind ≠ s.kind then some (s, some .elementType)
+     else if s.count = s.max ∧ s.vector then some (s, some .length)

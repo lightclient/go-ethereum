@@ -1,0 +1,15 @@
+Id: V48
+Go: value.go:387
+Fault: `NewCompatibleUnion` allows selector 0.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -371,7 +371,7 @@
+ def newCompatibleUnionLoop : List UInt8 → UnionType → Option UnionType
+   | [], u => some u
+   | s :: selectors, u =>
+-    if s < 1 ∨ s > maxSelector.toUInt8 ∨ u.has s.toUInt64 then none
++    if s > maxSelector.toUInt8 ∨ u.has s.toUInt64 then none
+     else do
+       let u ← u.setOption s.toNat
+       newCompatibleUnionLoop selectors u

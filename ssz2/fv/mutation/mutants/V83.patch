@@ -1,0 +1,15 @@
+Id: V83
+Go: value.go:367
+Fault: `NewUnion` sets the bit of the selector after each option.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -345,7 +345,7 @@
+ def newUnionLoop : Nat → Nat → UnionType → Option UnionType
+   | 0, _, u => some u
+   | todo + 1, i, u => do
+-    let u ← u.setOption i
++    let u ← u.setOption (i + 1)
+     newUnionLoop todo (i + 1) u
+ 
+ /-- value.go:361 `func NewUnion(options int, hasNone bool) Union`. -/

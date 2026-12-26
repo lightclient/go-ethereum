@@ -1,0 +1,15 @@
+Id: V14
+Go: value.go:266
+Fault: `checkBits` does not check the first bit past the length.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -96,7 +96,7 @@
+       match bits.getLast? with
+       -- `bits[len(bits)-1]` panics for no bytes.
+       | none => none
+-      | some last => if last >>> rest.toUInt8 ≠ 0 then some (some .range) else some none
++      | some last => if last >>> rest.toUInt8 >>> 1 ≠ 0 then some (some .range) else some none
+     else some none
+ 
+ /-- value.go:170 `func ByteVector(length uint64, b []byte) Value`. -/

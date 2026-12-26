@@ -1,0 +1,15 @@
+Id: R15
+Go: tree.go:155
+Fault: The trees of `progressiveRoot` grow by 2 instead of 4.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -183,7 +183,7 @@
+     else do
+       let size := min n (shl 1 depth)
+       let (r, left) ← r.binaryRoot hp size depth
+-      let (r, right) ← progressiveRootFuel hp fuel r (n - size) (depth + 2)
++      let (r, right) ← progressiveRootFuel hp fuel r (n - size) (depth + 1)
+       some (r, hash left right)
+ 
+ /-- tree.go:149 `func (r *reader) progressiveRoot(n uint64, depth int) Root`. -/

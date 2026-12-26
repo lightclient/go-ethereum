@@ -1,0 +1,15 @@
+Id: H02
+Go: hash.go:36
+Fault: The first padding byte is that of SHA3.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -35,7 +35,7 @@
+ def blockSize : Nat := 136
+ 
+ /-- `padFirst` (hash.go:36). -/
+-def padFirst : UInt8 := 0x1f
++def padFirst : UInt8 := 0x06
+ 
+ /-- `padLast` (hash.go:37). -/
+ def padLast : UInt8 := 0x80

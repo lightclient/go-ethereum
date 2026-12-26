@@ -1,0 +1,11 @@
+--- a/ssz2/hash_amd64.go
++++ b/ssz2/hash_amd64.go
+@@ -64,7 +64,7 @@
+ 				binary.LittleEndian.PutUint64(dst[i][8*j:], a[j][i])
+ 			}
+ 		}
+-		dst, src = dst[n:], src[2*n:]
++		dst, src = dst[4:], src[8:]
+ 	}
+ 	for i := range dst {
+ 		hash(&dst[i], &src[2*i], &src[2*i+1])

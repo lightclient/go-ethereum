@@ -1,0 +1,15 @@
+Id: T08
+Go: tree.go:67
+Fault: `add` counts a subtree as a single chunk.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -64,7 +64,7 @@
+     -- t.nodes++
+     let nodes := nodes + 1
+     -- t.count += 1 << depth
+-    let count := t.count + shl 1 depth
++    let count := t.count + 1
+     -- if t.progressive && t.depth < 64 && t.count == 1<<t.depth { t.count = 0; t.depth += 2 }
+     if t.progressive ∧ t.depth < 64 ∧ count = shl 1 t.depth then
+       some { t with depth := t.depth + 2, count := 0, nodes := nodes, stack := stack }

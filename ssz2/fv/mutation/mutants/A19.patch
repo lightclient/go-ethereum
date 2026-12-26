@@ -1,0 +1,15 @@
+Id: A19
+Go: hash_amd64.s:105
+Fault: The round constant goes to the first state only, as with `VMOVQ`.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -37,7 +37,7 @@
+ def vpsrlq (n : UInt64) (a : Ymm) : Ymm := a.map (· >>> n)
+ 
+ /-- `VPBROADCASTQ m64, dst`. -/
+-def vpbroadcastq (x : UInt64) : Ymm := Vector.replicate 4 x
++def vpbroadcastq (x : UInt64) : Ymm := #v[x, 0, 0, 0]
+ 
+ /-- `roundConstants` (hash_amd64.go:30): "the constants of the iota step of Keccak-f[1600]". -/
+ def roundConstants : Vector UInt64 24 :=

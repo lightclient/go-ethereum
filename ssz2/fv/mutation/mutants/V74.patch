@@ -1,0 +1,15 @@
+Id: V74
+Go: list.go:129
+Fault: `Value` mixes in the length of a vector.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -483,7 +483,7 @@
+           if s.used = 0 then s.tree.root rootEnv depth
+           else (s.tree.add rootEnv s.chunk 0).bind fun t => t.root rootEnv depth
+         -- if !s.vector { root = mixIn(root, s.count) }
+-        let root := if ¬ s.vector then mixIn root s.count else root
++        let root := mixIn root s.count
+         some (composite root)
+ 
+ /-! ## Signing hashes (signing.go) -/

@@ -1,0 +1,15 @@
+Id: B20
+Go: value.go:97
+Fault: The zero `Value` gives `ErrIllegalType` instead of `ErrNoValue`.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -152,7 +152,7 @@
+ def Value.Err (v : Value) : Option Model.Err :=
+   if v.kind ≠ 0 then none
+   else if v.err ≠ none then v.err
+-  else some .noValue
++  else some .illegalType
+ 
+ /-- value.go:83 `func (v Value) Root() (Root, error)`. -/
+ def Value.Root (v : Value) : Model.Root × Option Model.Err :=

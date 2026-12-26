@@ -1,0 +1,16 @@
+Id: V86
+Go: value.go:406
+Fault: `Union.Value` does not check the selector.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -387,8 +387,7 @@
+   match v.Err with
+   | some err => fail err
+   | none =>
+-    if ¬ u.has selector then fail .selector
+-    else composite (mixIn v.root selector)
++    composite (mixIn v.root selector)
+ 
+ /-- value.go:414 `func (u Union) None() Value`. -/
+ def UnionType.None (u : UnionType) : Model.Value :=

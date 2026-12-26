@@ -1,0 +1,13 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "ethlibspec",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../ethlibspec",
+   "configFile": "lakefile.toml"}],
+ "name": "fvssz2",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

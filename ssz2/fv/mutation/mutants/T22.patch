@@ -1,0 +1,15 @@
+Id: T22
+Go: tree.go:108
+Fault: `binaryRoot` stops one level below the root.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -123,7 +123,7 @@
+     -- node, level := t.stack[top], bits.TrailingZeros64(count)
+     let node ← getInt t.stack top
+     let level := trailingZeros64 count
+-    Tree.foldLoop env t.stack (depth - level) level (shr count level - 1) top node
++    Tree.foldLoop env t.stack (depth - level - 1) level (shr count level - 1) top node
+ 
+ /-- The loop of `root` (tree.go:86-88), from `i = next - 1` down to 0:
+ 

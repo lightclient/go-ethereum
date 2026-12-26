@@ -1,0 +1,15 @@
+Id: B31
+Go: hash.go:58
+Fault: Lane `j` of a node is read from byte `4*j`.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -75,7 +75,7 @@
+ 
+ /-- `binary.LittleEndian.Uint64(r[8*j:])` for a root `r` and `j < 5`. -/
+ def Root.lane (r : Root) (j : Nat) : UInt64 :=
+-  le64At r.toList (8 * j)
++  le64At r.toList (4 * j)
+ 
+ /-- The root whose bytes are the first 40 of the list, with zero for a missing byte. -/
+ def Root.ofList (b : List UInt8) : Root :=

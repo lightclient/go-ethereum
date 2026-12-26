@@ -1,0 +1,15 @@
+Id: A04
+Go: hash_amd64.s:57
+Fault: `THETA` shifts right by 62 instead of 63.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -57,7 +57,7 @@
+ def x4Theta (left right : Ymm) : Ymm :=
+   -- VPADDQ right, right, TMP; VPSRLQ $63, right, D; VPOR TMP, D, D; VPXOR left, D, D
+   let tmp := vpaddq right right
+-  let d := vpsrlq 63 right
++  let d := vpsrlq 62 right
+   let d := vpor d tmp
+   vpxor d left
+ 

@@ -1,0 +1,57 @@
+=== FvSsz2Machine.KindSize.correctness: verified ===
+Verified: FvSsz2Machine.KindSize.correctness
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.Kind.size at 0x493a20
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/KindSize.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.KindSize, 36 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Dependency constants in the statement: FvSsz2.Model.Kind (def, FvSsz2.Model.Basic), FvSsz2.Model.Kind.size (def, FvSsz2.Model.Basic)
+  Build: rebuilt Extracted, FvSsz2Machine.KindSize
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (Extracted, FvSsz2.Model.Basic, FvSsz2Machine.KindSize, Janus, Janus.Amd64, Janus.Amd64.Bridge, Janus.Amd64.CABI, Janus.Amd64.CarryNorm, Janus.Amd64.Decode, Janus.Amd64.DecodeAVX, … and 320 more; 330 modules; 327 reused from the replay cache)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: main theorem (the runtime implementation is a variable of the statement, constrained only by the runtime contracts)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: shown by FvSsz2Machine.KindSize.Witness.nonvacuous (kernel-checked witness: a concrete state and runtime satisfying the whole precondition, contract hypotheses included)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/kindSize/verified/FvSsz2Machine.KindSize.correctness.json
+  Statement:
+    FvSsz2Machine.KindSize.correctness (x : BitVec 64) : Janus.Amd64.GoABI.EnsuresResults Extracted.program Extracted.entry [x] 1 (fun s => Janus.Amd64.GoABI.StackWritable s 0 8) fun r => r = [BitVec.ofNat 64 (FvSsz2Machine.KindSize.kindOf x).size]
+  Proof-local definitions used by the statement (part of its meaning):
+    FvSsz2Machine.KindSize.kindOf : BitVec (64 : Nat) → FvSsz2.Model.Kind := fun (x : BitVec (64 : Nat)) => { toBitVec := BitVec.setWidth (8 : Nat) x }  [not round-tripped: read with care]
+  Dependency definitions used by the statement (pinned source; part of its meaning):
+    FvSsz2.Model.Kind : Type := UInt8
+    FvSsz2.Model.Kind.size : FvSsz2.Model.Kind → Nat := fun (k : FvSsz2.Model.Kind) => if k = FvSsz2.Model.kindBool ∨ k = FvSsz2.Model.kindUint8 then (1 : Nat) else if k = FvSsz2.Model.kindUint16 then (2 : Nat) else if k = FvSsz2.Model.kindUint32 then (4 : Nat) else if k = FvSsz2.Model.kindUint64 then (8 : Nat) else if k = FvSsz2.Model.kindUint128 then (16 : Nat) else if k = FvSsz2.Model.kindUint256 then (32 : Nat) else if k = FvSsz2.Model.kindComposite then FvSsz2.Model.chunkSize else (0 : Nat)
+  Report (also): machine/verified/kindSize/verified.json
+=== FvSsz2Machine.KindSize.Witness.nonvacuous: verified ===
+Verified: FvSsz2Machine.KindSize.Witness.nonvacuous
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.Kind.size at 0x493a20
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/KindSize.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.KindSize, 36 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Dependency constants in the statement: FvSsz2.Model.Kind (def, FvSsz2.Model.Basic), FvSsz2.Model.Kind.size (def, FvSsz2.Model.Basic)
+  Build: rebuilt Extracted, FvSsz2Machine.KindSize
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (Extracted, FvSsz2.Model.Basic, FvSsz2Machine.KindSize, Janus, Janus.Amd64, Janus.Amd64.Bridge, Janus.Amd64.CABI, Janus.Amd64.CarryNorm, Janus.Amd64.Decode, Janus.Amd64.DecodeAVX, … and 320 more; 330 modules; 327 reused from the replay cache)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: WITNESS, not a correctness claim: a concrete instance showing its hypotheses and precondition are satisfiable together, for the main theorem FvSsz2Machine.KindSize.correctness (it uses a concrete runtime implementation; the main theorem must be verified separately)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: this is a witness (it is not a correctness claim)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/kindSize/verified/FvSsz2Machine.KindSize.Witness.nonvacuous.json
+  Statement:
+    FvSsz2Machine.KindSize.Witness.nonvacuous : ∃ ret s x, Janus.Amd64.GoABI.RetAddr Extracted.program ret ∧ Janus.Amd64.GoABI.CallSetup0 Extracted.entry [x] s ∧ Janus.Amd64.GoABI.StackWritable s 0 8 ∧ Janus.Amd64.GoABI.Returns (Extracted.program.withExit ret) (s.setRet ret) fun s' => Janus.Amd64.GoABI.ABIReturn (s.setRet ret) s' ∧ Janus.Amd64.GoABI.results 1 s' = [BitVec.ofNat 64 (FvSsz2Machine.KindSize.kindOf x).size]
+  Proof-local definitions used by the statement (part of its meaning):
+    FvSsz2Machine.KindSize.kindOf : BitVec (64 : Nat) → FvSsz2.Model.Kind := fun (x : BitVec (64 : Nat)) => { toBitVec := BitVec.setWidth (8 : Nat) x }  [not round-tripped: read with care]
+  Dependency definitions used by the statement (pinned source; part of its meaning):
+    FvSsz2.Model.Kind : Type := UInt8
+    FvSsz2.Model.Kind.size : FvSsz2.Model.Kind → Nat := fun (k : FvSsz2.Model.Kind) => if k = FvSsz2.Model.kindBool ∨ k = FvSsz2.Model.kindUint8 then (1 : Nat) else if k = FvSsz2.Model.kindUint16 then (2 : Nat) else if k = FvSsz2.Model.kindUint32 then (4 : Nat) else if k = FvSsz2.Model.kindUint64 then (8 : Nat) else if k = FvSsz2.Model.kindUint128 then (16 : Nat) else if k = FvSsz2.Model.kindUint256 then (32 : Nat) else if k = FvSsz2.Model.kindComposite then FvSsz2.Model.chunkSize else (0 : Nat)

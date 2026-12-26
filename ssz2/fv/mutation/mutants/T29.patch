@@ -1,0 +1,15 @@
+Id: T29
+Go: tree.go:216
+Fault: `treeDepth` is one too large for a power of two.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -156,7 +156,7 @@
+ 
+ /-- tree.go:212 `func treeDepth(chunks uint64) int`. -/
+ def treeDepth (chunks : UInt64) : Nat :=
+-  if chunks = 0 then 0 else len64 (chunks - 1)
++  if chunks = 0 then 0 else len64 chunks
+ 
+ /-- tree.go:220 `func mixIn(root Root, n uint64) Root`. -/
+ def mixIn (root : Root) (n : UInt64) : Root :=

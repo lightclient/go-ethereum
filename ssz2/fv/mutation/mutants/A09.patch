@@ -1,0 +1,15 @@
+Id: A09
+Go: hash_amd64.s:106
+Fault: The parity does not have the round constant.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -116,7 +116,7 @@
+   -- VPBROADCASTQ rc, TMP; VPXOR TMP, C0, C0; VMOVDQU C0, (out)
+   let c0 := vpxor c0 (vpbroadcastq rc)
+   let out := ((((out.set 0 c0).set 1 c1).set 2 c2).set 3 c3).set 4 c4
+-  let c : Parity := #v[c0, c1, c2, c3, c4]
++  let c : Parity := #v[x4Chi b0 b1 b2, c1, c2, c3, c4]
+   -- LANE(in, 3, D3, 28, B0); LANE(in, 9, D4, 20, B1); LANE(in, 10, D0, 3, B2);
+   -- LANE(in, 16, D1, 45, B3); LANE(in, 22, D2, 61, B4); ROW(out, 5)
+   let (out, c) := x4Row out c 5 (by decide)

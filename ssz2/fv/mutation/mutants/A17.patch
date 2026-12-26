@@ -1,0 +1,14 @@
+Id: A17
+Go: hash_amd64.go:48
+Fault: The loop of `hashPairs` has fuel for one check of its condition too few.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -251,6 +251,6 @@
+ variable of that name (hash_amd64.go:27), `cpu.X86.HasAVX2`: it is also whether the processor has
+ AVX2, which is why the kernel gets it. -/
+ def hashPairsAvx2 (useAVX2 : Bool) : HashPairs := fun nodes n =>
+-  hashPairsAvx2Loop useAVX2 n (n / 4 + 2) 0 nodes
++  hashPairsAvx2Loop useAVX2 n (n / 4 + 1) 0 nodes
+ 
+ end FvSsz2.Model

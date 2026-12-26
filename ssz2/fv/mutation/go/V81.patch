@@ -1,0 +1,12 @@
+--- a/ssz2/list.go
++++ b/ssz2/list.go
+@@ -33,6 +33,9 @@
+ // NewList returns a List[elem, limit] that has no elements yet. For a list of bytes,
+ // there is [ByteList].
+ func NewList(elem Kind, limit uint64) List {
++	if elem.size() == 0 {
++		elem = KindComposite
++	}
+ 	return List{sequence[binaryStack]{kind: elem, max: limit}}
+ }
+ 

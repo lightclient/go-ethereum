@@ -1,0 +1,15 @@
+Id: V73
+Go: list.go:119
+Fault: `Value` takes the depth from the number of elements instead of the limit.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -475,7 +475,7 @@
+       if s.vector ∧ s.count ≠ s.max then some (fail .length)
+       else do
+         -- depth = treeDepth(chunkCount(s.max, uint64(chunkSize/size)))
+-        let chunks ← chunkCount s.max (chunkSize / size).toUInt64
++        let chunks ← chunkCount s.count (chunkSize / size).toUInt64
+         let depth := treeDepth chunks
+         -- if s.used == 0 { root = s.tree.root(depth) }
+         -- else { t := s.tree; t.add(&s.chunk, 0); root = t.root(depth) }

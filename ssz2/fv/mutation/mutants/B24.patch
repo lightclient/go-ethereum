@@ -1,0 +1,18 @@
+Id: B24
+Go: value.go:104
+Fault: `firstError` returns the last error.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -161,9 +161,9 @@
+ /-- value.go:101 `func firstError(values []Value) error`. -/
+ def firstError : List Value → Option Model.Err
+   | [] => none
+-  | v :: vs => match v.Err with
++  | v :: vs => match firstError vs with
+     | some err => some err
+-    | none => firstError vs
++    | none => v.Err
+ 
+ /-- value.go:112 `func FromRoot(root Root) Value`. -/
+ def FromRoot (root : Root) : Value :=

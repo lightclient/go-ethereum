@@ -1,0 +1,15 @@
+Id: H05
+Go: hash.go:67
+Fault: The first padding byte is one word too far.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -59,7 +59,7 @@
+   let a := a.set 8 (right.lane 3)
+   let a := a.set 9 (right.lane 4)
+   -- a[10] = padFirst
+-  let a := a.set 10 padFirst.toUInt64
++  let a := a.set 11 padFirst.toUInt64
+   -- a[16] = padLast << 56
+   let a := a.set 16 (padLast.toUInt64 <<< 56)
+   -- keccak.F1600(&a)

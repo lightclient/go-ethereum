@@ -1,0 +1,15 @@
+Id: B05
+Go: tree.go:98
+Fault: `TrailingZeros64(0)` is 63 instead of 64.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -39,7 +39,7 @@
+ 
+ /-- `bits.TrailingZeros64(x)`: the number of trailing zero bits of `x`, and 64 for zero. -/
+ def trailingZeros64 (x : UInt64) : Nat :=
+-  go 64 x 0
++  go 63 x 0
+ where
+   /-- At most `fuel` more bits are looked at. -/
+   go : Nat → UInt64 → Nat → Nat

@@ -1,0 +1,15 @@
+Id: H04
+Go: hash.go:55
+Fault: `hash` puts the right node first.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -43,7 +43,7 @@
+ /-- hash.go:55 `func hash(dst, left, right *Root)`: the value that `*dst` gets.
+ 
+ `dst` may be `left` or `right`: the function reads both of them into `a` before it writes `dst`. -/
+-def hash (left right : Root) : Root :=
++def hash (right left : Root) : Root :=
+   -- var a [25]uint64
+   let a : Lanes := Vector.replicate 25 0
+   -- a[j] = binary.LittleEndian.Uint64(left[8*j:]), for j = 0..4

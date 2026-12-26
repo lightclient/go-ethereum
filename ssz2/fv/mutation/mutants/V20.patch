@@ -1,0 +1,15 @@
+Id: V20
+Go: value.go:190
+Fault: `ByteList` takes the depth from the number of bytes instead of the limit.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -123,7 +123,7 @@
+     --     treeDepth(chunkCount(limit, chunkSize))), n))
+     let chunks ← chunkCount n chunkSize.toUInt64
+     let limitChunks ← chunkCount limit chunkSize.toUInt64
+-    let (_, root) ← r.binaryRoot hp chunks (treeDepth limitChunks)
++    let (_, root) ← r.binaryRoot hp chunks (treeDepth chunks)
+     some (composite (mixIn root n))
+ 
+ /-- `math.MaxUint64`. -/

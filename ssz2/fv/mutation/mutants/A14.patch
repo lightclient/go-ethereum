@@ -1,0 +1,15 @@
+Id: A14
+Go: hash_amd64.go:64
+Fault: The AVX2 path drops a node for the slot right after the array instead of panicking.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -211,7 +211,7 @@
+ def x4Store (a : Lanes4) (d : Nat) : Nat → Nat → Array Root → Option (Array Root)
+   | 0, _, nodes => some nodes
+   | todo + 1, i, nodes =>
+-    if nodes.size ≤ d + i then none
++    if nodes.size < d + i then none
+     else
+       let lane := fun (j : Fin 25) => (a[j].toArray.getD i 0)
+       x4Store a d todo (i + 1)

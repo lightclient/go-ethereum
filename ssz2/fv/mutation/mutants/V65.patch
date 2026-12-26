@@ -1,0 +1,15 @@
+Id: V65
+Go: list.go:99
+Fault: `Append` does not clear the chunk after it was flushed.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -454,7 +454,7 @@
+         -- if s.used+size > chunkSize { s.tree.add(&s.chunk, 0); s.chunk, s.used = Root{}, 0 }
+         if s.used + size > chunkSize then do
+           let tree ← s.tree.add rootEnv s.chunk 0
+-          some ({ s with tree := tree, chunk := Root.zero, used := 0 }, none)
++          some ({ s with tree := tree, used := 0 }, none)
+         else some (s, none)
+ 
+ /-- list.go:76 `func (s *sequence[S]) Append(elem Value)`: the new value of `*s`. -/

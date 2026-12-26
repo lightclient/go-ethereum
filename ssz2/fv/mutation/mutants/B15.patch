@@ -1,0 +1,15 @@
+Id: B15
+Go: value.go:71
+Fault: An unknown kind has the size of a composite value instead of 0.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -127,7 +127,7 @@
+   else if k = kindUint128 then 16
+   else if k = kindUint256 then 32
+   else if k = kindComposite then chunkSize
+-  else 0
++  else chunkSize
+ 
+ /-- `Value` (value.go:30): a root, its kind (0 if there is no root) and why there is none (`nil`
+ is `none`). -/

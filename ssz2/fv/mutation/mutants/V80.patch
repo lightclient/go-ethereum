@@ -1,0 +1,15 @@
+Id: V80
+Go: value.go:367
+Fault: An option past the end of the array is dropped instead of panicking.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -334,7 +334,7 @@
+ def UnionType.setOption (u : UnionType) (i : Nat) : Option UnionType :=
+   if h : i / 64 < 2 then
+     some { u with options := u.options.set (i / 64) (u.options[i / 64] ||| (1 : UInt64) <<< (i % 64).toUInt64) }
+-  else none
++  else some u
+ 
+ /-- The loop of `NewUnion` (value.go:366-368), from `i` on, with `todo` iterations left:
+ 

@@ -1,0 +1,15 @@
+Id: H11
+Go: hash.go:47
+Fault: `zeroRoots[d]` is the root of depth `d+1`.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -87,7 +87,7 @@
+ /-- hash.go:46 `var zeroRoots`: `roots[0]` is zero, and `roots[i+1]` is `hash(roots[i], roots[i])`
+ for `i = 0` to `63`. -/
+ def zeroRoots : Vector Root 65 :=
+-  Vector.ofFn fun i => go i.val Root.zero
++  Vector.ofFn fun i => go (i.val + 1) Root.zero
+ where
+   /-- `roots[n]`, given `roots[0]`. -/
+   go : Nat → Root → Root

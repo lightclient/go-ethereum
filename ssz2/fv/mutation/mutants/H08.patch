@@ -1,0 +1,15 @@
+Id: H08
+Go: hash.go:86
+Fault: `shake256` does not panic for a whole block of data.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -70,7 +70,7 @@
+ /-- hash.go:81 `func shake256(data []byte) (out Root)`. It panics for data of a block or more:
+ `block[copy(block[:], data)]` is then `block[136]`. -/
+ def shake256 (data : List UInt8) : Option Root :=
+-  if blockSize ≤ data.length then none
++  if blockSize < data.length then none
+   else
+     -- block[copy(block[:], data)] = padFirst
+     let block := data ++ [padFirst] ++ List.replicate (blockSize - data.length - 1) 0

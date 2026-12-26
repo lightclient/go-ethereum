@@ -1,0 +1,15 @@
+Id: V38
+Go: value.go:338
+Fault: `ProgressiveContainer.Value` stops instead of panicking if no field is left.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -277,7 +277,7 @@
+     else
+       match fields with
+       -- `fields[0]` panics for no fields.
+-      | [] => none
++      | [] => some t
+       | field :: fields => do
+         let t ← t.add rootEnv field.root 0
+         progressiveContainerLoop c todo (i + 1) t fields

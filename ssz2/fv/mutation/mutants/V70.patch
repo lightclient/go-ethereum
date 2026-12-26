@@ -1,0 +1,15 @@
+Id: V70
+Go: list.go:111
+Fault: `Value` returns the first error of `Append` before `ErrIllegalType`.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -467,7 +467,7 @@
+ def Sequence.Value (s : Sequence) : Option Model.Value :=
+   -- size := s.kind.size()
+   let size := s.kind.size
+-  if size = 0 ∨ (s.vector ∧ s.max = 0) then some (fail .illegalType)
++  if size = 0 ∨ (s.vector ∧ s.max = 0) then some (fail (s.err.getD .illegalType))
+   else
+     match s.err with
+     | some err => some (fail err)

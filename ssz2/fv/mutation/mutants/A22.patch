@@ -1,0 +1,15 @@
+Id: A22
+Go: hash_amd64.s:58
+Fault: `VPAND` instead of `VPOR` joins the two parts of a rotated lane.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -22,7 +22,7 @@
+ def vpxor (a b : Ymm) : Ymm := Vector.zipWith (· ^^^ ·) a b
+ 
+ /-- `VPOR b, a, dst`. -/
+-def vpor (a b : Ymm) : Ymm := Vector.zipWith (· ||| ·) a b
++def vpor (a b : Ymm) : Ymm := Vector.zipWith (· &&& ·) a b
+ 
+ /-- `VPANDN c, b, dst`: `^b & c`. -/
+ def vpandn (b c : Ymm) : Ymm := Vector.zipWith (fun b c => ~~~b &&& c) b c

@@ -1,0 +1,15 @@
+Id: V41
+Go: value.go:332
+Fault: `ProgressiveContainer.Value` has a stack of 11 slots, where 12 can be needed.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -292,7 +292,7 @@
+     else if fields.length ≠ c.fields then some (fail .length)
+     else do
+       -- t := tree[binaryStack]{progressive: true}
+-      let t ← progressiveContainerLoop c c.length 0 (Tree.new Root.zero 64 true) fields
++      let t ← progressiveContainerLoop c c.length 0 (Tree.new Root.zero 11 true) fields
+       -- root := t.root(0); hash(&root, &root, &c.active)
+       let root ← t.root rootEnv 0
+       some (composite (hash root c.active))

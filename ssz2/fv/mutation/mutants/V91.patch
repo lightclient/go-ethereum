@@ -1,0 +1,15 @@
+Id: V91
+Go: value.go:334
+Fault: `ProgressiveContainer.Value` takes a position past the end of the chunk for an inactive one instead of panicking.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -270,7 +270,7 @@
+     Nat → Nat → Tree Root → List Value → Option (Tree Root)
+   | 0, _, t, _ => some t
+   | todo + 1, i, t, fields => do
+-    let byte ← c.active[i / 8]?
++    let byte ← some (c.active[i / 8]?.getD 0)
+     if byte >>> (i % 8).toUInt8 &&& 1 = 0 then do
+       let t ← t.add rootEnv zeroRoots[0] 0
+       progressiveContainerLoop c todo (i + 1) t fields

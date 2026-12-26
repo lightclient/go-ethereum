@@ -1,0 +1,40 @@
+{
+  "schema": 2,
+  "extractorVersion": "0.2.0",
+  "binary": "../../../build/harness-amd64",
+  "binarySha256": "abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45",
+  "goVersion": "go1.26.10",
+  "mainModule": "fvssz2harness",
+  "goos": "linux",
+  "goarch": "amd64",
+  "goamd64": "v1",
+  "symbolSource": "symtab",
+  "symbol": "github.com/ethereum/go-ethereum/ssz2.keccakF1600x4.abi0",
+  "address": "0x4962c0",
+  "size": 2760,
+  "entryABI": "ABI0",
+  "entrySource": "assembly",
+  "maxFunctions": 64,
+  "functions": [
+    {
+      "name": "github.com/ethereum/go-ethereum/ssz2.keccakF1600x4.abi0",
+      "address": "0x4962c0",
+      "size": 2760,
+      "words": 0,
+      "bytes": 2760
+    }
+  ],
+  "stubs": [
+    {
+      "name": "runtime.morestack_noctxt.abi0",
+      "address": "0x47ba60",
+      "kind": "morestack"
+    }
+  ],
+  "unresolvedBranches": [],
+  "data": [],
+  "dataReferences": [],
+  "skippedData": [],
+  "extracted": "Extracted.lean",
+  "extractedSha256": "c5f1bdd140be7657fd3b30b48877d96cd9a3aa7fd398f63b2a5c8a73d7dc5622"
+}

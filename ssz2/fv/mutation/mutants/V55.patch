@@ -1,0 +1,15 @@
+Id: V55
+Go: list.go:27
+Fault: `NewVector` returns a list.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -417,7 +417,7 @@
+ 
+ /-- list.go:26 `func NewVector(elem Kind, length uint64) Vector`. -/
+ def NewVector (elem : Kind) (length : UInt64) : Sequence :=
+-  { kind := elem, vector := true, max := length, count := 0, err := none, chunk := Root.zero,
++  { kind := elem, vector := false, max := length, count := 0, err := none, chunk := Root.zero,
+     used := 0, tree := Tree.new Root.zero 64 }
+ 
+ /-- list.go:35 `func NewList(elem Kind, limit uint64) List`. -/

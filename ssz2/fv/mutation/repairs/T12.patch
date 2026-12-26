@@ -1,0 +1,40 @@
+--- a/lean/FvSsz2/Proofs/Trees/Frontier.lean
++++ b/lean/FvSsz2/Proofs/Trees/Frontier.lean
+@@ -89,13 +89,34 @@
+     (by rw [size]; exact h.nodes_lt_64 lt) (by omega)
+   exact ⟨t', run, h', size'.trans size⟩
+ 
+-/-- With 64 slots, `add` panics for a tree of 10,262,108,525,908 chunks: `t.stack[t.nodes]` is
+-slot 64. -/
++/-- The loop of `add` panics if it merges with a slot past the end of the stack. -/
++theorem addLoop_none (env : Env α) (fuel : Nat) {c : UInt64} {nodes : Nat} {stack : Array α}
++    (odd : c.toNat % 2 = 1) (right : stack[nodes + 1]? = none) :
++    Tree.addLoop env (fuel + 1) c (nodes + 1) stack = none := by
++  cases left : stack[nodes]? <;>
++    rw [Tree.addLoop, and_one_beq_one, decide_eq_true odd] <;> simp [left, right]
++
++/-- With 64 slots, `add` panics for a tree of 10,262,108,525,908 chunks. It does not panic for
++`t.stack[t.nodes]`, but the count is `2 ^ 42 - 1`, and the loop reads slot 64. -/
+ theorem frontier_add_none (env : Env α) {t : Tree α} {chunks : List α} (chunk : α)
+     (h : ProgressiveHolds env t chunks) (size : t.stack.size = 64)
+     (eq : chunks.length = 10262108525908) : t.add env chunk 0 = none := by
++  have full : t.nodes = 63 + 1 := (h.nodes_eq_64 eq).2
++  obtain ⟨_, k, pre, tops, cur, rfl, complete, _, _, small, frontier'⟩ := h
++  have odd : (Model.shr t.count 0).toNat % 2 = 1 := by
++    have total : 3 * (pre ++ cur).length + 1 = 4 ^ k + 3 * cur.length := by
++      rw [List.length_append, ← complete.length_pre]
++      omega
++    obtain ⟨rfl, _⟩ := live_eq_64 small total eq
++    rw [toNat_shr, Nat.pow_zero, Nat.div_one, frontier'.count]
++    omega
++  have loop : Tree.addLoop env 65 (Model.shr t.count 0) t.nodes
++      (t.stack.setIfInBounds t.nodes chunk) = none := by
++    rw [full]
++    exact addLoop_none env 64 odd (Array.getElem?_eq_none (by simp [size]))
+   unfold Tree.add
+-  rw [ite_eq_left (by rw [size, (h.nodes_eq_64 eq).2]; omega)]
++  rw [ite_eq_right (by omega)]
++  simp only [loop, Option.bind_eq_bind, Option.bind_none]
+ 
+ /-! ## From the zero value -/
+ 

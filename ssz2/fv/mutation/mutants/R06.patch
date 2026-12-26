@@ -1,0 +1,15 @@
+Id: R06
+Go: tree.go:194
+Fault: `blockRoot` pads with a zeroed chunk at every level.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -101,7 +101,7 @@
+   | todo + 1, level, n, nodes => do
+     let (n, nodes) ←
+       if n % 2 = 1 then do
+-        let zero ← zeroRoots[level]?
++        let zero ← zeroRoots[0]?
+         if nodes.size ≤ n then none else some (n + 1, nodes.setIfInBounds n zero)
+       else some (n, nodes)
+     let n := n / 2

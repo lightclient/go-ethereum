@@ -1,0 +1,15 @@
+Id: V62
+Go: list.go:90
+Fault: `Append` gives `ErrLimit` for too many elements of a vector.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -437,7 +437,7 @@
+   | some err => some (s, some err)
+   | none =>
+     if elem.kind ≠ s.kind then some (s, some .elementType)
+-    else if s.count = s.max ∧ s.vector then some (s, some .length)
++    else if s.count = s.max ∧ s.vector then some (s, some .limit)
+     else if s.count = s.max then some (s, some .limit)
+     else
+       -- s.count++

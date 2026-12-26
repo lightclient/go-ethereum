@@ -1,0 +1,15 @@
+Id: T09
+Go: tree.go:71
+Fault: The trees of a progressive tree grow by 2 instead of 4.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -67,7 +67,7 @@
+     let count := t.count + shl 1 depth
+     -- if t.progressive && t.depth < 64 && t.count == 1<<t.depth { t.count = 0; t.depth += 2 }
+     if t.progressive ∧ t.depth < 64 ∧ count = shl 1 t.depth then
+-      some { t with depth := t.depth + 2, count := 0, nodes := nodes, stack := stack }
++      some { t with depth := t.depth + 1, count := 0, nodes := nodes, stack := stack }
+     else
+       some { t with count := count, nodes := nodes, stack := stack }
+ 

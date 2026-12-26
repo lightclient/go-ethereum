@@ -1,0 +1,15 @@
+Id: R05
+Go: tree.go:131
+Fault: The loop of `next` has fuel for one check of its condition too few.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -70,7 +70,7 @@
+ 
+ /-- tree.go:129 `func (r *reader) next(chunk *Root)`: the new values of `*r` and `*chunk`. -/
+ def Reader.next (r : Reader) (chunk : Root) : Option (Reader × Root) :=
+-  Reader.nextLoop (r.parts.length - r.index + 2) r chunk 0
++  Reader.nextLoop (r.parts.length - r.index) r chunk 0
+ 
+ /-- The first loop of `blockRoot` (tree.go:189-191), from `i` on, with `todo` iterations left:
+ 

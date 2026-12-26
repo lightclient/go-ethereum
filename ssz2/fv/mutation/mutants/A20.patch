@@ -1,0 +1,17 @@
+Id: A20
+Go: hash_amd64.s:56
+Fault: `VPADDD` instead of `VPADDQ` loses the carry between the halves of a word.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -28,7 +28,9 @@
+ def vpandn (b c : Ymm) : Ymm := Vector.zipWith (fun b c => ~~~b &&& c) b c
+ 
+ /-- `VPADDQ b, a, dst`. -/
+-def vpaddq (a b : Ymm) : Ymm := Vector.zipWith (· + ·) a b
++def vpaddq (a b : Ymm) : Ymm :=
++  let add32 (a b : UInt64) : UInt64 := (a >>> 32 + b >>> 32) <<< 32 ||| (a + b) &&& 0xffffffff
++  Vector.zipWith add32 a b
+ 
+ /-- `VPSLLQ $n, a, dst`, for `n < 64`. -/
+ def vpsllq (n : UInt64) (a : Ymm) : Ymm := a.map (· <<< n)

@@ -1,0 +1,15 @@
+Id: A27
+Go: hash_amd64.s:138
+Fault: The model of the kernel gives a result on a processor without AVX2, where the program crashes.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -168,7 +168,7 @@
+ instructions, and a processor without AVX2 stops the program at the first of them: that is `none`
+ here, like a panic. -/
+ def keccakF1600x4OnCpu (hasAVX2 : Bool) (a : Lanes4) (rc : Vector UInt64 24) : Option Lanes4 :=
+-  if hasAVX2 then some (keccakF1600x4 a rc) else none
++  some (keccakF1600x4 a rc)
+ 
+ /-- The first inner loop of the AVX2 path of `hashPairs` (hash_amd64.go:53-60), for the `m` pairs
+ from `nodes[2*d]` on: the value of `a`.

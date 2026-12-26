@@ -1,0 +1,15 @@
+Id: R04
+Go: tree.go:132
+Fault: `next` returns instead of panicking if the offset is past the end of the part.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -56,7 +56,7 @@
+       -- `r.parts[r.index]` panics past the end.
+       let whole ← r.parts[r.index]?
+       -- `r.parts[r.index][r.offset:]` panics for an offset past the end.
+-      if whole.length < r.offset then none
++      if whole.length < r.offset then some (r, chunk)
+       else
+         let part := whole.drop r.offset
+         if n = 0 ∧ chunkSize ≤ part.length then

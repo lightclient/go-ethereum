@@ -1,0 +1,12 @@
+--- a/lean/FvSsz2/Proofs/Composites/ActiveFields.lean
++++ b/lean/FvSsz2/Proofs/Composites/ActiveFields.lean
+@@ -92,7 +92,8 @@
+         split at h
+         · obtain ⟨bs, hbs⟩ := ih (i + 1) _ (by omega) h
+           exact ⟨true :: bs, by rw [hd, hbs]; rfl⟩
+-        · contradiction
++        · obtain ⟨bs, hbs⟩ := ih (i + 1) _ (by omega) h
++          exact ⟨true :: bs, by rw [hd, hbs]; rfl⟩
+       · contradiction
+ 
+ /-- Every well-formed active-fields string constructs a container with the stated bits. -/

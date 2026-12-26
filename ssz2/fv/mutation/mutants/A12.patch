@@ -1,0 +1,15 @@
+Id: A12
+Go: hash_amd64.go:58
+Fault: The first padding byte of the AVX2 path is that of SHA3.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -195,7 +195,7 @@
+     | some (left, right) =>
+       if lane.val < 5 then left.lane lane.val
+       else if lane.val < 10 then right.lane (lane.val - 5)
+-      else if lane.val = 10 then 0x1f
++      else if lane.val = 10 then 0x06
+       else if lane.val = 16 then (1 : UInt64) <<< 63
+       else 0)
+ 

@@ -1,0 +1,15 @@
+Id: T24
+Go: tree.go:87
+Fault: `root` swaps the two children of the spine of a progressive tree.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -135,7 +135,7 @@
+   | 0, node => some node
+   | next + 1, node => do
+     let left ← stack[next]?
+-    rootLoop env stack next (env.hash left node)
++    rootLoop env stack next (env.hash node left)
+ 
+ /-- tree.go:77 `func (t *tree[S]) root(depth int) Root`. It does not change `*t`. -/
+ def Tree.root [DecidableEq α] (env : Env α) (t : Tree α) (depth : Nat) : Option α :=

@@ -1,0 +1,15 @@
+Id: A05
+Go: hash_amd64.s:71
+Fault: `CHI` leaves out the lane itself.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -72,7 +72,7 @@
+ /-- `CHI(out, i, Ba, Bb, Bc, E)` (hash_amd64.s:68): "sets E and out[i] to Ba ^ (^Bb & Bc)". -/
+ def x4Chi (ba bb bc : Ymm) : Ymm :=
+   -- VPANDN Bc, Bb, E; VPXOR Ba, E, E; VMOVDQU E, (32*(i))(out)
+-  vpxor (vpandn bb bc) ba
++  vpandn bb bc
+ 
+ /-- The parities `C0` to `C4` of the columns. -/
+ abbrev Parity := Vector Ymm 5

@@ -1,0 +1,11 @@
+--- a/ssz2/tree.go
++++ b/ssz2/tree.go
+@@ -130,7 +130,7 @@
+ 	n := 0
+ 	for n < chunkSize && r.index < len(r.parts) {
+ 		part := r.parts[r.index][r.offset:]
+-		if n == 0 && len(part) >= chunkSize {
++		if n == 0 {
+ 			*chunk = Root(part[:chunkSize])
+ 			r.offset += chunkSize
+ 			return

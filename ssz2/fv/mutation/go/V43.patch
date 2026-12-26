@@ -1,0 +1,11 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -393,7 +393,7 @@
+ }
+ 
+ func (u *Union) has(selector uint64) bool {
+-	return selector <= maxSelector && u.options[selector/64]>>(selector%64)&1 == 1
++	return selector <= 255 && u.options[selector/64]>>(selector%64)&1 == 1
+ }
+ 
+ // Value returns the value of the union that holds v, a value of the type that the

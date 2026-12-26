@@ -1,0 +1,15 @@
+Id: V46
+Go: value.go:362
+Fault: `NewUnion` allows `None` as the only option.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -351,7 +351,7 @@
+ /-- value.go:361 `func NewUnion(options int, hasNone bool) Union`. -/
+ def NewUnion (options : Int) (hasNone : Bool) : Option UnionType :=
+   -- if options < 1 || options > maxSelector+1 || hasNone && options == 1 { panic(...) }
+-  if options < 1 ∨ options > maxSelector + 1 ∨ (hasNone ∧ options = 1) then none
++  if options < 1 ∨ options > maxSelector + 1 then none
+   else do
+     let u ← newUnionLoop options.toNat 0 UnionType.zero
+     -- if hasNone { u.options[0] &^= 1; u.none = true }

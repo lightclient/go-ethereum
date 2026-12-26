@@ -1,0 +1,15 @@
+Id: V71
+Go: list.go:115
+Fault: `Value` allows a vector with too few elements.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -472,7 +472,7 @@
+     match s.err with
+     | some err => some (fail err)
+     | none =>
+-      if s.vector ∧ s.count ≠ s.max then some (fail .length)
++      if s.vector ∧ s.count > s.max then some (fail .length)
+       else do
+         -- depth = treeDepth(chunkCount(s.max, uint64(chunkSize/size)))
+         let chunks ← chunkCount s.max (chunkSize / size).toUInt64

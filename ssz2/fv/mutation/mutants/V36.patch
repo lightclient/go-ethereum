@@ -1,0 +1,15 @@
+Id: V36
+Go: value.go:302
+Fault: `NewProgressiveContainer` allows a 0 as the last entry.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -251,7 +251,7 @@
+   -- c := ProgressiveContainer{length: len(activeFields)}
+   let c : ProgressiveContainer := { active := Root.zero, length := activeFields.length, fields := 0 }
+   -- if c.length == 0 || c.length > bitsPerChunk || activeFields[c.length-1] != '1' { panic(...) }
+-  if c.length = 0 ∨ c.length > bitsPerChunk ∨ activeFields.getLast? ≠ some 0x31 then none
++  if c.length = 0 ∨ c.length > bitsPerChunk then none
+   else newProgressiveContainerLoop activeFields c.length 0 c
+ 
+ /-- The loop of `ProgressiveContainer.Value` (value.go:333-340), from `i` on, with `todo`

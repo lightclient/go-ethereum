@@ -1,0 +1,18 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -99,12 +99,13 @@
+ 
+ // firstError returns the first error of the values that a composite one is made of.
+ func firstError(values []Value) error {
++	var last error
+ 	for i := range values {
+ 		if err := values[i].Err(); err != nil {
+-			return err
++			last = err
+ 		}
+ 	}
+-	return nil
++	return last
+ }
+ 
+ // FromRoot returns the composite value that has the given root. It is for a part of

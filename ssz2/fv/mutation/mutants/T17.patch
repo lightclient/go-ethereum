@@ -1,0 +1,15 @@
+Id: T17
+Go: tree.go:98
+Fault: The trimming in `binaryRoot` returns what it has when its fuel is used up.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -81,7 +81,7 @@
+ It returns `top` and `count`. Every iteration clears a bit of `count`. -/
+ def Tree.trimLoop [DecidableEq α] (env : Env α) (stack : Array α) :
+     Nat → Int → UInt64 → Option (Int × UInt64)
+-  | 0, _, _ => none
++  | 0, top, count => some (top, count)
+   | fuel + 1, top, count =>
+     if count = 0 then some (top, count)
+     else do

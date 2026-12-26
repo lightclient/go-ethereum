@@ -1,0 +1,13 @@
+--- a/lean/FvSsz2/Proofs/Avx2/Pairs.lean
++++ b/lean/FvSsz2/Proofs/Avx2/Pairs.lean
+@@ -94,9 +94,7 @@
+       obtain ⟨next, hstore, wn⟩ := store src d m (by omega) _ correct m 0 (by omega) nodes w
+       dsimp only [m] at hload hstore
+       have cpu : keccakF1600x4OnCpu useAVX2 a roundConstants =
+-          some (keccakF1600x4 a roundConstants) := by
+-        rw [keccakF1600x4OnCpu, avx2.1]
+-        rfl
++          some (keccakF1600x4 a roundConstants) := rfl
+       simp only [hload, cpu, hstore, Option.bind_eq_bind, Option.bind_some]
+       rw [ite_eq_right (show ¬ n < d + min (n - d) 4 by omega)]
+       exact ih (d + m) hdm (by omega) next wn

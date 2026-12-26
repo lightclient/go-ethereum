@@ -1,0 +1,15 @@
+Id: T07
+Go: tree.go:62
+Fault: `add` merges once too often.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -60,7 +60,7 @@
+   if t.stack.size ≤ t.nodes then none
+   else do
+     let stack := t.stack.setIfInBounds t.nodes node
+-    let (nodes, stack) ← Tree.addLoop env 65 (shr t.count depth) t.nodes stack
++    let (nodes, stack) ← Tree.addLoop env 65 (shr t.count depth * 2 + 1) t.nodes stack
+     -- t.nodes++
+     let nodes := nodes + 1
+     -- t.count += 1 << depth

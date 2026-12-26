@@ -1,0 +1,15 @@
+Id: R07
+Go: tree.go:194
+Fault: `blockRoot` pads with the zero root of the level above.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -101,7 +101,7 @@
+   | todo + 1, level, n, nodes => do
+     let (n, nodes) ←
+       if n % 2 = 1 then do
+-        let zero ← zeroRoots[level]?
++        let zero ← zeroRoots[level + 1]?
+         if nodes.size ≤ n then none else some (n + 1, nodes.setIfInBounds n zero)
+       else some (n, nodes)
+     let n := n / 2

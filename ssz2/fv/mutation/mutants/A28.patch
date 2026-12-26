@@ -1,0 +1,15 @@
+Id: A28
+Go: hash_amd64.go:56
+Fault: `src[2*i+1]` past the end of the slice is a zeroed node in the AVX2 path instead of a panic.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -187,7 +187,7 @@
+ def x4Load (nodes : Array Root) (d m : Nat) : Option Lanes4 := do
+   let pairs ← (List.range m).mapM fun i => do
+     let left ← nodes[2 * (d + i)]?
+-    let right ← nodes[2 * (d + i) + 1]?
++    let right ← some (nodes[2 * (d + i) + 1]?.getD Root.zero)
+     pure (left, right)
+   some (Vector.ofFn fun lane : Fin 25 => Vector.ofFn fun i : Fin 4 =>
+     match pairs[i.val]? with

@@ -1,0 +1,18 @@
+Id: V61
+Go: list.go:87
+Fault: `Append` checks for too many elements before the kind.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -436,9 +436,9 @@
+   match elem.Err with
+   | some err => some (s, some err)
+   | none =>
+-    if elem.kind ≠ s.kind then some (s, some .elementType)
+-    else if s.count = s.max ∧ s.vector then some (s, some .length)
++    if s.count = s.max ∧ s.vector then some (s, some .length)
+     else if s.count = s.max then some (s, some .limit)
++    else if elem.kind ≠ s.kind then some (s, some .elementType)
+     else
+       -- s.count++
+       let s := { s with count := s.count + 1 }

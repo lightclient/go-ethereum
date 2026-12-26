@@ -1,0 +1,15 @@
+Id: T28
+Go: tree.go:205
+Fault: `chunkCount` returns 0 instead of panicking for a divisor of 0.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -150,7 +150,7 @@
+ 
+ /-- tree.go:204 `func chunkCount(n, perChunk uint64) uint64`. A zero `perChunk` panics. -/
+ def chunkCount (n perChunk : UInt64) : Option UInt64 :=
+-  if perChunk = 0 then none
++  if perChunk = 0 then some 0
+   else if n % perChunk ≠ 0 then some (n / perChunk + 1)
+   else some (n / perChunk)
+ 

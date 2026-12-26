@@ -1,0 +1,15 @@
+Id: V40
+Go: value.go:342
+Fault: `ProgressiveContainer.Value` puts `active_fields` before the root.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -295,7 +295,7 @@
+       let t ← progressiveContainerLoop c c.length 0 (Tree.new Root.zero 64 true) fields
+       -- root := t.root(0); hash(&root, &root, &c.active)
+       let root ← t.root rootEnv 0
+-      some (composite (hash root c.active))
++      some (composite (hash c.active root))
+ 
+ /-! ## Unions (value.go:347-420) -/
+ 

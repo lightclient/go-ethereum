@@ -1,0 +1,35 @@
+--- a/lean/FvSsz2/Proofs/Trees/Root.lean
++++ b/lean/FvSsz2/Proofs/Trees/Root.lean
+@@ -35,7 +35,7 @@
+     (table : env.zeroRoots[trailingZeros64 count]? = some zero) :
+     Tree.trimLoop env stack (fuel + 1) (top : Int) count
+       = if node = zero then
+-          Tree.trimLoop env stack fuel ((top : Int) - 1) (count &&& (count - 1))
++          some ((top : Int) - 1, count &&& (count - 1))
+         else some ((top : Int), count) := by
+   rw [Tree.trimLoop, ite_eq_right nonzero, getInt_natCast, get, table]
+   rfl
+@@ -83,15 +83,14 @@
+         exact zeroRoots_get law (by omega)
+       rw [top, trimLoop_step env fuel zero get table]
+       by_cases isZero : blockRoot env.hash f z (2 * m) = zeroRoot env.hash env.zero z
+-      · have step := ih (count &&& (count - 1))
+-        rw [toNat_and_pred hm, popCount_mul_two_pow, popCount_double, stackOf_chunks,
+-          stackOf_double] at step
+-        have smaller : 2 * m * 2 ^ z ≤ (2 * m + 1) * 2 ^ z := Nat.mul_le_mul_right _ (by omega)
+-        obtain ⟨count', run, fits', is'', root⟩ := step (by omega) (by omega) is'.left
+-        refine ⟨count', ?_, fits', is'', root.trans ?_⟩
+-        · rw [ite_eq_left isZero]
+-          exact run
+-        · rw [hm]
++      · have smaller : 2 * m * 2 ^ z ≤ (2 * m + 1) * 2 ^ z := Nat.mul_le_mul_right _ (by omega)
++        refine ⟨count &&& (count - 1), ?_, ?_, ?_, ?_⟩
++        · rw [ite_eq_left isZero, toNat_and_pred hm, popCount_mul_two_pow, popCount_double]
++        · rw [toNat_and_pred hm]
++          omega
++        · rw [toNat_and_pred hm, stackOf_chunks, stackOf_double]
++          exact is'.left
++        · rw [toNat_and_pred hm, hm]
+           exact subtreeRoot_cut_block env.hash env.zero f level isZero
+       · refine ⟨count, ?_, fits, is, rfl⟩
+         rw [ite_eq_right isZero, top]

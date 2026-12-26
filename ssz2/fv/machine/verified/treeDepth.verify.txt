@@ -1,0 +1,51 @@
+=== FvSsz2Machine.TreeDepth.correctness: verified ===
+Verified: FvSsz2Machine.TreeDepth.correctness
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.treeDepth at 0x493900
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/TreeDepth.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.TreeDepth, 36 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Dependency constants in the statement: FvSsz2.Model.treeDepth (def, FvSsz2.Model.Tree)
+  Build: rebuilt Extracted, FvSsz2Machine.Bits, FvSsz2Machine.TreeDepth
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (EthLib.Base.Bytes, EthLib.Cryptography.Hash.Keccak, Extracted, FvSsz2.Model.Basic, FvSsz2.Model.Hash, FvSsz2.Model.Tree, FvSsz2Machine.Bits, FvSsz2Machine.TreeDepth, Janus, Janus.Amd64, … and 325 more; 335 modules; 331 reused from the replay cache)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: main theorem (the runtime implementation is a variable of the statement, constrained only by the runtime contracts)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: shown by FvSsz2Machine.TreeDepth.Witness.nonvacuous (kernel-checked witness: a concrete state and runtime satisfying the whole precondition, contract hypotheses included)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/treeDepth/verified/FvSsz2Machine.TreeDepth.correctness.json
+  Statement:
+    FvSsz2Machine.TreeDepth.correctness (chunks : BitVec 64) : Janus.Amd64.GoABI.EnsuresResults Extracted.program Extracted.entry [chunks] 1 (fun s => Janus.Amd64.GoABI.StackWritable s 0 8) fun r => r = [BitVec.ofNat 64 (FvSsz2.Model.treeDepth { toBitVec := chunks })]
+  Dependency definitions used by the statement (pinned source; part of its meaning):
+    FvSsz2.Model.treeDepth : UInt64 → Nat := fun (chunks : UInt64) => if chunks = (0 : UInt64) then (0 : Nat) else FvSsz2.Model.len64 (chunks - (1 : UInt64))
+  Report (also): machine/verified/treeDepth/verified.json
+=== FvSsz2Machine.TreeDepth.Witness.nonvacuous: verified ===
+Verified: FvSsz2Machine.TreeDepth.Witness.nonvacuous
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.treeDepth at 0x493900
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/TreeDepth.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.TreeDepth, 36 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Dependency constants in the statement: FvSsz2.Model.treeDepth (def, FvSsz2.Model.Tree)
+  Build: rebuilt Extracted, FvSsz2Machine.Bits, FvSsz2Machine.TreeDepth
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (EthLib.Base.Bytes, EthLib.Cryptography.Hash.Keccak, Extracted, FvSsz2.Model.Basic, FvSsz2.Model.Hash, FvSsz2.Model.Tree, FvSsz2Machine.Bits, FvSsz2Machine.TreeDepth, Janus, Janus.Amd64, … and 325 more; 335 modules; 331 reused from the replay cache)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: WITNESS, not a correctness claim: a concrete instance showing its hypotheses and precondition are satisfiable together, for the main theorem FvSsz2Machine.TreeDepth.correctness (it uses a concrete runtime implementation; the main theorem must be verified separately)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: this is a witness (it is not a correctness claim)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/treeDepth/verified/FvSsz2Machine.TreeDepth.Witness.nonvacuous.json
+  Statement:
+    FvSsz2Machine.TreeDepth.Witness.nonvacuous : ∃ ret s chunks, Janus.Amd64.GoABI.RetAddr Extracted.program ret ∧ Janus.Amd64.GoABI.CallSetup0 Extracted.entry [chunks] s ∧ Janus.Amd64.GoABI.StackWritable s 0 8 ∧ Janus.Amd64.GoABI.Returns (Extracted.program.withExit ret) (s.setRet ret) fun s' => Janus.Amd64.GoABI.ABIReturn (s.setRet ret) s' ∧ Janus.Amd64.GoABI.results 1 s' = [BitVec.ofNat 64 (FvSsz2.Model.treeDepth { toBitVec := chunks })]
+  Dependency definitions used by the statement (pinned source; part of its meaning):
+    FvSsz2.Model.treeDepth : UInt64 → Nat := fun (chunks : UInt64) => if chunks = (0 : UInt64) then (0 : Nat) else FvSsz2.Model.len64 (chunks - (1 : UInt64))

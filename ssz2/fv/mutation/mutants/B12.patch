@@ -1,0 +1,15 @@
+Id: B12
+Go: value.go:42
+Fault: `KindBool` is the same number as `KindUint8`.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -109,7 +109,7 @@
+ abbrev Kind := UInt8
+ 
+ /-- The kinds of values (value.go:41-50). -/
+-def kindBool : Kind := 1
++def kindBool : Kind := 2
+ def kindUint8 : Kind := 2
+ def kindUint16 : Kind := 3
+ def kindUint32 : Kind := 4

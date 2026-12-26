@@ -1,0 +1,15 @@
+Id: B23
+Go: value.go:84
+Fault: `Root` returns the root without the error.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -156,7 +156,7 @@
+ 
+ /-- value.go:83 `func (v Value) Root() (Root, error)`. -/
+ def Value.Root (v : Value) : Model.Root × Option Model.Err :=
+-  (v.root, v.Err)
++  (v.root, none)
+ 
+ /-- value.go:101 `func firstError(values []Value) error`. -/
+ def firstError : List Value → Option Model.Err

@@ -1,0 +1,15 @@
+Id: T37
+Go: tree.go:113
+Fault: `zeroRoots[level]` past the end of the table is a zeroed chunk instead of a panic.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -110,7 +110,7 @@
+       let left ← getInt stack (top - 1)
+       foldLoop env stack steps (level + 1) (c >>> 1) (top - 1) (env.hash left node)
+     else do
+-      let zero ← env.zeroRoots[level]?
++      let zero ← some (env.zeroRoots[level]?.getD env.zero)
+       foldLoop env stack steps (level + 1) (c >>> 1) top (env.hash node zero)
+ 
+ /-- tree.go:94 `func (t *tree[S]) binaryRoot(depth int) Root`. -/

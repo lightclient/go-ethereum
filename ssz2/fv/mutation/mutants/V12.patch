@@ -1,0 +1,15 @@
+Id: V12
+Go: value.go:253
+Fault: `totalLen` checks the sum after adding, when it can have overflowed.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -77,7 +77,7 @@
+   | [], n => (n, none)
+   | part :: parts, n =>
+     let size := part.length.toUInt64
+-    if size > limit - n then (0, some .limit)
++    if n + size > limit then (0, some .limit)
+     else totalLenFrom limit parts (n + size)
+ 
+ /-- value.go:249 `func totalLen[T any](limit uint64, parts [][]T) (uint64, error)`. -/

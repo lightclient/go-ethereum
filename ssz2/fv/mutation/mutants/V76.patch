@@ -1,0 +1,15 @@
+Id: V76
+Go: signing.go:21
+Fault: The prefix of a signing hash is 0x80.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -489,7 +489,7 @@
+ /-! ## Signing hashes (signing.go) -/
+ 
+ /-- `signingPrefix` (signing.go:21). -/
+-def signingPrefix : UInt8 := 0x81
++def signingPrefix : UInt8 := 0x80
+ 
+ /-- `Domain` (signing.go:24): `type Domain [40]byte`. -/
+ abbrev Domain := Vector UInt8 40

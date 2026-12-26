@@ -1,0 +1,14 @@
+Id: V87
+Go: value.go:328
+Fault: `ProgressiveContainer.Value` does not check the number of fields.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -289,7 +289,6 @@
+   | some err => some (fail err)
+   | none =>
+     if c.length = 0 then some (fail .illegalType)
+-    else if fields.length ≠ c.fields then some (fail .length)
+     else do
+       -- t := tree[binaryStack]{progressive: true}
+       let t ← progressiveContainerLoop c c.length 0 (Tree.new Root.zero 64 true) fields

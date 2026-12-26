@@ -1,0 +1,15 @@
+Id: R12
+Go: tree.go:173
+Fault: The loop of `binaryRoot` has fuel for one check of its condition too few.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -156,7 +156,7 @@
+   else do
+     -- var t tree[binaryStack]
+     let t : Tree Root := Tree.new Root.zero 64
+-    let (r, t) ← Reader.blocksLoop hp (n.toNat / 2 ^ blockDepth + 2) r t n
++    let (r, t) ← Reader.blocksLoop hp (n.toNat / 2 ^ blockDepth + 1) r t n
+     -- return t.root(depth)
+     let root ← t.root rootEnv depth
+     some (r, root)

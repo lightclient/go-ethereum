@@ -1,0 +1,15 @@
+Id: T03
+Go: tree.go:62
+Fault: The loop of `add` has fuel for 62 merges, where 63 can be needed.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -60,7 +60,7 @@
+   if t.stack.size ≤ t.nodes then none
+   else do
+     let stack := t.stack.setIfInBounds t.nodes node
+-    let (nodes, stack) ← Tree.addLoop env 65 (shr t.count depth) t.nodes stack
++    let (nodes, stack) ← Tree.addLoop env 63 (shr t.count depth) t.nodes stack
+     -- t.nodes++
+     let nodes := nodes + 1
+     -- t.count += 1 << depth

@@ -1,0 +1,5 @@
+# The binary under verification. scripts/build-harness.sh rebuilds build/harness-amd64 from go/harness with exactly these settings; scripts/verify-machine.sh stops on a mismatch.
+# source:    go/harness, with package ssz2 and crypto/keccak of go-ethereum in go/harness/geth (scripts/go-source.sh compares them with the checkout), holiman/uint256 v1.3.2, golang.org/x/sys v0.47.0
+# toolchain: GOTOOLCHAIN=go1.26.10 (the newest Go that Janus v0.4.0 has runtime pins for)
+# flags:     CGO_ENABLED=0 GOOS=linux GOARCH=amd64 GOAMD64=v1 go build -trimpath -buildvcs=false -o ../../build/harness-amd64 .   (run in go/harness)
+abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45  harness-amd64

@@ -1,0 +1,41 @@
+--- a/lean/FvSsz2/Proofs/Trees/Add.lean
++++ b/lean/FvSsz2/Proofs/Trees/Add.lean
+@@ -194,7 +194,7 @@
+     (loop : Tree.addLoop env 65 (shr t.count d) t.nodes (t.stack.setIfInBounds t.nodes node)
+       = some (nodes, stack)) :
+     t.add env node d =
+-      some (if t.progressive = true ∧ t.depth < 64 ∧ t.count + shl 1 d = shl 1 t.depth then
++      some (if t.progressive = true ∧ t.count + shl 1 d = shl 1 t.depth then
+         { t with depth := t.depth + 2, count := 0, nodes := nodes + 1, stack := stack }
+       else { t with count := t.count + shl 1 d, nodes := nodes + 1, stack := stack }) := by
+   unfold Tree.add
+--- a/lean/FvSsz2/Proofs/Trees/Progressive.lean
++++ b/lean/FvSsz2/Proofs/Trees/Progressive.lean
+@@ -154,8 +154,17 @@
+   refine ⟨_, add_eq env t chunk 0 room loop, ?_⟩
+   split
+   · rename_i cond
++    -- `1 << 64` is zero, and the count is not.
++    have few : k < 32 := by
++      apply Decidable.byContradiction
++      intro many
++      have zero : (t.count + shl 1 0).toNat = 0 := by
++        rw [cond.2, show t.depth = 64 by omega]
++        decide
++      rw [count, List.length_append, List.length_singleton] at zero
++      omega
+     have full : (cur ++ [chunk]).length = 4 ^ k := by
+-      rw [← count, cond.2.2, depth, toNat_shl_one (by omega), four_pow]
++      rw [← count, cond.2, depth, toNat_shl_one (by omega), four_pow]
+     have top := frontier'.stack
+     have live := frontier'.nodes
+     rw [full, four_pow, ← Nat.one_mul (2 ^ (2 * k)), stackOf_chunks, stackOf_one,
+@@ -182,7 +191,7 @@
+     · have differ : cur.length + 1 ≠ 4 ^ k := by
+         intro eq
+         apply cond
+-        refine ⟨prog, by omega, UInt64.toNat_inj.mp ?_⟩
++        refine ⟨prog, UInt64.toNat_inj.mp ?_⟩
+         rw [count, depth, toNat_shl_one (by omega), ← four_pow, ← eq, List.length_append,
+           List.length_singleton]
+       omega

@@ -1,0 +1,15 @@
+Id: V15
+Go: value.go:264
+Fault: `checkBits` gives `ErrLimit` for the wrong number of bytes.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -88,7 +88,7 @@
+ def checkBits (length : UInt64) (bits : List UInt8) : Option (Option Err) := do
+   -- if uint64(len(bits)) != chunkCount(length, 8) { return ErrLength }
+   let count ← chunkCount length 8
+-  if bits.length.toUInt64 ≠ count then some (some .length)
++  if bits.length.toUInt64 ≠ count then some (some .limit)
+   else
+     -- if rest := length % 8; rest != 0 && bits[len(bits)-1]>>rest != 0 { return ErrRange }
+     let rest := length % 8

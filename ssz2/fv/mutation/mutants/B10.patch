@@ -1,0 +1,15 @@
+Id: B10
+Go: tree.go:138
+Fault: `copy` leaves out the last byte of its source.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -90,7 +90,7 @@
+ number of bytes copied is `min (40 - at) src.length`. -/
+ def Root.copyAt (dst : Root) (at_ : Nat) (src : List UInt8) : Root :=
+   Vector.ofFn fun i =>
+-    if at_ ≤ i.val ∧ i.val - at_ < src.length then src.getD (i.val - at_) 0 else dst[i]
++    if at_ ≤ i.val ∧ i.val - at_ + 1 < src.length then src.getD (i.val - at_) 0 else dst[i]
+ 
+ /-! ## Errors and values (errors.go, value.go) -/
+ 

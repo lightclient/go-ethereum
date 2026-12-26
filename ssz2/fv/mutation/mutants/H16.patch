@@ -1,0 +1,15 @@
+Id: H16
+Go: hash.go:70
+Fault: The result of the permutation is not used.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -29,7 +29,7 @@
+ /-- `keccak.F1600(a)` (crypto/keccak/sha3.go:99), which "applies the Keccak-f[1600] permutation to
+ a state of 25 lanes, where lane (x, y) is a[x+5*y]". **Assumed**, not transcribed. -/
+ def f1600 (a : Lanes) : Lanes :=
+-  Lanes.ofState (keccakF a.toState)
++  Lanes.ofState a.toState
+ 
+ /-- `blockSize` (hash.go:32): the rate of SHAKE256 in bytes. -/
+ def blockSize : Nat := 136

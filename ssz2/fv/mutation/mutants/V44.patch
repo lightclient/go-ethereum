@@ -1,0 +1,15 @@
+Id: V44
+Go: value.go:396
+Fault: `has` finds a selector if a larger one of the same word is in the union.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -327,7 +327,7 @@
+ def UnionType.has (u : UnionType) (selector : UInt64) : Bool :=
+   -- return selector <= maxSelector && u.options[selector/64]>>(selector%64)&1 == 1
+   if le : selector ≤ maxSelector.toUInt64 then
+-    u.options[(selector / 64).toNat]'(has_index le) >>> (selector % 64) &&& 1 == 1
++    u.options[(selector / 64).toNat]'(has_index le) >>> (selector % 64) != 0
+   else false
+ 
+ /-- `u.options[i/64] |= 1 << (i % 64)`. The index is in range for `i < 128`. -/

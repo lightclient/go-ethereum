@@ -1,0 +1,15 @@
+Id: B06
+Go: tree.go:216
+Fault: `Len64` is at most 63.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -48,7 +48,7 @@
+ 
+ /-- `bits.Len64(x)`: the number of bits needed to represent `x`, and 0 for zero. -/
+ def len64 (x : UInt64) : Nat :=
+-  go 64 x 0
++  go 63 x 0
+ where
+   /-- At most `fuel` more bits are looked at. -/
+   go : Nat → UInt64 → Nat → Nat

@@ -1,0 +1,17 @@
+Id: B07
+Go: hash.go:57
+Fault: `Uint64` reads its 8 bytes big-endian.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -59,8 +59,8 @@
+ 
+ /-- `binary.LittleEndian.Uint64(b)` for the 8 bytes `b0` to `b7`. -/
+ def le64 (b0 b1 b2 b3 b4 b5 b6 b7 : UInt8) : UInt64 :=
+-  b0.toUInt64 ||| b1.toUInt64 <<< 8 ||| b2.toUInt64 <<< 16 ||| b3.toUInt64 <<< 24 |||
+-    b4.toUInt64 <<< 32 ||| b5.toUInt64 <<< 40 ||| b6.toUInt64 <<< 48 ||| b7.toUInt64 <<< 56
++  b7.toUInt64 ||| b6.toUInt64 <<< 8 ||| b5.toUInt64 <<< 16 ||| b4.toUInt64 <<< 24 |||
++    b3.toUInt64 <<< 32 ||| b2.toUInt64 <<< 40 ||| b1.toUInt64 <<< 48 ||| b0.toUInt64 <<< 56
+ 
+ /-- The 8 bytes that `binary.LittleEndian.PutUint64(b, x)` writes. -/
+ def le64Bytes (x : UInt64) : List UInt8 :=

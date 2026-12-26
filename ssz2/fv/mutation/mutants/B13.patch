@@ -1,0 +1,17 @@
+Id: B13
+Go: value.go:47
+Fault: The numbers of `KindUint128` and `KindUint256` are swapped.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -114,8 +114,8 @@
+ def kindUint16 : Kind := 3
+ def kindUint32 : Kind := 4
+ def kindUint64 : Kind := 5
+-def kindUint128 : Kind := 6
+-def kindUint256 : Kind := 7
++def kindUint128 : Kind := 7
++def kindUint256 : Kind := 6
+ def kindComposite : Kind := 8
+ 
+ /-- value.go:54 `func (k Kind) size() int`. -/

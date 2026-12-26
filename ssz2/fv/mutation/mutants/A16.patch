@@ -1,0 +1,15 @@
+Id: A16
+Go: hash_amd64.go:67
+Fault: The slices move on by 4 pairs even if fewer are left, where Go panics.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -243,7 +243,7 @@
+       let a ← keccakF1600x4OnCpu useAVX2 a roundConstants
+       let nodes ← x4Store a d m 0 nodes
+       -- dst, src = dst[n:], src[2*n:]
+-      if n < d + m then none else hashPairsAvx2Loop useAVX2 n fuel (d + m) nodes
++      if n < d + 4 then none else hashPairsAvx2Loop useAVX2 n fuel (d + 4) nodes
+     else hashPairsGeneric.go rootEnv (n - d) d nodes
+ 
+ /-- hash_amd64.go:46 `func hashPairs(dst, src []Root)`, for the only call of the package,
