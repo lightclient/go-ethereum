@@ -1,0 +1,162 @@
+Building the Janus framework (embedded, ef586c35718b) in /root/frames/fv-ssz2-runs/intree/janus-cache/v1/framework/ef586c35718b2835bbb83321; this happens once per framework version.
+=== FvSsz2Machine.Kernel.correctness: verified ===
+Verified: FvSsz2Machine.Kernel.correctness
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.keccakF1600x4.abi0 at 0x4962c0 (Go assembly, ABI0)
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/Kernel.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.Kernel, 34 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Dependency constants in the statement: FvSsz2.Model.Lanes4 (def, FvSsz2.Model.Avx2), FvSsz2.Model.Ymm (def, FvSsz2.Model.Avx2), FvSsz2.Model.keccakF1600x4 (def, FvSsz2.Model.Avx2)
+  Build: rebuilt EthLib.Base.Bytes, EthLib.Base.Nat, EthLib.Cryptography.Hash.Keccak, EthLib.Cryptography.Hash.Keccak.Shake, EthLib.Cryptography.Hash.Keccak.State, EthLib.Cryptography.Merkle.Tree, EthLib.Serialization.Ssz.Merkle.Chunk, EthLib.Serialization.Ssz.Merkle.Merkleize, Extracted, FvSsz2.Claims, … and 25 more; 35 modules
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (EthLib.Base.Bytes, EthLib.Cryptography.Hash.Keccak, Extracted, FvSsz2.Model.Avx2, FvSsz2.Model.Basic, FvSsz2.Model.Hash, FvSsz2.Model.Reader, FvSsz2.Model.Tree, FvSsz2Machine.Exec, FvSsz2Machine.Kernel, … and 333 more; 343 modules)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: main theorem (the runtime implementation is a variable of the statement, constrained only by the runtime contracts)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: shown by FvSsz2Machine.Kernel.Witness.nonvacuous (kernel-checked witness: a concrete state and runtime satisfying the whole precondition, contract hypotheses included)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/kernel/verified/FvSsz2Machine.Kernel.correctness.json
+  Statement:
+    FvSsz2Machine.Kernel.correctness (a rc : BitVec 64) : Janus.Amd64.GoABI0.Ensures0 Extracted.program Extracted.entry [a, rc] 0 (FvSsz2Machine.KernelPre a rc) (FvSsz2Machine.KernelPost a rc)
+  Proof-local definitions used by the statement (part of its meaning):
+    FvSsz2Machine.lanesAt : Janus.Amd64.Memory → Nat → FvSsz2.Model.Lanes4 := fun (m : Janus.Amd64.Memory) (p : Nat) => Vector.ofFn fun (i : Fin (25 : Nat)) => Vector.ofFn fun (j : Fin (4 : Nat)) => UInt64.ofNat (Janus.Arm64.Memory.readLE m (p + (32 : Nat) * (↑i : Nat) + (8 : Nat) * (↑j : Nat)) (8 : Nat))  [not round-tripped: read with care]
+    FvSsz2Machine.StackCheckPasses : Janus.Amd64.State → Prop := fun s => 8 ≤ BitVec.toNat s.fsBase ∧ Janus.Arm64.Memory.accessible s.mem (BitVec.toNat s.fsBase - 8) 8 Bool.false = Bool.true ∧ (BitVec.toNat s.fsBase ≤ BitVec.toNat (s.regs 4) ∨ BitVec.toNat (s.regs 4) + 16 ≤ BitVec.toNat s.fsBase) ∧ Janus.Arm64.Memory.accessible s.mem (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) 8 Bool.false = Bool.true ∧ (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 24 ≤ BitVec.toNat (s.regs 4) ∨ BitVec.toNat (s.regs 4) + 8 ≤ Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) ∧ Janus.Arm64.Memory.readLE s.mem (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) 8 + 680 < BitVec.toNat (s.regs 4)
+    FvSsz2Machine.KernelPost._proof_4 : ∀ (j : Fin 4), (↑j : Nat) < 4 := <proof>
+    FvSsz2Machine.KernelPost : BitVec (64 : Nat) → BitVec (64 : Nat) → Janus.Amd64.State → Janus.Amd64.State → Prop := fun (a rc : BitVec (64 : Nat)) (s s' : Janus.Amd64.State) => (∀ (i : Fin (25 : Nat)) (j : Fin (4 : Nat)), Janus.Arm64.Memory.readLE s'.mem (a.toNat + (32 : Nat) * (↑i : Nat) + (8 : Nat) * (↑j : Nat)) (8 : Nat) = (FvSsz2.Model.keccakF1600x4 (FvSsz2Machine.lanesAt s.mem a.toNat) (FvSsz2Machine.wordsAt24 s.mem rc.toNat))[(↑i : Nat)][(↑j : Nat)].toNat) ∧ Janus.MemFrame s.mem s'.mem [(a.toNat, a.toNat + (800 : Nat)), (BitVec.toNat (s.regs (4 : Nat)) - (808 : Nat), BitVec.toNat (s.regs (4 : Nat)))]  [not round-tripped: read with care]
+    FvSsz2Machine.wordsAt24 : Janus.Amd64.Memory → Nat → Vector UInt64 24 := fun m p => Vector.ofFn fun k => UInt64.ofNat (Janus.Arm64.Memory.readLE m (p + 8 * (↑k : Nat)) 8)
+    FvSsz2Machine.KernelPost._proof_3 : ∀ (i : Fin 25), (↑i : Nat) < 25 := <proof>
+    FvSsz2Machine.KernelPre : BitVec 64 → BitVec 64 → Janus.Amd64.State → Prop := fun a rc s => FvSsz2Machine.StackCheckPasses s ∧ 808 ≤ BitVec.toNat (s.regs 4) ∧ Janus.Arm64.Memory.accessible s.mem (BitVec.toNat (s.regs 4) - 808) 808 Bool.true = Bool.true ∧ Janus.Amd64.GoABI.Buffer s a 800 Bool.true ∧ Janus.Amd64.GoABI.Buffer s rc 192 Bool.false ∧ (a.toNat + 800 ≤ BitVec.toNat (s.regs 4) - 808 ∨ BitVec.toNat (s.regs 4) + 8 ≤ a.toNat) ∧ (rc.toNat + 192 ≤ BitVec.toNat (s.regs 4) - 808 ∨ BitVec.toNat (s.regs 4) ≤ rc.toNat) ∧ (rc.toNat + 192 ≤ a.toNat ∨ a.toNat + 800 ≤ rc.toNat)
+  Dependency definitions used by the statement (pinned source; part of its meaning):
+    FvSsz2.Model.Lanes4 : Type := Vector FvSsz2.Model.Ymm (25 : Nat)
+    FvSsz2.Model.Ymm : Type := Vector UInt64 (4 : Nat)
+    FvSsz2.Model.keccakF1600x4 : FvSsz2.Model.Lanes4 → Vector UInt64 (24 : Nat) → FvSsz2.Model.Lanes4 := fun (a : FvSsz2.Model.Lanes4) (rc : Vector UInt64 (24 : Nat)) =>
+        have c := #v[FvSsz2.Model.x4Parity a (0 : Fin (5 : Nat)), FvSsz2.Model.x4Parity a (1 : Fin (5 : Nat)), FvSsz2.Model.x4Parity a (2 : Fin (5 : Nat)), FvSsz2.Model.x4Parity a (3 : Fin (5 : Nat)), FvSsz2.Model.x4Parity a (4 : Fin (5 : Nat))];
+        FvSsz2.Model.x4Loop rc (12 : Nat) (0 : Nat) a (Vector.replicate (25 : Nat) (Vector.replicate (4 : Nat) (0 : UInt64))) c
+  Notes (standard Lean meaning that may read unexpectedly; not errors):
+    - in FvSsz2Machine.StackCheckPasses: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat s.fsBase - 8`
+    - in FvSsz2Machine.KernelPost: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat (s.regs 4) - 808`
+    - in FvSsz2Machine.KernelPre: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat (s.regs 4) - 808`
+  Report (also): machine/verified/kernel/verified.json
+=== FvSsz2Machine.Kernel.Witness.nonvacuous: verified ===
+Verified: FvSsz2Machine.Kernel.Witness.nonvacuous
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.keccakF1600x4.abi0 at 0x4962c0 (Go assembly, ABI0)
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/Kernel.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.Kernel, 34 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Dependency constants in the statement: FvSsz2.Model.Lanes4 (def, FvSsz2.Model.Avx2), FvSsz2.Model.Ymm (def, FvSsz2.Model.Avx2), FvSsz2.Model.keccakF1600x4 (def, FvSsz2.Model.Avx2)
+  Build: rebuilt EthLib.Base.Bytes, EthLib.Base.Nat, EthLib.Cryptography.Hash.Keccak, EthLib.Cryptography.Hash.Keccak.Shake, EthLib.Cryptography.Hash.Keccak.State, EthLib.Cryptography.Merkle.Tree, EthLib.Serialization.Ssz.Merkle.Chunk, EthLib.Serialization.Ssz.Merkle.Merkleize, Extracted, FvSsz2.Claims, … and 25 more; 35 modules
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (EthLib.Base.Bytes, EthLib.Cryptography.Hash.Keccak, Extracted, FvSsz2.Model.Avx2, FvSsz2.Model.Basic, FvSsz2.Model.Hash, FvSsz2.Model.Reader, FvSsz2.Model.Tree, FvSsz2Machine.Exec, FvSsz2Machine.Kernel, … and 333 more; 343 modules)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: WITNESS, not a correctness claim: a concrete instance showing its hypotheses and precondition are satisfiable together, for the main theorem FvSsz2Machine.Kernel.correctness (it uses a concrete runtime implementation; the main theorem must be verified separately)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: this is a witness (it is not a correctness claim)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/kernel/verified/FvSsz2Machine.Kernel.Witness.nonvacuous.json
+  Statement:
+    FvSsz2Machine.Kernel.Witness.nonvacuous : ∃ ret s a rc, Janus.Amd64.GoABI.RetAddr Extracted.program ret ∧ Janus.Amd64.GoABI0.CallSetupF Extracted.entry [a, rc] 0 s ∧ FvSsz2Machine.KernelPre a rc s ∧ Janus.Amd64.GoABI.Returns (Extracted.program.withExit ret) (s.setRet ret) fun s' => Janus.Amd64.GoABI0.ABIReturn0 (s.setRet ret) s' ∧ FvSsz2Machine.KernelPost a rc (s.setRet ret) s'
+  Proof-local definitions used by the statement (part of its meaning):
+    FvSsz2Machine.lanesAt : Janus.Amd64.Memory → Nat → FvSsz2.Model.Lanes4 := fun (m : Janus.Amd64.Memory) (p : Nat) => Vector.ofFn fun (i : Fin (25 : Nat)) => Vector.ofFn fun (j : Fin (4 : Nat)) => UInt64.ofNat (Janus.Arm64.Memory.readLE m (p + (32 : Nat) * (↑i : Nat) + (8 : Nat) * (↑j : Nat)) (8 : Nat))  [not round-tripped: read with care]
+    FvSsz2Machine.StackCheckPasses : Janus.Amd64.State → Prop := fun s => 8 ≤ BitVec.toNat s.fsBase ∧ Janus.Arm64.Memory.accessible s.mem (BitVec.toNat s.fsBase - 8) 8 Bool.false = Bool.true ∧ (BitVec.toNat s.fsBase ≤ BitVec.toNat (s.regs 4) ∨ BitVec.toNat (s.regs 4) + 16 ≤ BitVec.toNat s.fsBase) ∧ Janus.Arm64.Memory.accessible s.mem (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) 8 Bool.false = Bool.true ∧ (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 24 ≤ BitVec.toNat (s.regs 4) ∨ BitVec.toNat (s.regs 4) + 8 ≤ Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) ∧ Janus.Arm64.Memory.readLE s.mem (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) 8 + 680 < BitVec.toNat (s.regs 4)
+    FvSsz2Machine.KernelPost._proof_4 : ∀ (j : Fin 4), (↑j : Nat) < 4 := <proof>
+    FvSsz2Machine.KernelPost : BitVec (64 : Nat) → BitVec (64 : Nat) → Janus.Amd64.State → Janus.Amd64.State → Prop := fun (a rc : BitVec (64 : Nat)) (s s' : Janus.Amd64.State) => (∀ (i : Fin (25 : Nat)) (j : Fin (4 : Nat)), Janus.Arm64.Memory.readLE s'.mem (a.toNat + (32 : Nat) * (↑i : Nat) + (8 : Nat) * (↑j : Nat)) (8 : Nat) = (FvSsz2.Model.keccakF1600x4 (FvSsz2Machine.lanesAt s.mem a.toNat) (FvSsz2Machine.wordsAt24 s.mem rc.toNat))[(↑i : Nat)][(↑j : Nat)].toNat) ∧ Janus.MemFrame s.mem s'.mem [(a.toNat, a.toNat + (800 : Nat)), (BitVec.toNat (s.regs (4 : Nat)) - (808 : Nat), BitVec.toNat (s.regs (4 : Nat)))]  [not round-tripped: read with care]
+    FvSsz2Machine.wordsAt24 : Janus.Amd64.Memory → Nat → Vector UInt64 24 := fun m p => Vector.ofFn fun k => UInt64.ofNat (Janus.Arm64.Memory.readLE m (p + 8 * (↑k : Nat)) 8)
+    FvSsz2Machine.KernelPost._proof_3 : ∀ (i : Fin 25), (↑i : Nat) < 25 := <proof>
+    FvSsz2Machine.KernelPre : BitVec 64 → BitVec 64 → Janus.Amd64.State → Prop := fun a rc s => FvSsz2Machine.StackCheckPasses s ∧ 808 ≤ BitVec.toNat (s.regs 4) ∧ Janus.Arm64.Memory.accessible s.mem (BitVec.toNat (s.regs 4) - 808) 808 Bool.true = Bool.true ∧ Janus.Amd64.GoABI.Buffer s a 800 Bool.true ∧ Janus.Amd64.GoABI.Buffer s rc 192 Bool.false ∧ (a.toNat + 800 ≤ BitVec.toNat (s.regs 4) - 808 ∨ BitVec.toNat (s.regs 4) + 8 ≤ a.toNat) ∧ (rc.toNat + 192 ≤ BitVec.toNat (s.regs 4) - 808 ∨ BitVec.toNat (s.regs 4) ≤ rc.toNat) ∧ (rc.toNat + 192 ≤ a.toNat ∨ a.toNat + 800 ≤ rc.toNat)
+  Dependency definitions used by the statement (pinned source; part of its meaning):
+    FvSsz2.Model.Lanes4 : Type := Vector FvSsz2.Model.Ymm (25 : Nat)
+    FvSsz2.Model.Ymm : Type := Vector UInt64 (4 : Nat)
+    FvSsz2.Model.keccakF1600x4 : FvSsz2.Model.Lanes4 → Vector UInt64 (24 : Nat) → FvSsz2.Model.Lanes4 := fun (a : FvSsz2.Model.Lanes4) (rc : Vector UInt64 (24 : Nat)) =>
+        have c := #v[FvSsz2.Model.x4Parity a (0 : Fin (5 : Nat)), FvSsz2.Model.x4Parity a (1 : Fin (5 : Nat)), FvSsz2.Model.x4Parity a (2 : Fin (5 : Nat)), FvSsz2.Model.x4Parity a (3 : Fin (5 : Nat)), FvSsz2.Model.x4Parity a (4 : Fin (5 : Nat))];
+        FvSsz2.Model.x4Loop rc (12 : Nat) (0 : Nat) a (Vector.replicate (25 : Nat) (Vector.replicate (4 : Nat) (0 : UInt64))) c
+  Notes (standard Lean meaning that may read unexpectedly; not errors):
+    - in FvSsz2Machine.StackCheckPasses: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat s.fsBase - 8`
+    - in FvSsz2Machine.KernelPost: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat (s.regs 4) - 808`
+    - in FvSsz2Machine.KernelPre: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat (s.regs 4) - 808`
+=== FvSsz2Machine.Kernel.permutes: verified ===
+Verified: FvSsz2Machine.Kernel.permutes
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.keccakF1600x4.abi0 at 0x4962c0 (Go assembly, ABI0)
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/Kernel/Permutes.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.Kernel.Permutes, 34 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Dependency constants in the statement: FvSsz2.Model.Lanes (def, FvSsz2.Model.Hash), FvSsz2.Model.f1600 (def, FvSsz2.Model.Hash), FvSsz2.Model.roundConstants (def, FvSsz2.Model.Avx2)
+  Build: rebuilt EthLib.Base.Bytes, EthLib.Base.Nat, EthLib.Cryptography.Hash.Keccak, EthLib.Cryptography.Hash.Keccak.Shake, EthLib.Cryptography.Hash.Keccak.State, EthLib.Cryptography.Merkle.Tree, EthLib.Serialization.Ssz.Merkle.Chunk, EthLib.Serialization.Ssz.Merkle.Merkleize, Extracted, FvSsz2.Claims, … and 25 more; 35 modules
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (EthLib.Base.Bytes, EthLib.Base.Nat, EthLib.Cryptography.Hash.Keccak, EthLib.Cryptography.Hash.Keccak.Shake, EthLib.Cryptography.Hash.Keccak.State, EthLib.Cryptography.Merkle.Tree, EthLib.Serialization.Ssz.Merkle.Chunk, EthLib.Serialization.Ssz.Merkle.Merkleize, Extracted, FvSsz2.Claims, … and 352 more; 362 modules)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: main theorem (the runtime implementation is a variable of the statement, constrained only by the runtime contracts)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: shown by FvSsz2Machine.Kernel.Permutes.Witness.nonvacuous (kernel-checked witness: a concrete state and runtime satisfying the whole precondition, contract hypotheses included)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/kernel/verified/FvSsz2Machine.Kernel.permutes.json
+  Statement:
+    FvSsz2Machine.Kernel.permutes (a rc : BitVec 64) : Janus.Amd64.GoABI0.Ensures0 Extracted.program Extracted.entry [a, rc] 0 (FvSsz2Machine.PermutesPre a rc) (FvSsz2Machine.PermutesPost a)
+  Proof-local definitions used by the statement (part of its meaning):
+    FvSsz2Machine.StackCheckPasses : Janus.Amd64.State → Prop := fun s => 8 ≤ BitVec.toNat s.fsBase ∧ Janus.Arm64.Memory.accessible s.mem (BitVec.toNat s.fsBase - 8) 8 Bool.false = Bool.true ∧ (BitVec.toNat s.fsBase ≤ BitVec.toNat (s.regs 4) ∨ BitVec.toNat (s.regs 4) + 16 ≤ BitVec.toNat s.fsBase) ∧ Janus.Arm64.Memory.accessible s.mem (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) 8 Bool.false = Bool.true ∧ (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 24 ≤ BitVec.toNat (s.regs 4) ∨ BitVec.toNat (s.regs 4) + 8 ≤ Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) ∧ Janus.Arm64.Memory.readLE s.mem (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) 8 + 680 < BitVec.toNat (s.regs 4)
+    FvSsz2Machine.PermutesPre._proof_2 : ∀ (k : Fin 24), (↑k : Nat) < 24 := <proof>
+    FvSsz2Machine.stateAt : Janus.Amd64.Memory → Nat → Fin (4 : Nat) → FvSsz2.Model.Lanes := fun (m : Janus.Amd64.Memory) (p : Nat) (j : Fin (4 : Nat)) => Vector.ofFn fun (i : Fin (25 : Nat)) => UInt64.ofNat (Janus.Arm64.Memory.readLE m (p + (32 : Nat) * (↑i : Nat) + (8 : Nat) * (↑j : Nat)) (8 : Nat))  [not round-tripped: read with care]
+    FvSsz2Machine.PermutesPost : BitVec (64 : Nat) → Janus.Amd64.State → Janus.Amd64.State → Prop := fun (a : BitVec (64 : Nat)) (s s' : Janus.Amd64.State) => (∀ (j : Fin (4 : Nat)) (i : Fin (25 : Nat)), Janus.Arm64.Memory.readLE s'.mem (a.toNat + (32 : Nat) * (↑i : Nat) + (8 : Nat) * (↑j : Nat)) (8 : Nat) = (FvSsz2.Model.f1600 (FvSsz2Machine.stateAt s.mem a.toNat j))[(↑i : Nat)].toNat) ∧ Janus.MemFrame s.mem s'.mem [(a.toNat, a.toNat + (800 : Nat)), (BitVec.toNat (s.regs (4 : Nat)) - (808 : Nat), BitVec.toNat (s.regs (4 : Nat)))]  [not round-tripped: read with care]
+    FvSsz2Machine.KernelPost._proof_3 : ∀ (i : Fin 25), (↑i : Nat) < 25 := <proof>
+    FvSsz2Machine.PermutesPre : BitVec 64 → BitVec 64 → Janus.Amd64.State → Prop := fun a rc s => FvSsz2Machine.KernelPre a rc s ∧ (rc.toNat + 192 ≤ BitVec.toNat (s.regs 4) ∨ BitVec.toNat (s.regs 4) + 8 ≤ rc.toNat) ∧ ∀ (k : Fin 24), Janus.Arm64.Memory.readLE s.mem (rc.toNat + 8 * (↑k : Nat)) 8 = FvSsz2.Model.roundConstants[(↑k : Nat)].toNat
+    FvSsz2Machine.KernelPre : BitVec 64 → BitVec 64 → Janus.Amd64.State → Prop := fun a rc s => FvSsz2Machine.StackCheckPasses s ∧ 808 ≤ BitVec.toNat (s.regs 4) ∧ Janus.Arm64.Memory.accessible s.mem (BitVec.toNat (s.regs 4) - 808) 808 Bool.true = Bool.true ∧ Janus.Amd64.GoABI.Buffer s a 800 Bool.true ∧ Janus.Amd64.GoABI.Buffer s rc 192 Bool.false ∧ (a.toNat + 800 ≤ BitVec.toNat (s.regs 4) - 808 ∨ BitVec.toNat (s.regs 4) + 8 ≤ a.toNat) ∧ (rc.toNat + 192 ≤ BitVec.toNat (s.regs 4) - 808 ∨ BitVec.toNat (s.regs 4) ≤ rc.toNat) ∧ (rc.toNat + 192 ≤ a.toNat ∨ a.toNat + 800 ≤ rc.toNat)
+  Dependency definitions used by the statement (pinned source; part of its meaning):
+    FvSsz2.Model.Lanes : Type := Vector UInt64 (25 : Nat)
+    FvSsz2.Model.f1600 : FvSsz2.Model.Lanes → FvSsz2.Model.Lanes := fun (a : FvSsz2.Model.Lanes) => FvSsz2.Model.Lanes.ofState (EthLib.Cryptography.Hash.Keccak.keccakF (FvSsz2.Model.Lanes.toState a))
+    FvSsz2.Model.roundConstants : Vector UInt64 (24 : Nat) := #v[(1 : UInt64), (32898 : UInt64), (9223372036854808714 : UInt64), (9223372039002292224 : UInt64), (32907 : UInt64), (2147483649 : UInt64), (9223372039002292353 : UInt64), (9223372036854808585 : UInt64), (138 : UInt64), (136 : UInt64), (2147516425 : UInt64), (2147483658 : UInt64), (2147516555 : UInt64), (9223372036854775947 : UInt64), (9223372036854808713 : UInt64), (9223372036854808579 : UInt64), (9223372036854808578 : UInt64), (9223372036854775936 : UInt64), (32778 : UInt64), (9223372039002259466 : UInt64), (9223372039002292353 : UInt64), (9223372036854808704 : UInt64), (2147483649 : UInt64), (9223372039002292232 : UInt64)]
+  Notes (standard Lean meaning that may read unexpectedly; not errors):
+    - in FvSsz2Machine.StackCheckPasses: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat s.fsBase - 8`
+    - in FvSsz2Machine.PermutesPost: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat (s.regs 4) - 808`
+    - in FvSsz2Machine.KernelPre: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat (s.regs 4) - 808`
+=== FvSsz2Machine.Kernel.Permutes.Witness.nonvacuous: verified ===
+Verified: FvSsz2Machine.Kernel.Permutes.Witness.nonvacuous
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.keccakF1600x4.abi0 at 0x4962c0 (Go assembly, ABI0)
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/Kernel/Permutes.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.Kernel.Permutes, 34 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Dependency constants in the statement: FvSsz2.Model.Lanes (def, FvSsz2.Model.Hash), FvSsz2.Model.f1600 (def, FvSsz2.Model.Hash), FvSsz2.Model.roundConstants (def, FvSsz2.Model.Avx2)
+  Build: rebuilt EthLib.Base.Bytes, EthLib.Base.Nat, EthLib.Cryptography.Hash.Keccak, EthLib.Cryptography.Hash.Keccak.Shake, EthLib.Cryptography.Hash.Keccak.State, EthLib.Cryptography.Merkle.Tree, EthLib.Serialization.Ssz.Merkle.Chunk, EthLib.Serialization.Ssz.Merkle.Merkleize, Extracted, FvSsz2.Claims, … and 25 more; 35 modules
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (EthLib.Base.Bytes, EthLib.Base.Nat, EthLib.Cryptography.Hash.Keccak, EthLib.Cryptography.Hash.Keccak.Shake, EthLib.Cryptography.Hash.Keccak.State, EthLib.Cryptography.Merkle.Tree, EthLib.Serialization.Ssz.Merkle.Chunk, EthLib.Serialization.Ssz.Merkle.Merkleize, Extracted, FvSsz2.Claims, … and 352 more; 362 modules)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: WITNESS, not a correctness claim: a concrete instance showing its hypotheses and precondition are satisfiable together, for the main theorem FvSsz2Machine.Kernel.permutes (it uses a concrete runtime implementation; the main theorem must be verified separately)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: this is a witness (it is not a correctness claim)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/kernel/verified/FvSsz2Machine.Kernel.Permutes.Witness.nonvacuous.json
+  Statement:
+    FvSsz2Machine.Kernel.Permutes.Witness.nonvacuous : ∃ ret s a rc, Janus.Amd64.GoABI.RetAddr Extracted.program ret ∧ Janus.Amd64.GoABI0.CallSetupF Extracted.entry [a, rc] 0 s ∧ FvSsz2Machine.PermutesPre a rc s ∧ Janus.Amd64.GoABI.Returns (Extracted.program.withExit ret) (s.setRet ret) fun s' => Janus.Amd64.GoABI0.ABIReturn0 (s.setRet ret) s' ∧ FvSsz2Machine.PermutesPost a (s.setRet ret) s'
+  Proof-local definitions used by the statement (part of its meaning):
+    FvSsz2Machine.StackCheckPasses : Janus.Amd64.State → Prop := fun s => 8 ≤ BitVec.toNat s.fsBase ∧ Janus.Arm64.Memory.accessible s.mem (BitVec.toNat s.fsBase - 8) 8 Bool.false = Bool.true ∧ (BitVec.toNat s.fsBase ≤ BitVec.toNat (s.regs 4) ∨ BitVec.toNat (s.regs 4) + 16 ≤ BitVec.toNat s.fsBase) ∧ Janus.Arm64.Memory.accessible s.mem (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) 8 Bool.false = Bool.true ∧ (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 24 ≤ BitVec.toNat (s.regs 4) ∨ BitVec.toNat (s.regs 4) + 8 ≤ Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) ∧ Janus.Arm64.Memory.readLE s.mem (Janus.Arm64.Memory.readLE s.mem (BitVec.toNat s.fsBase - 8) 8 + 16) 8 + 680 < BitVec.toNat (s.regs 4)
+    FvSsz2Machine.PermutesPre._proof_2 : ∀ (k : Fin 24), (↑k : Nat) < 24 := <proof>
+    FvSsz2Machine.stateAt : Janus.Amd64.Memory → Nat → Fin (4 : Nat) → FvSsz2.Model.Lanes := fun (m : Janus.Amd64.Memory) (p : Nat) (j : Fin (4 : Nat)) => Vector.ofFn fun (i : Fin (25 : Nat)) => UInt64.ofNat (Janus.Arm64.Memory.readLE m (p + (32 : Nat) * (↑i : Nat) + (8 : Nat) * (↑j : Nat)) (8 : Nat))  [not round-tripped: read with care]
+    FvSsz2Machine.PermutesPost : BitVec (64 : Nat) → Janus.Amd64.State → Janus.Amd64.State → Prop := fun (a : BitVec (64 : Nat)) (s s' : Janus.Amd64.State) => (∀ (j : Fin (4 : Nat)) (i : Fin (25 : Nat)), Janus.Arm64.Memory.readLE s'.mem (a.toNat + (32 : Nat) * (↑i : Nat) + (8 : Nat) * (↑j : Nat)) (8 : Nat) = (FvSsz2.Model.f1600 (FvSsz2Machine.stateAt s.mem a.toNat j))[(↑i : Nat)].toNat) ∧ Janus.MemFrame s.mem s'.mem [(a.toNat, a.toNat + (800 : Nat)), (BitVec.toNat (s.regs (4 : Nat)) - (808 : Nat), BitVec.toNat (s.regs (4 : Nat)))]  [not round-tripped: read with care]
+    FvSsz2Machine.KernelPost._proof_3 : ∀ (i : Fin 25), (↑i : Nat) < 25 := <proof>
+    FvSsz2Machine.PermutesPre : BitVec 64 → BitVec 64 → Janus.Amd64.State → Prop := fun a rc s => FvSsz2Machine.KernelPre a rc s ∧ (rc.toNat + 192 ≤ BitVec.toNat (s.regs 4) ∨ BitVec.toNat (s.regs 4) + 8 ≤ rc.toNat) ∧ ∀ (k : Fin 24), Janus.Arm64.Memory.readLE s.mem (rc.toNat + 8 * (↑k : Nat)) 8 = FvSsz2.Model.roundConstants[(↑k : Nat)].toNat
+    FvSsz2Machine.KernelPre : BitVec 64 → BitVec 64 → Janus.Amd64.State → Prop := fun a rc s => FvSsz2Machine.StackCheckPasses s ∧ 808 ≤ BitVec.toNat (s.regs 4) ∧ Janus.Arm64.Memory.accessible s.mem (BitVec.toNat (s.regs 4) - 808) 808 Bool.true = Bool.true ∧ Janus.Amd64.GoABI.Buffer s a 800 Bool.true ∧ Janus.Amd64.GoABI.Buffer s rc 192 Bool.false ∧ (a.toNat + 800 ≤ BitVec.toNat (s.regs 4) - 808 ∨ BitVec.toNat (s.regs 4) + 8 ≤ a.toNat) ∧ (rc.toNat + 192 ≤ BitVec.toNat (s.regs 4) - 808 ∨ BitVec.toNat (s.regs 4) ≤ rc.toNat) ∧ (rc.toNat + 192 ≤ a.toNat ∨ a.toNat + 800 ≤ rc.toNat)
+  Dependency definitions used by the statement (pinned source; part of its meaning):
+    FvSsz2.Model.Lanes : Type := Vector UInt64 (25 : Nat)
+    FvSsz2.Model.f1600 : FvSsz2.Model.Lanes → FvSsz2.Model.Lanes := fun (a : FvSsz2.Model.Lanes) => FvSsz2.Model.Lanes.ofState (EthLib.Cryptography.Hash.Keccak.keccakF (FvSsz2.Model.Lanes.toState a))
+    FvSsz2.Model.roundConstants : Vector UInt64 (24 : Nat) := #v[(1 : UInt64), (32898 : UInt64), (9223372036854808714 : UInt64), (9223372039002292224 : UInt64), (32907 : UInt64), (2147483649 : UInt64), (9223372039002292353 : UInt64), (9223372036854808585 : UInt64), (138 : UInt64), (136 : UInt64), (2147516425 : UInt64), (2147483658 : UInt64), (2147516555 : UInt64), (9223372036854775947 : UInt64), (9223372036854808713 : UInt64), (9223372036854808579 : UInt64), (9223372036854808578 : UInt64), (9223372036854775936 : UInt64), (32778 : UInt64), (9223372039002259466 : UInt64), (9223372039002292353 : UInt64), (9223372036854808704 : UInt64), (2147483649 : UInt64), (9223372039002292232 : UInt64)]
+  Notes (standard Lean meaning that may read unexpectedly; not errors):
+    - in FvSsz2Machine.StackCheckPasses: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat s.fsBase - 8`
+    - in FvSsz2Machine.PermutesPost: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat (s.regs 4) - 808`
+    - in FvSsz2Machine.KernelPre: Nat subtraction truncates at 0 (`a - b = 0` whenever `a ≤ b`): `BitVec.toNat (s.regs 4) - 808`

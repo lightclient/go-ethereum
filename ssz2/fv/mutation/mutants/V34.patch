@@ -1,0 +1,15 @@
+Id: V34
+Go: value.go:312
+Fault: `NewProgressiveContainer` takes every other character for a 0.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -244,7 +244,7 @@
+         newProgressiveContainerLoop activeFields todo (i + 1)
+           { c with active := active, fields := c.fields + 1 }
+       else none
+-    else none
++    else newProgressiveContainerLoop activeFields todo (i + 1) c
+ 
+ /-- value.go:300 `func NewProgressiveContainer(activeFields string) ProgressiveContainer`. -/
+ def NewProgressiveContainer (activeFields : List UInt8) : Option ProgressiveContainer :=

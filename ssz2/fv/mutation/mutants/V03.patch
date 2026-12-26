@@ -1,0 +1,15 @@
+Id: V03
+Go: value.go:118
+Fault: `Bool` returns the value of the opposite boolean.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -23,7 +23,7 @@
+ 
+ /-- value.go:117 `func Bool(b bool) Value`. It is `Bool_` here, because Lean has a type `Bool`. -/
+ def Bool_ (b : Bool) : Value :=
+-  if b then basic kindBool 1 else basic kindBool 0
++  if b then basic kindBool 0 else basic kindBool 1
+ 
+ /-- value.go:127 `func Uint8(x uint64) Value`. -/
+ def Uint8 (x : UInt64) : Value := basic kindUint8 x

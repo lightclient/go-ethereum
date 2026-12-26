@@ -1,0 +1,15 @@
+Id: R22
+Go: tree.go:164
+Fault: `binaryRoot` of a reader returns a zeroed chunk for `zeroRoots[depth]` past the end of the table instead of panicking.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -148,7 +148,7 @@
+ def Reader.binaryRoot (hp : HashPairs) (r : Reader) (n : UInt64) (depth : Nat) :
+     Option (Reader × Root) :=
+   -- case n == 0: return zeroRoots[depth]
+-  if n = 0 then zeroRoots[depth]?.map fun root => (r, root)
++  if n = 0 then some (r, zeroRoots[depth]?.getD Root.zero)
+   -- case depth == 0: var chunk Root; r.next(&chunk); return chunk
+   else if depth = 0 then r.next Root.zero
+   -- case depth <= blockDepth: return r.blockRoot(int(n), depth)

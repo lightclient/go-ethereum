@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "extractorVersion": "0.2.0",
+  "binary": "../../../build/harness-amd64",
+  "binarySha256": "abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45",
+  "goVersion": "go1.26.10",
+  "mainModule": "fvssz2harness",
+  "goos": "linux",
+  "goarch": "amd64",
+  "goamd64": "v1",
+  "symbolSource": "symtab",
+  "symbol": "github.com/ethereum/go-ethereum/ssz2.treeDepth",
+  "address": "0x493900",
+  "size": 31,
+  "maxFunctions": 64,
+  "functions": [
+    {
+      "name": "github.com/ethereum/go-ethereum/ssz2.treeDepth",
+      "address": "0x493900",
+      "size": 31,
+      "words": 0,
+      "bytes": 31
+    }
+  ],
+  "stubs": [],
+  "unresolvedBranches": [],
+  "data": [],
+  "dataReferences": [],
+  "skippedData": [],
+  "extracted": "Extracted.lean",
+  "extractedSha256": "8d02801603fc63120c50e45ff3ea51873ac3b19429a333777524b06d916d2240"
+}

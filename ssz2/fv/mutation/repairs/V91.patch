@@ -1,0 +1,20 @@
+--- a/lean/FvSsz2/Proofs/Composites/Progressive.lean
++++ b/lean/FvSsz2/Proofs/Composites/Progressive.lean
+@@ -36,7 +36,7 @@
+     refine ⟨zeroRoots[0], vs, by simpa using hv, ?_, ?_⟩
+     · rw [Spec.placeFields, zeros 0 (by decide), zeroRoot_zero]
+     · intro t
+-      simp only [progressiveContainerLoop, Vector.getElem?_eq_getElem hbyte,
++      simp only [progressiveContainerLoop, Vector.getElem?_eq_getElem hbyte, Option.getD_some,
+         Option.bind_eq_bind, Option.bind_some, ite_eq_left (check.mpr rfl)]
+   | true =>
+     cases vs with
+@@ -44,7 +44,7 @@
+     | cons v vs =>
+       refine ⟨v.root, vs, by simpa using hv, rfl, ?_⟩
+       intro t
+-      simp only [progressiveContainerLoop, Vector.getElem?_eq_getElem hbyte,
++      simp only [progressiveContainerLoop, Vector.getElem?_eq_getElem hbyte, Option.getD_some,
+         Option.bind_eq_bind, Option.bind_some, ite_eq_right (mt check.mp (by decide))]
+ 
+ /-- The loop adds the roots of `placeFields`, retaining the 64-slot stack throughout. -/

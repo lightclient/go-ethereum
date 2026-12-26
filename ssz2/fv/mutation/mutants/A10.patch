@@ -1,0 +1,15 @@
+Id: A10
+Go: hash_amd64.s:142
+Fault: The permutation has 22 rounds.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -162,7 +162,7 @@
+   -- PARITY(SI, 0, C0); ...; PARITY(SI, 4, C4)
+   let c : Parity := #v[x4Parity a 0, x4Parity a 1, x4Parity a 2, x4Parity a 3, x4Parity a 4]
+   -- MOVQ $12, CX; the frame is not initialized, and every lane of it is written before it is read
+-  x4Loop rc 12 0 a (Vector.replicate 25 (Vector.replicate 4 0)) c
++  x4Loop rc 11 0 a (Vector.replicate 25 (Vector.replicate 4 0)) c
+ 
+ /-- `keccakF1600x4` as a processor runs it. All of its instructions that compute are AVX2
+ instructions, and a processor without AVX2 stops the program at the first of them: that is `none`

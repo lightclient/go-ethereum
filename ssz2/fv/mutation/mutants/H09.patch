@@ -1,0 +1,15 @@
+Id: H09
+Go: hash.go:87
+Fault: The last padding byte replaces the first one where they share a byte.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -75,7 +75,7 @@
+     -- block[copy(block[:], data)] = padFirst
+     let block := data ++ [padFirst] ++ List.replicate (blockSize - data.length - 1) 0
+     -- block[blockSize-1] |= padLast
+-    let block := block.set (blockSize - 1) (block.getD (blockSize - 1) 0 ||| padLast)
++    let block := block.set (blockSize - 1) padLast
+     -- for i := range blockSize / 8 { a[i] = binary.LittleEndian.Uint64(block[8*i:]) }
+     let a : Lanes := Vector.ofFn fun i =>
+       if i.val < blockSize / 8 then le64At block (8 * i.val) else 0

@@ -1,0 +1,15 @@
+Id: B16
+Go: value.go:75
+Fault: A composite value has the kind `KindUint256`.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -142,7 +142,7 @@
+ 
+ /-- value.go:74 `func composite(root Root) Value`. -/
+ def composite (root : Root) : Value :=
+-  { root := root, kind := kindComposite, err := none }
++  { root := root, kind := kindUint256, err := none }
+ 
+ /-- value.go:78 `func fail(err error) Value`. -/
+ def fail (err : Err) : Value :=

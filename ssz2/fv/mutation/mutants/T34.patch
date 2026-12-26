@@ -1,0 +1,15 @@
+Id: T34
+Go: tree.go:103
+Fault: The table `zeroRoots` has 64 entries, and `binaryRoot` panics for no chunks at depth 64.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -118,7 +118,7 @@
+   -- top, count := t.nodes-1, t.count
+   let (top, count) ← Tree.trimLoop env t.stack 65 ((t.nodes : Int) - 1) t.count
+   -- if count == 0 { return zeroRoots[depth] }
+-  if count = 0 then env.zeroRoots[depth]?
++  if count = 0 then (if depth < 64 then env.zeroRoots[depth]? else none)
+   else
+     -- node, level := t.stack[top], bits.TrailingZeros64(count)
+     let node ← getInt t.stack top

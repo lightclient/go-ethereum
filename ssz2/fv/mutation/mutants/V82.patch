@@ -1,0 +1,15 @@
+Id: V82
+Go: value.go:251
+Fault: `totalLen` leaves out the last part.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -82,7 +82,7 @@
+ 
+ /-- value.go:249 `func totalLen[T any](limit uint64, parts [][]T) (uint64, error)`. -/
+ def totalLen {T : Type} (limit : UInt64) (parts : List (List T)) : UInt64 × Option Err :=
+-  totalLenFrom limit parts 0
++  totalLenFrom limit parts.dropLast 0
+ 
+ /-- value.go:262 `func checkBits(length uint64, bits []byte) error`. -/
+ def checkBits (length : UInt64) (bits : List UInt8) : Option (Option Err) := do

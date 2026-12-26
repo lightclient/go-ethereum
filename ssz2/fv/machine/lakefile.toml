@@ -1,0 +1,24 @@
+# Proofs about the machine code of package ssz2, checked by `janus verify`
+# (scripts/verify-machine.sh). See docs/MACHINE.md.
+name = "fvssz2machine"
+defaultTargets = ["FvSsz2Machine"]
+
+[leanOptions]
+autoImplicit = false
+
+# The framework, at the revision that the janus binary of scripts/verify-machine.sh carries
+# (`janus framework`): v0.4.0.
+[[require]]
+name = "janus"
+git = "https://github.com/Giulio2002/Janus"
+rev = "b5db64328e92cf4a5d5b87c32a9c66844b0d892b"
+
+# The models that the statements mention (`FvSsz2.Model.keccakF1600x4`).
+[[require]]
+name = "fvssz2"
+path = "../lean"
+
+# FvSsz2Machine.lean imports the modules that do not depend on an extraction; the modules under
+# FvSsz2Machine/Kernel import `Extracted`, which `janus verify` supplies.
+[[lean_lib]]
+name = "FvSsz2Machine"

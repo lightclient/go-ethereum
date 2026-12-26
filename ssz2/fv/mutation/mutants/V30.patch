@@ -1,0 +1,16 @@
+Id: V30
+Go: value.go:278
+Fault: `Container` does not check for no fields.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -199,8 +199,7 @@
+   match firstError fields with
+   | some err => some (fail err)
+   | none =>
+-    if fields.length = 0 then some (fail .illegalType)
+-    else do
++    do
+       -- var t tree[binaryStack]
+       let t ← addRoots (Tree.new Root.zero 64) fields
+       -- return composite(t.root(treeDepth(uint64(len(fields)))))

@@ -1,0 +1,11 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -92,7 +92,7 @@
+ 	case v.kind != 0:
+ 		return nil
+ 	case v.err != nil:
+-		return v.err
++		return ErrNoValue
+ 	}
+ 	return ErrNoValue
+ }

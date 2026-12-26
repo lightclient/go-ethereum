@@ -1,0 +1,15 @@
+Id: T36
+Go: tree.go:98
+Fault: An index past the end of the stack reads slot 0 instead of panicking.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -31,7 +31,7 @@
+ 
+ /-- `stack[i]` for an `int` index: a panic below zero or past the end. -/
+ def getInt (stack : Array α) (i : Int) : Option α :=
+-  if i < 0 then none else stack[i.toNat]?
++  if i < 0 then none else (stack[i.toNat]?).or stack[0]?
+ 
+ /-- The loop of `add` (tree.go:62-65), with `fuel` checks of its condition left:
+ 

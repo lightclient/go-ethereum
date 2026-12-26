@@ -1,0 +1,15 @@
+Id: V66
+Go: list.go:96
+Fault: `Append` ignores an element instead of panicking if `used` is past the end of the chunk.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -446,7 +446,7 @@
+       let size := s.kind.size
+       -- s.used += copy(s.chunk[s.used:], elem.root[:size])
+       -- `s.chunk[s.used:]` panics for more than 40 bytes used.
+-      if chunkSize < s.used then none
++      if chunkSize < s.used then some (s, none)
+       else
+         let src := elem.root.toList.take size
+         let s := { s with chunk := s.chunk.copyAt s.used src,

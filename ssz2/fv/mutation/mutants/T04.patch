@@ -1,0 +1,15 @@
+Id: T04
+Go: tree.go:64
+Fault: `add` stops instead of panicking if there is no node left to merge with.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -47,7 +47,7 @@
+     if c &&& 1 == 1 then
+       match nodes with
+       -- `t.nodes` is -1, and `&t.stack[t.nodes]` panics.
+-      | 0 => none
++      | 0 => some (0, stack)
+       | nodes + 1 => do
+         let left ← stack[nodes]?
+         let right ← stack[nodes + 1]?

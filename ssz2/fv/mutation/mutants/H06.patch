@@ -1,0 +1,15 @@
+Id: H06
+Go: hash.go:68
+Fault: The last padding byte is byte 134 of the block instead of byte 135.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -61,7 +61,7 @@
+   -- a[10] = padFirst
+   let a := a.set 10 padFirst.toUInt64
+   -- a[16] = padLast << 56
+-  let a := a.set 16 (padLast.toUInt64 <<< 56)
++  let a := a.set 16 (padLast.toUInt64 <<< 48)
+   -- keccak.F1600(&a)
+   let a := f1600 a
+   -- binary.LittleEndian.PutUint64(dst[8*j:], a[j]), for j = 0..4

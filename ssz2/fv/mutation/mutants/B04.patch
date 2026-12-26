@@ -1,0 +1,15 @@
+Id: B04
+Go: tree.go:69
+Fault: A left shift by 64 or more takes the count modulo 64, as the x86 instruction does and Go does not.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -35,7 +35,7 @@
+ 
+ /-- Go `x << n` for a `uint64` `x` and a count `n ≥ 0`: zero for `n ≥ 64`. -/
+ def shl (x : UInt64) (n : Nat) : UInt64 :=
+-  if n < 64 then x <<< n.toUInt64 else 0
++  if n < 64 then x <<< n.toUInt64 else x <<< (n % 64).toUInt64
+ 
+ /-- `bits.TrailingZeros64(x)`: the number of trailing zero bits of `x`, and 64 for zero. -/
+ def trailingZeros64 (x : UInt64) : Nat :=

@@ -1,0 +1,15 @@
+Id: A11
+Go: hash_amd64.go:55
+Fault: The AVX2 path swaps the two nodes of a pair.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -188,7 +188,7 @@
+   let pairs ← (List.range m).mapM fun i => do
+     let left ← nodes[2 * (d + i)]?
+     let right ← nodes[2 * (d + i) + 1]?
+-    pure (left, right)
++    pure (right, left)
+   some (Vector.ofFn fun lane : Fin 25 => Vector.ofFn fun i : Fin 4 =>
+     match pairs[i.val]? with
+     | none => 0

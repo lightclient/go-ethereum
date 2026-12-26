@@ -1,0 +1,15 @@
+Id: B09
+Go: tree.go:134
+Fault: The bytes of a chunk are taken in reverse order.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -79,7 +79,7 @@
+ 
+ /-- The root whose bytes are the first 40 of the list, with zero for a missing byte. -/
+ def Root.ofList (b : List UInt8) : Root :=
+-  Vector.ofFn fun i => b.getD i.val 0
++  Vector.ofFn fun i => b.getD (39 - i.val) 0
+ 
+ /-- The root that holds the five lanes, little-endian: what `PutUint64(dst[8*j:], a_j)` writes
+ for `j = 0` to `4`. -/

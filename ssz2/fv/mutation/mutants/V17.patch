@@ -1,0 +1,17 @@
+Id: V17
+Go: value.go:172
+Fault: `ByteVector` checks the number of bytes before the length of zero.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -101,8 +101,8 @@
+ 
+ /-- value.go:170 `func ByteVector(length uint64, b []byte) Value`. -/
+ def ByteVector (hp : HashPairs) (length : UInt64) (b : List UInt8) : Option Value :=
+-  if length = 0 then some (fail .illegalType)
+-  else if b.length.toUInt64 ≠ length then some (fail .length)
++  if b.length.toUInt64 ≠ length then some (fail .length)
++  else if length = 0 then some (fail .illegalType)
+   else do
+     -- n := chunkCount(length, chunkSize)
+     let n ← chunkCount length chunkSize.toUInt64

@@ -1,0 +1,11 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -110,7 +110,7 @@
+ // FromRoot returns the composite value that has the given root. It is for a part of
+ // an object whose root was computed before.
+ func FromRoot(root Root) Value {
+-	return composite(root)
++	return Value{root: root}
+ }
+ 
+ // Bool returns the value of a boolean.

@@ -1,0 +1,15 @@
+Id: V25
+Go: value.go:228
+Fault: `Bitlist` fails at its limit.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -156,7 +156,7 @@
+ 
+ /-- value.go:227 `func Bitlist(limit, length uint64, bits []byte) Value`. -/
+ def Bitlist (hp : HashPairs) (limit length : UInt64) (bits : List UInt8) : Option Value :=
+-  if length > limit then some (fail .limit)
++  if length ≥ limit then some (fail .limit)
+   else do
+     match ← checkBits length bits with
+     | some err => some (fail err)

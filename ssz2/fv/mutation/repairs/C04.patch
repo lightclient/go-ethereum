@@ -1,0 +1,47 @@
+--- a/lean/FvSsz2/Proofs/Composites/ActiveFields.lean
++++ b/lean/FvSsz2/Proofs/Composites/ActiveFields.lean
+@@ -108,6 +108,32 @@
+   have small : ¬ bs.length > bitsPerChunk := Nat.not_lt_of_ge hle
+   simpa [NewProgressiveContainer, len, last, hne, small] using loop
+ 
++/-- A loop that succeeds has met every one at a byte of the chunk. -/
++private theorem ones_in_range (s : List UInt8) (n i : Nat) (c out : ProgressiveContainer)
++    (h : newProgressiveContainerLoop s n i c = some out) (j : Nat) (lo : i ≤ j) (hi : j < i + n)
++    (one : s[j]? = some 0x31) : j / 8 < 40 := by
++  induction n generalizing i c with
++  | zero => omega
++  | succ n ih =>
++    rw [newProgressiveContainerLoop] at h
++    obtain ⟨entry, he, h⟩ := Option.bind_eq_some_iff.mp h
++    by_cases eq : i = j
++    · subst eq
++      obtain rfl : (0x31 : UInt8) = entry := Option.some.inj (one.symm.trans he)
++      rw [ite_eq_right (by decide), ite_eq_left rfl] at h
++      obtain ⟨_, _, h⟩ := Option.bind_eq_some_iff.mp h
++      split at h
++      · assumption
++      · contradiction
++    · split at h
++      · exact ih (i + 1) c h (by omega) (by omega)
++      · split at h
++        · obtain ⟨_, _, h⟩ := Option.bind_eq_some_iff.mp h
++          split at h
++          · exact ih (i + 1) _ h (by omega) (by omega)
++          · contradiction
++        · contradiction
++
+ /-- Successful construction requires the length checks and a terminal one. -/
+ private theorem parse_guard {s : List UInt8} {c : ProgressiveContainer}
+     (h : NewProgressiveContainer s = some c) :
+@@ -118,7 +144,10 @@
+   · contradiction
+   · rename_i ok
+     simp only [not_or, Decidable.not_not] at ok
+-    exact ⟨ok.1, Nat.le_of_not_gt ok.2.1, ok.2.2, h⟩
++    have nonempty := ok.1
++    have last : s[s.length - 1]? = some 0x31 := by rw [← List.getLast?_eq_getElem?]; exact ok.2
++    have := ones_in_range s s.length 0 _ c h (s.length - 1) (by omega) (by omega) last
++    exact ⟨ok.1, by omega, ok.2, h⟩
+ 
+ /-- Every accepted declaration is the encoding of a list of active fields. -/
+ theorem parsed_string {s : List UInt8} {c : ProgressiveContainer}

@@ -1,0 +1,15 @@
+Id: V63
+Go: list.go:97
+Fault: `Append` flushes the chunk one element too early.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -452,7 +452,7 @@
+         let s := { s with chunk := s.chunk.copyAt s.used src,
+                           used := s.used + min (chunkSize - s.used) src.length }
+         -- if s.used+size > chunkSize { s.tree.add(&s.chunk, 0); s.chunk, s.used = Root{}, 0 }
+-        if s.used + size > chunkSize then do
++        if s.used + size ≥ chunkSize then do
+           let tree ← s.tree.add rootEnv s.chunk 0
+           some ({ s with tree := tree, chunk := Root.zero, used := 0 }, none)
+         else some (s, none)

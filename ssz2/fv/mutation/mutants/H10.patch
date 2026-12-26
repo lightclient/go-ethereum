@@ -1,0 +1,15 @@
+Id: H10
+Go: hash.go:88
+Fault: `shake256` reads a word past the end of the block, where Go panics.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -78,7 +78,7 @@
+     let block := block.set (blockSize - 1) (block.getD (blockSize - 1) 0 ||| padLast)
+     -- for i := range blockSize / 8 { a[i] = binary.LittleEndian.Uint64(block[8*i:]) }
+     let a : Lanes := Vector.ofFn fun i =>
+-      if i.val < blockSize / 8 then le64At block (8 * i.val) else 0
++      if i.val < blockSize / 8 + 1 then le64At block (8 * i.val) else 0
+     -- keccak.F1600(&a)
+     let a := f1600 a
+     -- for i := range chunkSize / 8 { binary.LittleEndian.PutUint64(out[8*i:], a[i]) }

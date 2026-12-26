@@ -1,0 +1,15 @@
+Id: T19
+Go: tree.go:110
+Fault: `binaryRoot` takes the subtree one slot too high on the stack for the sibling.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -107,7 +107,7 @@
+   | 0, _, _, _, node => some node
+   | steps + 1, level, c, top, node =>
+     if c &&& 1 == 1 then do
+-      let left ← getInt stack (top - 1)
++      let left ← getInt stack top
+       foldLoop env stack steps (level + 1) (c >>> 1) (top - 1) (env.hash left node)
+     else do
+       let zero ← env.zeroRoots[level]?

@@ -1,0 +1,15 @@
+Id: A18
+Go: hash_amd64.go:69
+Fault: The loop for the last pair writes to the first node.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -244,7 +244,7 @@
+       let nodes ← x4Store a d m 0 nodes
+       -- dst, src = dst[n:], src[2*n:]
+       if n < d + m then none else hashPairsAvx2Loop useAVX2 n fuel (d + m) nodes
+-    else hashPairsGeneric.go rootEnv (n - d) d nodes
++    else hashPairsGeneric.go rootEnv (n - d) 0 nodes
+ 
+ /-- hash_amd64.go:46 `func hashPairs(dst, src []Root)`, for the only call of the package,
+ `hashPairs(nodes[:n], nodes[:2*n])` (tree.go:198): the new contents of `nodes`. `useAVX2` is the

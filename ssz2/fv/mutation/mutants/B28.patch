@@ -1,0 +1,15 @@
+Id: B28
+Go: value.go:103
+Fault: `firstError` reads the field `err` instead of calling `Err`, which also fails for an unset value.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -161,7 +161,7 @@
+ /-- value.go:101 `func firstError(values []Value) error`. -/
+ def firstError : List Value → Option Model.Err
+   | [] => none
+-  | v :: vs => match v.Err with
++  | v :: vs => match v.err with
+     | some err => some err
+     | none => firstError vs
+ 

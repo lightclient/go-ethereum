@@ -1,0 +1,15 @@
+Id: H15
+Go: crypto/keccak/sha3.go:99
+Fault: `F1600` swaps lanes (1, 0) and (0, 1) of its result.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -23,7 +23,7 @@
+ 
+ /-- The lanes of a state of the specification. -/
+ def Lanes.ofState (S : State) : Lanes :=
+-  #v[S.a0, S.a1, S.a2, S.a3, S.a4, S.a5, S.a6, S.a7, S.a8, S.a9, S.a10, S.a11, S.a12, S.a13,
++  #v[S.a0, S.a5, S.a2, S.a3, S.a4, S.a1, S.a6, S.a7, S.a8, S.a9, S.a10, S.a11, S.a12, S.a13,
+     S.a14, S.a15, S.a16, S.a17, S.a18, S.a19, S.a20, S.a21, S.a22, S.a23, S.a24]
+ 
+ /-- `keccak.F1600(a)` (crypto/keccak/sha3.go:99), which "applies the Keccak-f[1600] permutation to

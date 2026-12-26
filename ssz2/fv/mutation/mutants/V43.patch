@@ -1,0 +1,16 @@
+Id: V43
+Go: value.go:396
+Fault: `has` looks up the selectors 128 to 255, past the end of the array, where Go panics.
+Stops: The index expression needs a proof that `selector / 64` is below 2 (`has_index`), and 128 / 64 is not.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -326,7 +326,7 @@
+ before it. -/
+ def UnionType.has (u : UnionType) (selector : UInt64) : Bool :=
+   -- return selector <= maxSelector && u.options[selector/64]>>(selector%64)&1 == 1
+-  if le : selector ≤ maxSelector.toUInt64 then
++  if le : selector ≤ 255 then
+     u.options[(selector / 64).toNat]'(has_index le) >>> (selector % 64) &&& 1 == 1
+   else false
+ 

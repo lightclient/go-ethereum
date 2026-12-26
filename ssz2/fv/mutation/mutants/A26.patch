@@ -1,0 +1,15 @@
+Id: A26
+Go: hash_amd64.s:152
+Fault: The second round of a pair uses the constant of the first one.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -153,7 +153,7 @@
+   | 0, _, a, _, _ => a
+   | todo + 1, k, a, tmp, c =>
+     let (tmp, c) := x4Round a tmp c (rc.toArray.getD (2 * k) 0)
+-    let (a, c) := x4Round tmp a c (rc.toArray.getD (2 * k + 1) 0)
++    let (a, c) := x4Round tmp a c (rc.toArray.getD (2 * k) 0)
+     x4Loop rc todo (k + 1) a tmp c
+ 
+ /-- hash_amd64.go:42 `func keccakF1600x4(a *[25][4]uint64, rc *[24]uint64)` (hash_amd64.s:138):

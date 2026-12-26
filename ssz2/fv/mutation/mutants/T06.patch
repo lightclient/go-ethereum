@@ -1,0 +1,15 @@
+Id: T06
+Go: tree.go:62
+Fault: `add` merges once too seldom.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -44,7 +44,7 @@
+ def Tree.addLoop (env : Env α) : Nat → UInt64 → Nat → Array α → Option (Nat × Array α)
+   | 0, _, _, _ => none
+   | fuel + 1, c, nodes, stack =>
+-    if c &&& 1 == 1 then
++    if c &&& 3 == 3 then
+       match nodes with
+       -- `t.nodes` is -1, and `&t.stack[t.nodes]` panics.
+       | 0 => none

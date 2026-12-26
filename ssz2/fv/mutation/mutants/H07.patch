@@ -1,0 +1,15 @@
+Id: H07
+Go: hash.go:61
+Fault: The last 8 bytes of the left node are not hashed.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -51,7 +51,7 @@
+   let a := a.set 1 (left.lane 1)
+   let a := a.set 2 (left.lane 2)
+   let a := a.set 3 (left.lane 3)
+-  let a := a.set 4 (left.lane 4)
++  let a := a.set 4 (left.lane 3)
+   -- a[5+j] = binary.LittleEndian.Uint64(right[8*j:]), for j = 0..4
+   let a := a.set 5 (right.lane 0)
+   let a := a.set 6 (right.lane 1)

@@ -1,0 +1,12 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -404,6 +404,9 @@
+ 		return fail(err)
+ 	}
+ 	if !u.has(selector) {
++		if u == (Union{}) {
++			return fail(ErrIllegalType)
++		}
+ 		return fail(ErrSelector)
+ 	}
+ 	return composite(mixIn(v.root, selector))

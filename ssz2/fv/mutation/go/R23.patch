@@ -1,0 +1,11 @@
+--- a/ssz2/tree.go
++++ b/ssz2/tree.go
+@@ -128,7 +128,7 @@
+ // next copies the next 40 bytes, or as many as there are, to a zeroed chunk.
+ func (r *reader) next(chunk *Root) {
+ 	n := 0
+-	for n < chunkSize && r.index < len(r.parts) {
++	for n < chunkSize && r.index <= len(r.parts) {
+ 		part := r.parts[r.index][r.offset:]
+ 		if n == 0 && len(part) >= chunkSize {
+ 			*chunk = Root(part[:chunkSize])

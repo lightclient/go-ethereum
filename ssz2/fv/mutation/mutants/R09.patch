@@ -1,0 +1,15 @@
+Id: R09
+Go: tree.go:188
+Fault: `blockRoot` has an array of 63 nodes.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -114,7 +114,7 @@
+ /-- tree.go:187 `func (r *reader) blockRoot(n, depth int) Root`, for `n ≥ 0` and `depth ≥ 0`. -/
+ def Reader.blockRoot (hp : HashPairs) (r : Reader) (n depth : Nat) : Option (Reader × Root) := do
+   -- var nodes [1 << blockDepth]Root
+-  let nodes : Array Root := Array.replicate (2 ^ blockDepth) Root.zero
++  let nodes : Array Root := Array.replicate (2 ^ blockDepth - 1) Root.zero
+   let (r, nodes) ← Reader.readLoop n 0 r nodes
+   let nodes ← Reader.levelLoop hp depth 0 n nodes
+   -- return nodes[0]

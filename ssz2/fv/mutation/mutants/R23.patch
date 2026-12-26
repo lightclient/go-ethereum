@@ -1,0 +1,15 @@
+Id: R23
+Go: tree.go:131
+Fault: `next` goes on for one part more than there are, where Go panics.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -52,7 +52,7 @@
+ def Reader.nextLoop : Nat → Reader → Root → Nat → Option (Reader × Root)
+   | 0, _, _, _ => none
+   | fuel + 1, r, chunk, n =>
+-    if n < chunkSize ∧ r.index < r.parts.length then do
++    if n < chunkSize ∧ r.index ≤ r.parts.length then do
+       -- `r.parts[r.index]` panics past the end.
+       let whole ← r.parts[r.index]?
+       -- `r.parts[r.index][r.offset:]` panics for an offset past the end.

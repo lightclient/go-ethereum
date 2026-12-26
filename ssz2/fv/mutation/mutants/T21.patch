@@ -1,0 +1,15 @@
+Id: T21
+Go: tree.go:113
+Fault: `binaryRoot` pads on the left.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -111,7 +111,7 @@
+       foldLoop env stack steps (level + 1) (c >>> 1) (top - 1) (env.hash left node)
+     else do
+       let zero ← env.zeroRoots[level]?
+-      foldLoop env stack steps (level + 1) (c >>> 1) top (env.hash node zero)
++      foldLoop env stack steps (level + 1) (c >>> 1) top (env.hash zero node)
+ 
+ /-- tree.go:94 `func (t *tree[S]) binaryRoot(depth int) Root`. -/
+ def Tree.binaryRoot [DecidableEq α] (env : Env α) (t : Tree α) (depth : Nat) : Option α := do

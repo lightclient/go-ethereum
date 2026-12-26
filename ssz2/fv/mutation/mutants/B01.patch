@@ -1,0 +1,15 @@
+Id: B01
+Go: hash.go:27
+Fault: Chunks have 32 bytes, as with SHA-256.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -16,7 +16,7 @@
+ namespace FvSsz2.Model
+ 
+ /-- `chunkSize` (hash.go:27): `BYTES_PER_CHUNK` of `Hasher.shake256_320`. -/
+-def chunkSize : Nat := 40
++def chunkSize : Nat := 32
+ 
+ /-- `bitsPerChunk` (hash.go:28). -/
+ def bitsPerChunk : Nat := 8 * chunkSize

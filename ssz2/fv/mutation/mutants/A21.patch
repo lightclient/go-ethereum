@@ -1,0 +1,15 @@
+Id: A21
+Go: hash_amd64.s:49
+Fault: `VPOR` instead of `VPXOR` loses the bits that both operands have.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -19,7 +19,7 @@
+ abbrev Lanes4 := Vector Ymm 25
+ 
+ /-- `VPXOR b, a, dst`. -/
+-def vpxor (a b : Ymm) : Ymm := Vector.zipWith (· ^^^ ·) a b
++def vpxor (a b : Ymm) : Ymm := Vector.zipWith (· ||| ·) a b
+ 
+ /-- `VPOR b, a, dst`. -/
+ def vpor (a b : Ymm) : Ymm := Vector.zipWith (· ||| ·) a b

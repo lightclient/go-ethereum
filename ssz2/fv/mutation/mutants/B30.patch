@@ -1,0 +1,16 @@
+Id: B30
+Go: hash.go:57
+Fault: `Uint32` instead of `Uint64` reads 4 bytes of a lane.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -70,8 +70,7 @@
+ /-- `binary.LittleEndian.Uint64(b[off:])` for a list, with zero for a byte past the end. The
+ callers read inside the list. -/
+ def le64At (b : List UInt8) (off : Nat) : UInt64 :=
+-  le64 (b.getD off 0) (b.getD (off + 1) 0) (b.getD (off + 2) 0) (b.getD (off + 3) 0)
+-    (b.getD (off + 4) 0) (b.getD (off + 5) 0) (b.getD (off + 6) 0) (b.getD (off + 7) 0)
++  le64 (b.getD off 0) (b.getD (off + 1) 0) (b.getD (off + 2) 0) (b.getD (off + 3) 0) 0 0 0 0
+ 
+ /-- `binary.LittleEndian.Uint64(r[8*j:])` for a root `r` and `j < 5`. -/
+ def Root.lane (r : Root) (j : Nat) : UInt64 :=

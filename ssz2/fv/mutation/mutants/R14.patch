@@ -1,0 +1,15 @@
+Id: R14
+Go: tree.go:169
+Fault: `binaryRoot` calls `blockRoot` for a depth of 7 as well, for up to 128 chunks.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -152,7 +152,7 @@
+   -- case depth == 0: var chunk Root; r.next(&chunk); return chunk
+   else if depth = 0 then r.next Root.zero
+   -- case depth <= blockDepth: return r.blockRoot(int(n), depth)
+-  else if depth ≤ blockDepth then r.blockRoot hp n.toNat depth
++  else if depth ≤ blockDepth + 1 then r.blockRoot hp n.toNat depth
+   else do
+     -- var t tree[binaryStack]
+     let t : Tree Root := Tree.new Root.zero 64

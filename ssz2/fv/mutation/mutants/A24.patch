@@ -1,0 +1,15 @@
+Id: A24
+Go: hash_amd64.s:65
+Fault: `VPSRAQ` instead of `VPSRLQ` fills up with the sign bit.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -34,7 +34,7 @@
+ def vpsllq (n : UInt64) (a : Ymm) : Ymm := a.map (· <<< n)
+ 
+ /-- `VPSRLQ $n, a, dst`, for `n < 64`. -/
+-def vpsrlq (n : UInt64) (a : Ymm) : Ymm := a.map (· >>> n)
++def vpsrlq (n : UInt64) (a : Ymm) : Ymm := a.map fun x => (x.toInt64 >>> n.toInt64).toUInt64
+ 
+ /-- `VPBROADCASTQ m64, dst`. -/
+ def vpbroadcastq (x : UInt64) : Ymm := Vector.replicate 4 x

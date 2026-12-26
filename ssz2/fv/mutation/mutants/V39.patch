@@ -1,0 +1,17 @@
+Id: V39
+Go: value.go:326
+Fault: `ProgressiveContainer.Value` checks the number of fields before the zero type.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -288,8 +288,8 @@
+   match firstError fields with
+   | some err => some (fail err)
+   | none =>
+-    if c.length = 0 then some (fail .illegalType)
+-    else if fields.length ≠ c.fields then some (fail .length)
++    if fields.length ≠ c.fields then some (fail .length)
++    else if c.length = 0 then some (fail .illegalType)
+     else do
+       -- t := tree[binaryStack]{progressive: true}
+       let t ← progressiveContainerLoop c c.length 0 (Tree.new Root.zero 64 true) fields

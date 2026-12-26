@@ -1,0 +1,15 @@
+Id: V29
+Go: value.go:282
+Fault: `Container` leaves out the last field.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -189,7 +189,7 @@
+     }
+ -/
+ def addRoots (t : Tree Root) : List Value → Option (Tree Root)
+-  | [] => some t
++  | [] | [_] => some t
+   | field :: fields => do
+     let t ← t.add rootEnv field.root 0
+     addRoots t fields

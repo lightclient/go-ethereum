@@ -1,0 +1,15 @@
+Id: A03
+Go: hash_amd64.s:52
+Fault: `PARITY` leaves out the last row.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -51,7 +51,7 @@
+ /-- `PARITY(in, x, C)` (hash_amd64.s:46): "sets C to the parity of column x". -/
+ def x4Parity (a : Lanes4) (x : Fin 5) : Ymm :=
+   -- VMOVDQU (32*(x+0))(in), C; VPXOR (32*(x+5))(in), C, C; ... ; VPXOR (32*(x+20))(in), C, C
+-  vpxor (vpxor (vpxor (vpxor a[x.val] a[x.val + 5]) a[x.val + 10]) a[x.val + 15]) a[x.val + 20]
++  vpxor (vpxor (vpxor a[x.val] a[x.val + 5]) a[x.val + 10]) a[x.val + 15]
+ 
+ /-- `THETA(left, right, D)` (hash_amd64.s:54): "sets D to left ^ rotl(right, 1)". -/
+ def x4Theta (left right : Ymm) : Ymm :=

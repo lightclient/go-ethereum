@@ -1,0 +1,27 @@
+--- a/lean/FvSsz2/Proofs/Trees/Bits.lean
++++ b/lean/FvSsz2/Proofs/Trees/Bits.lean
+@@ -213,10 +213,13 @@
+ /-- `bits.TrailingZeros64(x)`, from `n` zeros counted so far: a number that is not zero is an odd
+ multiple of two to the power of the zeros that are left. -/
+ theorem trailingZeros64_go (fuel : Nat) : ∀ (x : UInt64) (n : Nat),
+-    x.toNat ≠ 0 → x.toNat < 2 ^ fuel →
++    x.toNat ≠ 0 → x.toNat < 2 ^ (fuel + 1) →
+     ∃ m z, trailingZeros64.go fuel x n = n + z ∧ x.toNat = (2 * m + 1) * 2 ^ z := by
+   induction fuel with
+-  | zero => intro x n h lt; simp at lt; omega
++  | zero =>
++    intro x n h lt
++    have lt : x.toNat < 2 := lt
++    exact ⟨0, 0, rfl, show x.toNat = 1 by omega⟩
+   | succ fuel ih =>
+     intro x n h lt
+     unfold trailingZeros64.go
+@@ -238,7 +241,7 @@
+ /-- `bits.TrailingZeros64(x)` for `x != 0`: `x` is an odd multiple of two to that power. -/
+ theorem trailingZeros64_spec {x : UInt64} (h : x ≠ 0) :
+     ∃ m, x.toNat = (2 * m + 1) * 2 ^ trailingZeros64 x := by
+-  obtain ⟨m, z, eq, val⟩ := trailingZeros64_go 64 x 0
++  obtain ⟨m, z, eq, val⟩ := trailingZeros64_go 63 x 0
+     (fun zero => h ((toNat_eq_zero x).mp zero)) x.toNat_lt
+   refine ⟨m, ?_⟩
+   rw [trailingZeros64, eq, Nat.zero_add]

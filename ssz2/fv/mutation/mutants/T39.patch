@@ -1,0 +1,15 @@
+Id: T39
+Go: tree.go:87
+Fault: `root` takes a zeroed chunk for a slot past the end of the stack instead of panicking.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -134,7 +134,7 @@
+ def Tree.rootLoop (env : Env α) (stack : Array α) : Nat → α → Option α
+   | 0, node => some node
+   | next + 1, node => do
+-    let left ← stack[next]?
++    let left ← some (stack[next]?.getD env.zero)
+     rootLoop env stack next (env.hash left node)
+ 
+ /-- tree.go:77 `func (t *tree[S]) root(depth int) Root`. It does not change `*t`. -/

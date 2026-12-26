@@ -1,0 +1,15 @@
+Id: V22
+Go: value.go:197
+Fault: The limit of a progressive list is `2^64 - 2` elements instead of `2^64 - 1`.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -127,7 +127,7 @@
+     some (composite (mixIn root n))
+ 
+ /-- `math.MaxUint64`. -/
+-def maxUint64 : UInt64 := 0xffffffffffffffff
++def maxUint64 : UInt64 := 0xfffffffffffffffe
+ 
+ /-- value.go:196 `func ProgressiveByteList(parts ...[]byte) Value`. -/
+ def ProgressiveByteList (hp : HashPairs) (parts : List (List UInt8)) : Option Value :=

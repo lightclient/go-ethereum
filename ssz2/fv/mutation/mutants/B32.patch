@@ -1,0 +1,15 @@
+Id: B32
+Go: hash.go:76
+Fault: The last lane of a hash is not written.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -84,7 +84,7 @@
+ /-- The root that holds the five lanes, little-endian: what `PutUint64(dst[8*j:], a_j)` writes
+ for `j = 0` to `4`. -/
+ def Root.ofLanes (a0 a1 a2 a3 a4 : UInt64) : Root :=
+-  Root.ofList (le64Bytes a0 ++ le64Bytes a1 ++ le64Bytes a2 ++ le64Bytes a3 ++ le64Bytes a4)
++  Root.ofList (le64Bytes a0 ++ le64Bytes a1 ++ le64Bytes a2 ++ le64Bytes a3)
+ 
+ /-- `copy(dst[at:], src)` into a root: the bytes of `src` that fit, from index `at` on. The
+ number of bytes copied is `min (40 - at) src.length`. -/

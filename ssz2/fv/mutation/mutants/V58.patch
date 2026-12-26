@@ -1,0 +1,15 @@
+Id: V58
+Go: tree.go:31
+Fault: `NewProgressiveList` has a stack of 95 slots.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -428,7 +428,7 @@
+ /-- list.go:44 `func NewProgressiveList(elem Kind) ProgressiveList`. -/
+ def NewProgressiveList (elem : Kind) : Sequence :=
+   { kind := elem, vector := false, max := maxUint64, count := 0, err := none, chunk := Root.zero,
+-    used := 0, tree := Tree.new Root.zero 96 true }
++    used := 0, tree := Tree.new Root.zero 95 true }
+ 
+ /-- list.go:82 `func (s *sequence[S]) append(elem *Value) error`: the new value of `*s` and the
+ error. -/

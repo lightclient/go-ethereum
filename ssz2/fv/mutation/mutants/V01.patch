@@ -1,0 +1,15 @@
+Id: V01
+Go: value.go:139
+Fault: An integer may have one bit more than its type.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -16,7 +16,7 @@
+ /-- value.go:138 `func basic(kind Kind, x uint64) Value`. -/
+ def basic (kind : Kind) (x : UInt64) : Value :=
+   -- if x>>(8*kind.size()) != 0 { return fail(ErrRange) }
+-  if shr x (8 * kind.size) ≠ 0 then fail .range
++  if shr x (8 * kind.size + 1) ≠ 0 then fail .range
+   else
+     -- v := Value{kind: kind}; binary.LittleEndian.PutUint64(v.root[:], x)
+     { root := Root.zero.copyAt 0 (le64Bytes x), kind := kind, err := none }

@@ -1,0 +1,15 @@
+Id: T18
+Go: tree.go:111
+Fault: `binaryRoot` puts the node to the left of the subtree from the stack.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -108,7 +108,7 @@
+   | steps + 1, level, c, top, node =>
+     if c &&& 1 == 1 then do
+       let left ← getInt stack (top - 1)
+-      foldLoop env stack steps (level + 1) (c >>> 1) (top - 1) (env.hash left node)
++      foldLoop env stack steps (level + 1) (c >>> 1) (top - 1) (env.hash node left)
+     else do
+       let zero ← env.zeroRoots[level]?
+       foldLoop env stack steps (level + 1) (c >>> 1) top (env.hash node zero)

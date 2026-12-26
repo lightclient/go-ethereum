@@ -1,0 +1,15 @@
+Id: V23
+Go: value.go:202
+Fault: `ProgressiveByteList` starts with a tree of 4 chunks instead of 1.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -137,7 +137,7 @@
+     let r : Reader := { parts := parts, index := 0, offset := 0 }
+     -- return composite(mixIn(r.progressiveRoot(chunkCount(n, chunkSize), 0), n))
+     let chunks ← chunkCount n chunkSize.toUInt64
+-    let (_, root) ← r.progressiveRoot hp chunks 0
++    let (_, root) ← r.progressiveRoot hp chunks 2
+     some (composite (mixIn root n))
+ 
+ /-- value.go:211 `func Bitvector(length uint64, bits []byte) Value`. -/

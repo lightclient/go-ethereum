@@ -1,0 +1,15 @@
+Id: B03
+Go: value.go:139
+Fault: A right shift by 64 or more takes the count modulo 64, as the x86 instruction does and Go does not.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -31,7 +31,7 @@
+ 
+ /-- Go `x >> n` for a `uint64` `x` and a count `n ≥ 0`: zero for `n ≥ 64`. -/
+ def shr (x : UInt64) (n : Nat) : UInt64 :=
+-  if n < 64 then x >>> n.toUInt64 else 0
++  if n < 64 then x >>> n.toUInt64 else x >>> (n % 64).toUInt64
+ 
+ /-- Go `x << n` for a `uint64` `x` and a count `n ≥ 0`: zero for `n ≥ 64`. -/
+ def shl (x : UInt64) (n : Nat) : UInt64 :=

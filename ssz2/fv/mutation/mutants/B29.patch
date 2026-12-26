@@ -1,0 +1,14 @@
+Id: B29
+Go: value.go:103
+Fault: `firstError` passes over a value that was never set.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -162,6 +162,7 @@
+ def firstError : List Value → Option Model.Err
+   | [] => none
+   | v :: vs => match v.Err with
++    | some .noValue => firstError vs
+     | some err => some err
+     | none => firstError vs
+ 

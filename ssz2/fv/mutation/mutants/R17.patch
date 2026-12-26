@@ -1,0 +1,14 @@
+Id: R17
+Go: tree.go:149
+Fault: `progressiveRoot` has fuel for 31 calls, where 32 can be needed.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -189,6 +189,6 @@
+ /-- tree.go:149 `func (r *reader) progressiveRoot(n uint64, depth int) Root`. -/
+ def Reader.progressiveRoot (hp : HashPairs) (r : Reader) (n : UInt64) (depth : Nat) :
+     Option (Reader × Root) :=
+-  Reader.progressiveRootFuel hp 36 r n depth
++  Reader.progressiveRootFuel hp 31 r n depth
+ 
+ end FvSsz2.Model

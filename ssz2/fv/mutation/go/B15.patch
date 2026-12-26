@@ -1,0 +1,11 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -68,7 +68,7 @@
+ 	case KindComposite:
+ 		return chunkSize
+ 	}
+-	return 0
++	return chunkSize
+ }
+ 
+ func composite(root Root) Value {

@@ -1,0 +1,16 @@
+Id: V50
+Go: value.go:382
+Fault: `NewCompatibleUnion` allows no selectors.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -379,8 +379,7 @@
+ /-- value.go:381 `func NewCompatibleUnion(selectors ...uint8) Union`. -/
+ def NewCompatibleUnion (selectors : List UInt8) : Option UnionType :=
+   -- if len(selectors) == 0 { panic(...) }
+-  if selectors.length = 0 then none
+-  else newCompatibleUnionLoop selectors UnionType.zero
++  newCompatibleUnionLoop selectors UnionType.zero
+ 
+ /-- value.go:402 `func (u Union) Value(selector uint64, v Value) Value`. -/
+ def UnionType.Value (u : UnionType) (selector : UInt64) (v : Model.Value) : Model.Value :=

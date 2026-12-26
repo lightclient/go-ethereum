@@ -1,0 +1,15 @@
+Id: V68
+Go: list.go:111
+Fault: `Value` does not check for an unknown kind.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -467,7 +467,7 @@
+ def Sequence.Value (s : Sequence) : Option Model.Value :=
+   -- size := s.kind.size()
+   let size := s.kind.size
+-  if size = 0 ∨ (s.vector ∧ s.max = 0) then some (fail .illegalType)
++  if s.vector ∧ s.max = 0 then some (fail .illegalType)
+   else
+     match s.err with
+     | some err => some (fail err)

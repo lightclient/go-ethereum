@@ -1,0 +1,15 @@
+Id: R18
+Go: tree.go:190
+Fault: `blockRoot` reads every chunk into the first node.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -83,7 +83,7 @@
+   | todo + 1, i, r, nodes => do
+     let chunk ← nodes[i]?
+     let (r, chunk) ← r.next chunk
+-    readLoop todo (i + 1) r (nodes.setIfInBounds i chunk)
++    readLoop todo (i + 1) r (nodes.setIfInBounds 0 chunk)
+ 
+ /-- The second loop of `blockRoot` (tree.go:192-199), from `level` on, with `todo` iterations left:
+ 

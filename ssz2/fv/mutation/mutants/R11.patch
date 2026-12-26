@@ -1,0 +1,15 @@
+Id: R11
+Go: tree.go:176
+Fault: `binaryRoot` adds a block of 64 chunks as a single chunk.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -137,7 +137,7 @@
+     if n > 0 then do
+       let size := min n (shl 1 blockDepth)
+       let (r, root) ← r.blockRoot hp size.toNat blockDepth
+-      let t ← t.add rootEnv root blockDepth
++      let t ← t.add rootEnv root 0
+       blocksLoop hp fuel r t (n - size)
+     else some (r, t)
+ 

@@ -1,0 +1,15 @@
+Id: T26
+Go: tree.go:206
+Fault: `chunkCount` rounds down.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -151,7 +151,7 @@
+ /-- tree.go:204 `func chunkCount(n, perChunk uint64) uint64`. A zero `perChunk` panics. -/
+ def chunkCount (n perChunk : UInt64) : Option UInt64 :=
+   if perChunk = 0 then none
+-  else if n % perChunk ≠ 0 then some (n / perChunk + 1)
++  else if n % perChunk ≠ 0 then some (n / perChunk)
+   else some (n / perChunk)
+ 
+ /-- tree.go:212 `func treeDepth(chunks uint64) int`. -/

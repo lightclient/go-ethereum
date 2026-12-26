@@ -1,0 +1,15 @@
+Id: V31
+Go: value.go:285
+Fault: `Container` takes the depth for one field more.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -204,7 +204,7 @@
+       -- var t tree[binaryStack]
+       let t ← addRoots (Tree.new Root.zero 64) fields
+       -- return composite(t.root(treeDepth(uint64(len(fields)))))
+-      let root ← t.root rootEnv (treeDepth fields.length.toUInt64)
++      let root ← t.root rootEnv (treeDepth (fields.length.toUInt64 + 1))
+       some (composite root)
+ 
+ /-- `ProgressiveContainer` (value.go:289). -/

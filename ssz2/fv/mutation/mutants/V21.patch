@@ -1,0 +1,15 @@
+Id: V21
+Go: value.go:190
+Fault: `ByteList` does not mix in the length.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -124,7 +124,7 @@
+     let chunks ← chunkCount n chunkSize.toUInt64
+     let limitChunks ← chunkCount limit chunkSize.toUInt64
+     let (_, root) ← r.binaryRoot hp chunks (treeDepth limitChunks)
+-    some (composite (mixIn root n))
++    some (composite root)
+ 
+ /-- `math.MaxUint64`. -/
+ def maxUint64 : UInt64 := 0xffffffffffffffff

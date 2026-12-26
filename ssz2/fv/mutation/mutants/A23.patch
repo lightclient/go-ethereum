@@ -1,0 +1,15 @@
+Id: A23
+Go: hash_amd64.s:64
+Fault: `VPSRLQ` instead of `VPSLLQ` shifts to the right.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -31,7 +31,7 @@
+ def vpaddq (a b : Ymm) : Ymm := Vector.zipWith (· + ·) a b
+ 
+ /-- `VPSLLQ $n, a, dst`, for `n < 64`. -/
+-def vpsllq (n : UInt64) (a : Ymm) : Ymm := a.map (· <<< n)
++def vpsllq (n : UInt64) (a : Ymm) : Ymm := a.map (· >>> n)
+ 
+ /-- `VPSRLQ $n, a, dst`, for `n < 64`. -/
+ def vpsrlq (n : UInt64) (a : Ymm) : Ymm := a.map (· >>> n)

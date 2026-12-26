@@ -1,0 +1,15 @@
+Id: V10
+Go: value.go:153
+Fault: `Uint128` returns a value of `KindUint256`.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -58,7 +58,7 @@
+   if overflow then fail .range
+   else
+     -- v := Uint256(x); v.kind = KindUint128
+-    { Uint256 x with kind := kindUint128 }
++    Uint256 x
+ 
+ /-! ## Bytes and bits (value.go:170-270) -/
+ 

@@ -1,0 +1,15 @@
+Id: V57
+Go: tree.go:30
+Fault: `NewList` has a stack of 63 slots.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -423,7 +423,7 @@
+ /-- list.go:35 `func NewList(elem Kind, limit uint64) List`. -/
+ def NewList (elem : Kind) (limit : UInt64) : Sequence :=
+   { kind := elem, vector := false, max := limit, count := 0, err := none, chunk := Root.zero,
+-    used := 0, tree := Tree.new Root.zero 64 }
++    used := 0, tree := Tree.new Root.zero 63 }
+ 
+ /-- list.go:44 `func NewProgressiveList(elem Kind) ProgressiveList`. -/
+ def NewProgressiveList (elem : Kind) : Sequence :=

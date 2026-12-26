@@ -1,0 +1,15 @@
+Id: V09
+Go: value.go:149
+Fault: `Uint128` does not check the highest word.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -54,7 +54,7 @@
+   let overflow :=
+     match x with
+     | none => false
+-    | some x => x[2] ||| x[3] ≠ 0
++    | some x => x[2] ≠ 0
+   if overflow then fail .range
+   else
+     -- v := Uint256(x); v.kind = KindUint128

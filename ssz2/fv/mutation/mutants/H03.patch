@@ -1,0 +1,15 @@
+Id: H03
+Go: hash.go:37
+Fault: The last padding byte is 0x01 instead of 0x80.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -38,7 +38,7 @@
+ def padFirst : UInt8 := 0x1f
+ 
+ /-- `padLast` (hash.go:37). -/
+-def padLast : UInt8 := 0x80
++def padLast : UInt8 := 0x01
+ 
+ /-- hash.go:55 `func hash(dst, left, right *Root)`: the value that `*dst` gets.
+ 

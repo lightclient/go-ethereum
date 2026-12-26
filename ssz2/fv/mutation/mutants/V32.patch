@@ -1,0 +1,15 @@
+Id: V32
+Go: value.go:276
+Fault: `Container` gives `ErrNoValue` for every error of a field.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -197,7 +197,7 @@
+ /-- value.go:274 `func Container(fields ...Value) Value`. -/
+ def Container (fields : List Value) : Option Value :=
+   match firstError fields with
+-  | some err => some (fail err)
++  | some _ => some (fail .noValue)
+   | none =>
+     if fields.length = 0 then some (fail .illegalType)
+     else do

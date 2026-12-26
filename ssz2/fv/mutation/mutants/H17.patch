@@ -1,0 +1,15 @@
+Id: H17
+Go: hash_generic.go:25
+Fault: `src[2*i+1]` past the end of the slice is a zeroed node instead of a panic.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -124,7 +124,7 @@
+     | 0, _, nodes => some nodes
+     | todo + 1, i, nodes => do
+       let left ← nodes[2 * i]?
+-      let right ← nodes[2 * i + 1]?
++      let right ← some (nodes[2 * i + 1]?.getD env.zero)
+       if nodes.size ≤ i then none
+       else go todo (i + 1) (nodes.setIfInBounds i (env.hash left right))
+ 

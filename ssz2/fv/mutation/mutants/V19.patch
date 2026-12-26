@@ -1,0 +1,15 @@
+Id: V19
+Go: value.go:179
+Fault: `ByteVector` mixes in the length.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -110,7 +110,7 @@
+     let r : Reader := { parts := [b], index := 0, offset := 0 }
+     -- return composite(r.binaryRoot(n, treeDepth(n)))
+     let (_, root) ← r.binaryRoot hp n (treeDepth n)
+-    some (composite root)
++    some (composite (mixIn root length))
+ 
+ /-- value.go:184 `func ByteList(limit uint64, parts ...[]byte) Value`. -/
+ def ByteList (hp : HashPairs) (limit : UInt64) (parts : List (List UInt8)) : Option Value :=

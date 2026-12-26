@@ -1,0 +1,15 @@
+Id: B22
+Go: value.go:95
+Fault: `Err` returns `ErrNoValue` for every failed value.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -151,7 +151,7 @@
+ /-- value.go:90 `func (v Value) Err() error`. -/
+ def Value.Err (v : Value) : Option Model.Err :=
+   if v.kind ≠ 0 then none
+-  else if v.err ≠ none then v.err
++  else if v.err ≠ none then some .noValue
+   else some .noValue
+ 
+ /-- value.go:83 `func (v Value) Root() (Root, error)`. -/

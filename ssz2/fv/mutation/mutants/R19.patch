@@ -1,0 +1,15 @@
+Id: R19
+Go: hash_generic.go:24
+Fault: `hashPairs` leaves the nodes as they are.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -26,7 +26,7 @@
+ 
+ /-- `hashPairs` of `hash_generic.go`. -/
+ def hashPairs : HashPairs :=
+-  hashPairsGeneric rootEnv
++  fun nodes _ => some nodes
+ 
+ /-- `blockDepth` (tree.go:183). -/
+ def blockDepth : Nat := 6

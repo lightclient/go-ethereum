@@ -1,0 +1,15 @@
+Id: V33
+Go: value.go:309
+Fault: `NewProgressiveContainer` fills a byte from its most significant bit.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -240,7 +240,7 @@
+     else if entry = 0x31 then do
+       let byte ← c.active[i / 8]?
+       if h : i / 8 < 40 then
+-        let active := c.active.set (i / 8) (byte ||| (1 : UInt8) <<< (i % 8).toUInt8)
++        let active := c.active.set (i / 8) (byte ||| (1 : UInt8) <<< (7 - i % 8).toUInt8)
+         newProgressiveContainerLoop activeFields todo (i + 1)
+           { c with active := active, fields := c.fields + 1 }
+       else none

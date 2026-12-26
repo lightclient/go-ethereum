@@ -1,0 +1,15 @@
+Id: A13
+Go: hash_amd64.go:50
+Fault: The states that a batch does not use are not zero.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -191,7 +191,7 @@
+     pure (left, right)
+   some (Vector.ofFn fun lane : Fin 25 => Vector.ofFn fun i : Fin 4 =>
+     match pairs[i.val]? with
+-    | none => 0
++    | none => 1
+     | some (left, right) =>
+       if lane.val < 5 then left.lane lane.val
+       else if lane.val < 10 then right.lane (lane.val - 5)

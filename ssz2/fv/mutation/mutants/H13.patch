@@ -1,0 +1,15 @@
+Id: H13
+Go: hash_generic.go:25
+Fault: `hashPairs` hashes the left node of a pair with itself.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -124,7 +124,7 @@
+     | 0, _, nodes => some nodes
+     | todo + 1, i, nodes => do
+       let left ← nodes[2 * i]?
+-      let right ← nodes[2 * i + 1]?
++      let right ← nodes[2 * i]?
+       if nodes.size ≤ i then none
+       else go todo (i + 1) (nodes.setIfInBounds i (env.hash left right))
+ 

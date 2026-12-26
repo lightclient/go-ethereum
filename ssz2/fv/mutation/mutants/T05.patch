@@ -1,0 +1,15 @@
+Id: T05
+Go: tree.go:64
+Fault: `add` merges two nodes with the right one first.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -51,7 +51,7 @@
+       | nodes + 1 => do
+         let left ← stack[nodes]?
+         let right ← stack[nodes + 1]?
+-        addLoop env fuel (c >>> 1) nodes (stack.setIfInBounds nodes (env.hash left right))
++        addLoop env fuel (c >>> 1) nodes (stack.setIfInBounds nodes (env.hash right left))
+     else some (nodes, stack)
+ 
+ /-- tree.go:57 `func (t *tree[S]) add(node *Root, depth int)`: the new value of `*t`. -/

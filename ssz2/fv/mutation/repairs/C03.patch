@@ -1,0 +1,18 @@
+--- a/lean/FvSsz2/Proofs/Surface.lean
++++ b/lean/FvSsz2/Proofs/Surface.lean
+@@ -19,8 +19,13 @@
+ theorem kinds : Claims.Kinds :=
+   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+ 
+-theorem kindSizes : Claims.KindSizes :=
+-  fun _ => rfl
++theorem kindSizes : Claims.KindSizes := by
++  intro kind
++  by_cases composite : kind = 8
++  · subst composite
++    rfl
++  · rw [Kind.size, Model.kindComposite, if_neg composite, if_neg composite]
++    rfl
+ 
+ theorem valueMethods : Claims.ValueMethods := by
+   refine ⟨fun v kind => ?_, fun root => ?_, fun err => ?_, by decide, by decide⟩

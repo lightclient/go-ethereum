@@ -1,0 +1,101 @@
+=== FvSsz2Machine.ChunkCount.correctness: verified ===
+Verified: FvSsz2Machine.ChunkCount.correctness
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.chunkCount at 0x4938e0
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/ChunkCount.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.ChunkCount, 34 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Dependency constants in the statement: FvSsz2.Model.chunkCount (def, FvSsz2.Model.Tree)
+  Build: rebuilt Extracted, FvSsz2Machine.ChunkCount
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (EthLib.Base.Bytes, EthLib.Cryptography.Hash.Keccak, Extracted, FvSsz2.Model.Basic, FvSsz2.Model.Hash, FvSsz2.Model.Tree, FvSsz2Machine.ChunkCount, Janus, Janus.Amd64, Janus.Amd64.Bridge, … and 324 more; 334 modules; 331 reused from the replay cache)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: main theorem (the runtime implementation is a variable of the statement, constrained only by the runtime contracts)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: shown by FvSsz2Machine.ChunkCount.Witness.nonvacuous (kernel-checked witness: a concrete state and runtime satisfying the whole precondition, contract hypotheses included)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/chunkCount/verified/FvSsz2Machine.ChunkCount.correctness.json
+  Statement:
+    FvSsz2Machine.ChunkCount.correctness (n p : BitVec 64) (hp : p ≠ 0) : Janus.Amd64.GoABI.Ensures Extracted.program Extracted.entry [n, p] (fun s => Janus.Amd64.GoABI.StackWritable s 8 8) fun x s' => FvSsz2.Model.chunkCount { toBitVec := n } { toBitVec := p } = Option.some { toBitVec := s'.regs 0 }
+  Dependency definitions used by the statement (pinned source; part of its meaning):
+    FvSsz2.Model.chunkCount : UInt64 → UInt64 → Option UInt64 := fun (n perChunk : UInt64) => if perChunk = (0 : UInt64) then Option.none else if n % perChunk ≠ (0 : UInt64) then Option.some (n / perChunk + (1 : UInt64)) else Option.some (n / perChunk)
+  Notes (standard Lean meaning that may read unexpectedly; not errors):
+    - in FvSsz2.Model.chunkCount: division by zero is total at UInt64 (`a / 0 = 0`, `a % 0 = a`): `n % perChunk`
+    - in FvSsz2.Model.chunkCount: division by zero is total at UInt64 (`a / 0 = 0`, `a % 0 = a`): `n / perChunk`
+  Report (also): machine/verified/chunkCount/verified.json
+=== FvSsz2Machine.ChunkCount.Witness.nonvacuous: verified ===
+Verified: FvSsz2Machine.ChunkCount.Witness.nonvacuous
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.chunkCount at 0x4938e0
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/ChunkCount.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.ChunkCount, 34 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Dependency constants in the statement: FvSsz2.Model.chunkCount (def, FvSsz2.Model.Tree)
+  Build: rebuilt Extracted, FvSsz2Machine.ChunkCount
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (EthLib.Base.Bytes, EthLib.Cryptography.Hash.Keccak, Extracted, FvSsz2.Model.Basic, FvSsz2.Model.Hash, FvSsz2.Model.Tree, FvSsz2Machine.ChunkCount, Janus, Janus.Amd64, Janus.Amd64.Bridge, … and 324 more; 334 modules; 331 reused from the replay cache)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: WITNESS, not a correctness claim: a concrete instance showing its hypotheses and precondition are satisfiable together, for the main theorem FvSsz2Machine.ChunkCount.correctness (it uses a concrete runtime implementation; the main theorem must be verified separately)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: this is a witness (it is not a correctness claim)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/chunkCount/verified/FvSsz2Machine.ChunkCount.Witness.nonvacuous.json
+  Statement:
+    FvSsz2Machine.ChunkCount.Witness.nonvacuous : ∃ ret s n p, Janus.Amd64.GoABI.RetAddr Extracted.program ret ∧ Janus.Amd64.GoABI.CallSetup0 Extracted.entry [n, p] s ∧ p ≠ 0 ∧ Janus.Amd64.GoABI.StackWritable s 8 8 ∧ Janus.Amd64.GoABI.Returns (Extracted.program.withExit ret) (s.setRet ret) fun s' => Janus.Amd64.GoABI.ABIReturn (s.setRet ret) s' ∧ FvSsz2.Model.chunkCount { toBitVec := n } { toBitVec := p } = Option.some { toBitVec := s'.regs 0 }
+  Dependency definitions used by the statement (pinned source; part of its meaning):
+    FvSsz2.Model.chunkCount : UInt64 → UInt64 → Option UInt64 := fun (n perChunk : UInt64) => if perChunk = (0 : UInt64) then Option.none else if n % perChunk ≠ (0 : UInt64) then Option.some (n / perChunk + (1 : UInt64)) else Option.some (n / perChunk)
+  Notes (standard Lean meaning that may read unexpectedly; not errors):
+    - in FvSsz2.Model.chunkCount: division by zero is total at UInt64 (`a / 0 = 0`, `a % 0 = a`): `n % perChunk`
+    - in FvSsz2.Model.chunkCount: division by zero is total at UInt64 (`a / 0 = 0`, `a % 0 = a`): `n / perChunk`
+=== FvSsz2Machine.ChunkCount.panics: verified ===
+Verified: FvSsz2Machine.ChunkCount.panics
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.chunkCount at 0x4938e0
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/ChunkCount.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.ChunkCount, 34 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Build: rebuilt Extracted, FvSsz2Machine.ChunkCount
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Quot.sound, propext
+  Kernel replay: leanchecker passed (EthLib.Base.Bytes, EthLib.Cryptography.Hash.Keccak, Extracted, FvSsz2.Model.Basic, FvSsz2.Model.Hash, FvSsz2.Model.Tree, FvSsz2Machine.ChunkCount, Janus, Janus.Amd64, Janus.Amd64.Bridge, … and 324 more; 334 modules; 331 reused from the replay cache)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: main theorem (the runtime implementation is a variable of the statement, constrained only by the runtime contracts)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: shown by FvSsz2Machine.ChunkCount.Witness.panics (kernel-checked witness: a concrete state and runtime satisfying the whole precondition, contract hypotheses included)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/chunkCount/verified/FvSsz2Machine.ChunkCount.panics.json
+  Statement:
+    FvSsz2Machine.ChunkCount.panics (n : BitVec 64) (ret : Nat) (hret : Janus.Amd64.GoABI.RetAddr Extracted.program ret) (s : Janus.Amd64.State) (hs : Janus.Amd64.GoABI.CallSetup (Extracted.program.withExit ret) Extracted.entry [n, 0] s) (hpre : Janus.Amd64.GoABI.StackWritable s 16 8) : Janus.Amd64.GoABI.Panics (Extracted.program.withExit ret) s
+=== FvSsz2Machine.ChunkCount.Witness.panics: verified ===
+Verified: FvSsz2Machine.ChunkCount.Witness.panics
+  Module: fvssz2harness (go1.26.10)
+  Entry: github.com/ethereum/go-ethereum/ssz2.chunkCount at 0x4938e0
+  Binary: build/harness-amd64 (SHA-256 abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45)
+  Proof: machine/FvSsz2Machine/ChunkCount.lean
+  Consumer: machine (lakefile.toml, module FvSsz2Machine.ChunkCount, 34 source file(s), janus git https://github.com/Giulio2002/Janus @ b5db64328e92cf4a5d5b87c32a9c66844b0d892b)
+  Dependency: fvssz2 path /root/geth/ssz2-lean/ssz2/fv/lean
+  Dependency: ethlibspec path /root/geth/ssz2-lean/ssz2/fv/ethlibspec
+  Build: rebuilt Extracted, FvSsz2Machine.ChunkCount
+  Framework: embedded (SHA-256 ef586c35718b2835bbb8332125626b03d7fb72cf5d3da7d8361e4822db7e0413, 331 files, leanprover/lean4:v4.34.1)
+  Sandbox: unshare (no network, read-only filesystem, private build dir)
+  Axioms: Classical.choice, Quot.sound, propext
+  Kernel replay: leanchecker passed (EthLib.Base.Bytes, EthLib.Cryptography.Hash.Keccak, Extracted, FvSsz2.Model.Basic, FvSsz2.Model.Hash, FvSsz2.Model.Tree, FvSsz2Machine.ChunkCount, Janus, Janus.Amd64, Janus.Amd64.Bridge, … and 324 more; 334 modules; 331 reused from the replay cache)
+  Lean: Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+  Role: WITNESS, not a correctness claim: a concrete instance showing its hypotheses and precondition are satisfiable together, for the main theorem FvSsz2Machine.ChunkCount.panics (it uses a concrete runtime implementation; the main theorem must be verified separately)
+  Runtime contracts assumed: none (the statement applies no runtime-contract hypothesis)
+  Non-vacuity: this is a witness (it is not a correctness claim)
+  Olean provenance: checked (the consumer/dependency modules were compiled by janus from the hashed source)
+  Report: machine/verified/chunkCount/verified/FvSsz2Machine.ChunkCount.Witness.panics.json
+  Statement:
+    FvSsz2Machine.ChunkCount.Witness.panics : ∃ ret s n, Janus.Amd64.GoABI.RetAddr Extracted.program ret ∧ Janus.Amd64.GoABI.CallSetup (Extracted.program.withExit ret) Extracted.entry [n, 0] s ∧ Janus.Amd64.GoABI.StackWritable s 16 8 ∧ Janus.Amd64.GoABI.Panics (Extracted.program.withExit ret) s

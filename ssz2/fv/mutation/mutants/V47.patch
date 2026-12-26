@@ -1,0 +1,15 @@
+Id: V47
+Go: value.go:370
+Fault: `NewUnion` keeps selector 0 as a type option besides `None`.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -356,7 +356,7 @@
+     let u ← newUnionLoop options.toNat 0 UnionType.zero
+     -- if hasNone { u.options[0] &^= 1; u.none = true }
+     if hasNone then
+-      some { options := u.options.set 0 (u.options[0] &&& ~~~(1 : UInt64)), hasNone := true }
++      some { options := u.options, hasNone := true }
+     else some u
+ 
+ /-- The loop of `NewCompatibleUnion` (value.go:386-391):

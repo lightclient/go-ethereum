@@ -1,0 +1,15 @@
+Id: T27
+Go: tree.go:208
+Fault: `chunkCount` counts a chunk too many if the last one is full.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -152,7 +152,7 @@
+ def chunkCount (n perChunk : UInt64) : Option UInt64 :=
+   if perChunk = 0 then none
+   else if n % perChunk ≠ 0 then some (n / perChunk + 1)
+-  else some (n / perChunk)
++  else some (n / perChunk + 1)
+ 
+ /-- tree.go:212 `func treeDepth(chunks uint64) int`. -/
+ def treeDepth (chunks : UInt64) : Nat :=

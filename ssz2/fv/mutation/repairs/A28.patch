@@ -1,0 +1,21 @@
+--- a/lean/FvSsz2/Proofs/Avx2/Batch.lean
++++ b/lean/FvSsz2/Proofs/Avx2/Batch.lean
+@@ -25,7 +25,7 @@
+     (h : ∀ i ∈ is, 2 * (d + i) + 1 < nodes.size) :
+     (is.mapM fun i => do
+       let l ← nodes[2 * (d + i)]?
+-      let r ← nodes[2 * (d + i) + 1]?
++      let r ← some (nodes[2 * (d + i) + 1]?.getD Root.zero)
+       pure (l, r)) = some (is.map fun i => children nodes (d + i)) := by
+   induction is with
+   | nil => rfl
+@@ -33,7 +33,8 @@
+     have hi := h i (by simp)
+     rw [List.mapM_cons, ih (fun k hk => h k (List.mem_cons_of_mem i hk))]
+     simp only [get_node nodes (2 * (d + i)) (by omega), get_node nodes _ hi,
+-      Option.bind_eq_bind, Option.bind_some, Option.pure_def, List.map_cons, children]
++      Option.bind_eq_bind, Option.bind_some, Option.getD_some, Option.pure_def, List.map_cons,
++      children]
+ 
+ /-- The ten message lanes and the two padding lanes supplied by the load loop. -/
+ private def input (l r : Root) : Lanes :=

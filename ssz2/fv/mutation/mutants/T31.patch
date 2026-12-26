@@ -1,0 +1,14 @@
+Id: T31
+Go: tree.go:225
+Fault: `mixIn` writes the number to the end of the chunk.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -163,6 +163,6 @@
+   if n = 0 ∧ root = zeroRoots[0] then zeroRoots[1]
+   else
+     -- var chunk Root; binary.LittleEndian.PutUint64(chunk[:], n); hash(&root, &root, &chunk)
+-    hash root (Root.zero.copyAt 0 (le64Bytes n))
++    hash root (Root.zero.copyAt 32 (le64Bytes n))
+ 
+ end FvSsz2.Model

@@ -1,0 +1,16 @@
+Id: V72
+Go: list.go:126
+Fault: `Value` leaves out a last chunk that is not full.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -480,8 +480,7 @@
+         -- if s.used == 0 { root = s.tree.root(depth) }
+         -- else { t := s.tree; t.add(&s.chunk, 0); root = t.root(depth) }
+         let root ←
+-          if s.used = 0 then s.tree.root rootEnv depth
+-          else (s.tree.add rootEnv s.chunk 0).bind fun t => t.root rootEnv depth
++          s.tree.root rootEnv depth
+         -- if !s.vector { root = mixIn(root, s.count) }
+         let root := if ¬ s.vector then mixIn root s.count else root
+         some (composite root)

@@ -1,0 +1,15 @@
+Id: R24
+Go: tree.go:133
+Fault: `next` takes a whole chunk out of a part that has fewer than 40 bytes, so that Go reads past its end or panics.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -59,7 +59,7 @@
+       if whole.length < r.offset then none
+       else
+         let part := whole.drop r.offset
+-        if n = 0 ∧ chunkSize ≤ part.length then
++        if n = 0 then
+           -- `part[:chunkSize]` panics for fewer bytes, or returns what is behind the part.
+           if part.length < chunkSize then none
+           else some ({ r with offset := r.offset + chunkSize }, Root.ofList (part.take chunkSize))

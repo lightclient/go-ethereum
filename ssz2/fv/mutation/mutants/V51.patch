@@ -1,0 +1,21 @@
+Id: V51
+Go: value.go:403
+Fault: `Union.Value` checks the selector before the error of the value.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -384,11 +384,10 @@
+ 
+ /-- value.go:402 `func (u Union) Value(selector uint64, v Value) Value`. -/
+ def UnionType.Value (u : UnionType) (selector : UInt64) (v : Model.Value) : Model.Value :=
+-  match v.Err with
++  if ¬ u.has selector then fail .selector
++  else match v.Err with
+   | some err => fail err
+-  | none =>
+-    if ¬ u.has selector then fail .selector
+-    else composite (mixIn v.root selector)
++  | none => composite (mixIn v.root selector)
+ 
+ /-- value.go:414 `func (u Union) None() Value`. -/
+ def UnionType.None (u : UnionType) : Model.Value :=

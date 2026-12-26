@@ -1,0 +1,15 @@
+Id: T15
+Go: tree.go:98
+Fault: The trimming in `binaryRoot` compares every subtree with a zeroed chunk.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -86,7 +86,7 @@
+     if count = 0 then some (top, count)
+     else do
+       let node ← getInt stack top
+-      let zero ← env.zeroRoots[trailingZeros64 count]?
++      let zero ← env.zeroRoots[0]?
+       if node = zero then trimLoop env stack fuel (top - 1) (count &&& (count - 1))
+       else some (top, count)
+ 

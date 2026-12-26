@@ -1,0 +1,15 @@
+Id: V77
+Go: signing.go:38
+Fault: `SigningHash` puts the domain before the root.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -503,7 +503,7 @@
+   | (_, some err) => some (Root.zero, some err)
+   | (root, none) =>
+     -- preimage[0] = signingPrefix; copy(preimage[1:], root[:]); copy(preimage[1+len(root):], domain[:])
+-    (shake256 (signingPrefix :: (root.toList ++ domain.toList))).map fun hash => (hash, none)
++    (shake256 (signingPrefix :: (domain.toList ++ root.toList))).map fun hash => (hash, none)
+ 
+ /-- signing.go:45 `func SigHash(v Value, domainType DomainType) (Root, error)`. -/
+ def SigHash (v : Value) (domainType : DomainType) : Option (Root × Option Err) :=

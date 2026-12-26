@@ -1,0 +1,14 @@
+Id: V79
+Go: signing.go:47
+Fault: `SigHash` puts the domain type at the end of the domain.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -508,6 +508,6 @@
+ /-- signing.go:45 `func SigHash(v Value, domainType DomainType) (Root, error)`. -/
+ def SigHash (v : Value) (domainType : DomainType) : Option (Root × Option Err) :=
+   -- var domain Domain; copy(domain[:], domainType[:])
+-  SigningHash v (Root.zero.copyAt 0 domainType.toList)
++  SigningHash v (Root.zero.copyAt 36 domainType.toList)
+ 
+ end FvSsz2.Model

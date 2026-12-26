@@ -1,0 +1,14 @@
+Id: B26
+Go: value.go:113
+Fault: `FromRoot` returns a value without a kind, which counts as no value.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -167,6 +167,6 @@
+ 
+ /-- value.go:112 `func FromRoot(root Root) Value`. -/
+ def FromRoot (root : Root) : Value :=
+-  composite root
++  { root := root, kind := 0, err := none }
+ 
+ end FvSsz2.Model

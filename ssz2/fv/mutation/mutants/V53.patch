@@ -1,0 +1,15 @@
+Id: V53
+Go: value.go:407
+Fault: `Union.Value` gives `ErrIllegalType` for the zero `Union`.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -387,7 +387,7 @@
+   match v.Err with
+   | some err => fail err
+   | none =>
+-    if ¬ u.has selector then fail .selector
++    if ¬ u.has selector then fail (if u = UnionType.zero then .illegalType else .selector)
+     else composite (mixIn v.root selector)
+ 
+ /-- value.go:414 `func (u Union) None() Value`. -/

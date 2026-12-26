@@ -1,0 +1,11 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -94,7 +94,7 @@
+ 	case v.err != nil:
+ 		return v.err
+ 	}
+-	return ErrNoValue
++	return ErrIllegalType
+ }
+ 
+ // firstError returns the first error of the values that a composite one is made of.

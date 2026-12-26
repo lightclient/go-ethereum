@@ -1,0 +1,17 @@
+Id: A25
+Go: hash_amd64.s:64
+Fault: `LANE` rotates to the right.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -65,8 +65,8 @@
+ def x4Lane (a : Lanes4) (i : Fin 25) (d : Ymm) (n : UInt64) : Ymm :=
+   -- VPXOR (32*i)(in), D, B; VPSLLQ $n, B, TMP; VPSRLQ $(64-n), B, B; VPOR TMP, B, B
+   let b := vpxor d a[i]
+-  let tmp := vpsllq n b
+-  let b := vpsrlq (64 - n) b
++  let tmp := vpsllq (64 - n) b
++  let b := vpsrlq n b
+   vpor b tmp
+ 
+ /-- `CHI(out, i, Ba, Bb, Bc, E)` (hash_amd64.s:68): "sets E and out[i] to Ba ^ (^Bb & Bc)". -/

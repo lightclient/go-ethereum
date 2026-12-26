@@ -1,0 +1,16 @@
+Id: V84
+Go: list.go:87
+Fault: `Append` does not check the kind of an element.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -436,8 +436,7 @@
+   match elem.Err with
+   | some err => some (s, some err)
+   | none =>
+-    if elem.kind ≠ s.kind then some (s, some .elementType)
+-    else if s.count = s.max ∧ s.vector then some (s, some .length)
++    if s.count = s.max ∧ s.vector then some (s, some .length)
+     else if s.count = s.max then some (s, some .limit)
+     else
+       -- s.count++

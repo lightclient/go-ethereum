@@ -1,0 +1,15 @@
+Id: T12
+Go: tree.go:58
+Fault: `add` drops a node for the slot right after the stack instead of panicking.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -57,7 +57,7 @@
+ /-- tree.go:57 `func (t *tree[S]) add(node *Root, depth int)`: the new value of `*t`. -/
+ def Tree.add (env : Env α) (t : Tree α) (node : α) (depth : Nat) : Option (Tree α) :=
+   -- t.stack[t.nodes] = *node
+-  if t.stack.size ≤ t.nodes then none
++  if t.stack.size < t.nodes then none
+   else do
+     let stack := t.stack.setIfInBounds t.nodes node
+     let (nodes, stack) ← Tree.addLoop env 65 (shr t.count depth) t.nodes stack

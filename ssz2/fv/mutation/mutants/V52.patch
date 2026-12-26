@@ -1,0 +1,15 @@
+Id: V52
+Go: value.go:409
+Fault: `Union.Value` does not mix in the selector.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -388,7 +388,7 @@
+   | some err => fail err
+   | none =>
+     if ¬ u.has selector then fail .selector
+-    else composite (mixIn v.root selector)
++    else composite v.root
+ 
+ /-- value.go:414 `func (u Union) None() Value`. -/
+ def UnionType.None (u : UnionType) : Model.Value :=

@@ -1,0 +1,15 @@
+Id: B18
+Go: value.go:79
+Fault: Every failed value holds `ErrRange`, whatever went wrong.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -146,7 +146,7 @@
+ 
+ /-- value.go:78 `func fail(err error) Value`. -/
+ def fail (err : Err) : Value :=
+-  { root := Root.zero, kind := 0, err := some err }
++  { root := Root.zero, kind := 0, err := some .range }
+ 
+ /-- value.go:90 `func (v Value) Err() error`. -/
+ def Value.Err (v : Value) : Option Model.Err :=

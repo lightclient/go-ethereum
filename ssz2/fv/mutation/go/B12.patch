@@ -1,0 +1,13 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -39,8 +39,8 @@
+ 
+ // The kinds of values. All that are not a boolean or an integer are composite.
+ const (
+-	KindBool Kind = iota + 1
+-	KindUint8
++	KindBool  Kind = 2
++	KindUint8 Kind = iota + 1
+ 	KindUint16
+ 	KindUint32
+ 	KindUint64

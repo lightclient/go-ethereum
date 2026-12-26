@@ -1,0 +1,36 @@
+name = "fvssz2"
+defaultTargets = ["FvSsz2"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "ethlibspec"
+path = "../ethlibspec"
+
+[[lean_lib]]
+name = "FvSsz2"
+
+[[lean_lib]]
+name = "tests"
+roots = ["tests.Conformance.Json", "tests.Conformance.Model", "tests.Conformance.Replay"]
+
+[[lean_exe]]
+name = "corpus"
+root = "tests.Corpus"
+
+[[lean_exe]]
+name = "shake"
+root = "tests.Shake"
+
+[[lean_exe]]
+name = "difftest"
+root = "tests.Difftest"
+
+[[lean_exe]]
+name = "trace"
+root = "tests.Trace"
+
+[[lean_exe]]
+name = "speceval"
+root = "tests.SpecEval"

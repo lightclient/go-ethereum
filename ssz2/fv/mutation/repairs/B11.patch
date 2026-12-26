@@ -1,0 +1,12 @@
+--- a/lean/FvSsz2/Proofs/Reader/Chunks.lean
++++ b/lean/FvSsz2/Proofs/Reader/Chunks.lean
+@@ -52,7 +52,8 @@
+   · simp only [Nat.not_lt.mp h, h, true_and, ↓reduceIte]
+     split
+     · rfl
+-    · rw [List.getElem?_eq_none (Nat.not_lt.mp h), List.getElem?_eq_none (by omega)]
++    · rw [List.getElem?_eq_none (by omega)]
++      rfl
+ 
+ /-- The bytes of the root that is made of a byte string: its first 40, padded with zeroed ones. -/
+ theorem ofList_toList (b : List UInt8) :

@@ -1,0 +1,15 @@
+Id: B19
+Go: value.go:79
+Fault: A failed value holds a root that is not zero.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -146,7 +146,7 @@
+ 
+ /-- value.go:78 `func fail(err error) Value`. -/
+ def fail (err : Err) : Value :=
+-  { root := Root.zero, kind := 0, err := some err }
++  { root := Vector.replicate 40 1, kind := 0, err := some err }
+ 
+ /-- value.go:90 `func (v Value) Err() error`. -/
+ def Value.Err (v : Value) : Option Model.Err :=

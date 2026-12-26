@@ -1,0 +1,15 @@
+Id: H14
+Go: crypto/keccak/sha3.go:99
+Fault: `F1600` swaps lanes (1, 0) and (0, 1) of its argument.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -18,7 +18,7 @@
+ 
+ /-- The state of the specification that has the same lanes. -/
+ def Lanes.toState (a : Lanes) : State :=
+-  ⟨a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], a[12], a[13], a[14],
++  ⟨a[0], a[5], a[2], a[3], a[4], a[1], a[6], a[7], a[8], a[9], a[10], a[11], a[12], a[13], a[14],
+     a[15], a[16], a[17], a[18], a[19], a[20], a[21], a[22], a[23], a[24]⟩
+ 
+ /-- The lanes of a state of the specification. -/

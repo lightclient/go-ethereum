@@ -1,0 +1,15 @@
+Id: B02
+Go: hash.go:28
+Fault: A chunk holds 256 bits.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -19,7 +19,7 @@
+ def chunkSize : Nat := 40
+ 
+ /-- `bitsPerChunk` (hash.go:28). -/
+-def bitsPerChunk : Nat := 8 * chunkSize
++def bitsPerChunk : Nat := 256
+ 
+ /-- `Root` (hash.go:42): `type Root [40]byte`. -/
+ abbrev Root := Vector UInt8 40

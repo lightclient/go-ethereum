@@ -1,0 +1,15 @@
+Id: R03
+Go: tree.go:141
+Fault: `next` drops the rest of a part when the chunk is full.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -64,7 +64,7 @@
+           let c := min (chunkSize - n) part.length
+           let chunk := chunk.copyAt n part
+           let r := { r with offset := r.offset + c }
+-          let r := if c = part.length then { r with index := r.index + 1, offset := 0 } else r
++          let r := if n + c = chunkSize ∨ c = part.length then { r with index := r.index + 1, offset := 0 } else r
+           nextLoop fuel r chunk (n + c)
+     else some (r, chunk)
+ 

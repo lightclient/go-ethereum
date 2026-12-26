@@ -1,0 +1,16 @@
+Id: V24
+Go: value.go:212
+Fault: `Bitvector` does not check for a length of zero.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -142,8 +142,7 @@
+ 
+ /-- value.go:211 `func Bitvector(length uint64, bits []byte) Value`. -/
+ def Bitvector (hp : HashPairs) (length : UInt64) (bits : List UInt8) : Option Value :=
+-  if length = 0 then some (fail .illegalType)
+-  else do
++  do
+     match ← checkBits length bits with
+     | some err => some (fail err)
+     | none =>

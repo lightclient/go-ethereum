@@ -1,0 +1,15 @@
+Id: V08
+Go: value.go:162
+Fault: `Uint256` writes the most significant word first.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -45,7 +45,7 @@
+     match x with
+     | none => Root.zero
+     | some x =>
+-      Root.zero.copyAt 0 (le64Bytes x[0] ++ le64Bytes x[1] ++ le64Bytes x[2] ++ le64Bytes x[3])
++      Root.zero.copyAt 0 (le64Bytes x[3] ++ le64Bytes x[2] ++ le64Bytes x[1] ++ le64Bytes x[0])
+   { root := root, kind := kindUint256, err := none }
+ 
+ /-- value.go:148 `func Uint128(x *uint256.Int) Value`. -/

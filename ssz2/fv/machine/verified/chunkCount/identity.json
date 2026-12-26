@@ -1,0 +1,38 @@
+{
+  "schema": 2,
+  "extractorVersion": "0.2.0",
+  "binary": "../../../build/harness-amd64",
+  "binarySha256": "abcd88bad9ecbb035a3f93f35d06f5f43e1331636387933263cd6ed1cc8a2b45",
+  "goVersion": "go1.26.10",
+  "mainModule": "fvssz2harness",
+  "goos": "linux",
+  "goarch": "amd64",
+  "goamd64": "v1",
+  "symbolSource": "symtab",
+  "symbol": "github.com/ethereum/go-ethereum/ssz2.chunkCount",
+  "address": "0x4938e0",
+  "size": 32,
+  "maxFunctions": 64,
+  "functions": [
+    {
+      "name": "github.com/ethereum/go-ethereum/ssz2.chunkCount",
+      "address": "0x4938e0",
+      "size": 32,
+      "words": 0,
+      "bytes": 32
+    }
+  ],
+  "stubs": [
+    {
+      "name": "runtime.panicdivide",
+      "address": "0x442c60",
+      "kind": "panic"
+    }
+  ],
+  "unresolvedBranches": [],
+  "data": [],
+  "dataReferences": [],
+  "skippedData": [],
+  "extracted": "Extracted.lean",
+  "extractedSha256": "68ea139069806c4543fcf1e7fd9a9d12ddd32e3dcb77d5a303cb6bd6cfe4b326"
+}

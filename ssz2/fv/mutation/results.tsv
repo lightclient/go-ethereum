@@ -1,0 +1,237 @@
+id	build	first module	failing modules	false claims	witness	claims	tests	lines that differ
+B01	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Reader.Numbers FvSsz2.Proofs.Sequences.Append FvSsz2.Proofs.Composites.ActiveFields FvSsz2.Proofs.Reader.Next	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, NewProgressiveContainerLegal, Build, BuildSound, KindSizes, BuildRoot, BuildRootSound	-	false	notice	-
+B02	noticed	FvSsz2.Proofs.Reader.Numbers	FvSsz2.Proofs.Reader.Numbers FvSsz2.Proofs.Composites.ActiveFields	Bitvector, Bitlist, ProgressiveBitlist, NewProgressiveContainerLegal	-	false	notice	-
+B03	noticed	FvSsz2.Proofs.Trees.Bits	FvSsz2.Proofs.Trees.Bits FvSsz2.Proofs.Sequences.Basics	Basics, Build, BuildRoot	-	false	notice	-
+B04	survived				differs	hold	notice	rprog 2, shl 2812, tadd 3494
+B05	noticed	FvSsz2.Proofs.Trees.Bits	FvSsz2.Proofs.Trees.Bits		differs	hold	notice	tz 150
+B06	noticed	FvSsz2.Proofs.Hash.Count	FvSsz2.Proofs.Hash.Count	TreeDepth, ListOf	-	false	notice	-
+B07	noticed	FvSsz2.Proofs.Hash.Lane	FvSsz2.Proofs.Hash.Lane	Hash, Shake256, ZeroRoots, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, SigningHash, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+B08	noticed	FvSsz2.Proofs.Hash.Lane	FvSsz2.Proofs.Hash.Lane FvSsz2.Proofs.Sequences.Bytes	Hash, Shake256, ZeroRoots, MixIn, Basics, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, SigningHash, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+B09	noticed	FvSsz2.Proofs.Hash.Sponge	FvSsz2.Proofs.Hash.Sponge FvSsz2.Proofs.Reader.Chunks	Hash, Shake256, ZeroRoots, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, SigningHash, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+B10	noticed	FvSsz2.Proofs.Sequences.Bytes	FvSsz2.Proofs.Sequences.Bytes FvSsz2.Proofs.Composites.Signing FvSsz2.Proofs.Reader.Chunks FvSsz2.Proofs.Hash.MixIn	MixIn, Basics, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+B11	noticed	FvSsz2.Proofs.Reader.Chunks	FvSsz2.Proofs.Reader.Chunks		differs	hold	notice	difftest 6, next 742, sappend 4930
+B12	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface	Kinds, KindSizes	differs	false	notice	-
+B13	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface	Kinds, KindSizes	differs	false	notice	-
+B14	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Basics	Basics, ListOf, VectorOf, ProgressiveListOf, Build, BuildSound, KindSizes, BuildRoot, BuildRootSound	-	false	notice	-
+B15	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Elements	KindSizes, ZeroSequences	differs	false	notice	-
+B16	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Build.Good	Build, FromRootOf, BuildRoot	-	false	notice	-
+B17	survived				differs	hold	notice	bitlist 3676, bitvector 3852, bytelist 4460, bytevector 3790, container 864, difftest 217, fromroot 100, longlist 80, longprog 80, longvector 80, pbitlist 4236, pbytelist 4824, pcval 1012, seqlist 2796, seqprog 2796, seqvector 1590, svalue 6876, unone 3074, uval 1558
+B18	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Build.Good	ValueMethods	differs	false	notice	-
+B19	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface	ValueMethods	differs	false	notice	-
+B20	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface	ValueMethods	differs	false	notice	-
+B21	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface	ValueMethods	differs	false	notice	-
+B22	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Build.Good	ValueMethods	differs	false	notice	-
+B23	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Composites.Signing	SigningHash, SigHash, ValueMethods, BuildRootSound	-	false	notice	-
+B24	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Build.Good	FirstError	differs	false	notice	-
+B25	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Build.Good	BuildSound, FirstError, BuildRootSound	-	false	notice	-
+B26	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface	FromRootOf	differs	false	notice	-
+B27	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface	ValueMethods	differs	false	pass	
+B28	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Composites.Containers FvSsz2.Proofs.Build.Good	ContainerOf, FirstError	-	false	notice	-
+B29	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Build.Good	FirstError	differs	false	notice	-
+B30	noticed	FvSsz2.Proofs.Hash.Lane	FvSsz2.Proofs.Hash.Lane	Hash, Shake256, ZeroRoots, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, SigningHash, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+B31	noticed	FvSsz2.Proofs.Hash.OneBlock	FvSsz2.Proofs.Hash.OneBlock	Hash, ZeroRoots, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+B32	noticed	FvSsz2.Proofs.Hash.Sponge	FvSsz2.Proofs.Hash.Sponge	Hash, Shake256, ZeroRoots, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, SigningHash, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H01	noticed	FvSsz2.Proofs.Hash.Sponge	FvSsz2.Proofs.Hash.Sponge	Shake256, SigningHash, SigHash	-	false	notice	-
+H02	noticed	FvSsz2.Proofs.Hash.Sponge	FvSsz2.Proofs.Hash.Sponge FvSsz2.Proofs.Avx2.Batch	Hash, Shake256, ZeroRoots, HashPairsAvx2, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, SigningHash, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H03	noticed	FvSsz2.Proofs.Hash.Sponge	FvSsz2.Proofs.Hash.Sponge FvSsz2.Proofs.Avx2.Batch	Hash, Shake256, ZeroRoots, HashPairsAvx2, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, SigningHash, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H04	noticed	FvSsz2.Proofs.Hash.OneBlock	FvSsz2.Proofs.Hash.OneBlock FvSsz2.Proofs.Avx2.Batch	Hash, HashPairsAvx2, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H05	noticed	FvSsz2.Proofs.Hash.OneBlock	FvSsz2.Proofs.Hash.OneBlock FvSsz2.Proofs.Avx2.Batch	Hash, ZeroRoots, HashPairsAvx2, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H06	noticed	FvSsz2.Proofs.Hash.OneBlock	FvSsz2.Proofs.Hash.OneBlock FvSsz2.Proofs.Avx2.Batch	Hash, ZeroRoots, HashPairsAvx2, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H07	noticed	FvSsz2.Proofs.Hash.OneBlock	FvSsz2.Proofs.Hash.OneBlock FvSsz2.Proofs.Avx2.Batch	Hash, ZeroRoots, HashPairsAvx2, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H08	noticed	FvSsz2.Proofs.Hash.OneBlock	FvSsz2.Proofs.Hash.OneBlock	Shake256	-	false	notice	-
+H09	noticed	FvSsz2.Proofs.Hash.OneBlock	FvSsz2.Proofs.Hash.OneBlock	Shake256	-	false	notice	-
+H10	noticed	FvSsz2.Proofs.Hash.OneBlock	FvSsz2.Proofs.Hash.OneBlock		-	hold	pass	
+H11	noticed	FvSsz2.Proofs.Hash.ZeroRoots	FvSsz2.Proofs.Hash.ZeroRoots	ZeroRoots, EnvLawful, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H12	noticed	FvSsz2.Proofs.Hash.ZeroRoots	FvSsz2.Proofs.Hash.ZeroRoots FvSsz2.Proofs.Reader.Block	EnvLawful, ByteVector, ByteList, ProgressiveByteList, Bitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H13	noticed	FvSsz2.Proofs.Hash.Pairs	FvSsz2.Proofs.Hash.Pairs FvSsz2.Proofs.Avx2.Pairs	HashPairsGeneric, HashPairsAvx2, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H14	noticed	FvSsz2.Proofs.Hash.Sponge	FvSsz2.Proofs.Hash.Sponge FvSsz2.Proofs.Avx2.Rows	Hash, Shake256, ZeroRoots, HashPairsAvx2, KeccakF1600x4, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, SigningHash, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H15	noticed	FvSsz2.Proofs.Hash.Sponge	FvSsz2.Proofs.Hash.Sponge FvSsz2.Proofs.Avx2.Rows	Hash, Shake256, ZeroRoots, HashPairsAvx2, KeccakF1600x4, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, SigningHash, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H16	noticed	FvSsz2.Proofs.Hash.Sponge	FvSsz2.Proofs.Hash.Sponge FvSsz2.Proofs.Avx2.Permutation	Hash, Shake256, ZeroRoots, HashPairsAvx2, KeccakF1600x4, MixIn, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, UnionOf, CompatibleUnionOf, SigningHash, SigHash, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+H17	noticed	FvSsz2.Proofs.Hash.Pairs	FvSsz2.Proofs.Hash.Pairs		differs	hold	notice	difftest 5
+T01	noticed	FvSsz2.Proofs.Trees.Progressive	FvSsz2.Proofs.Trees.Progressive	ProgressiveTree, ProgressiveListOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T02	survived				differs	hold	notice	svalue 124, tbroot 754, troot 910
+T03	noticed	FvSsz2.Proofs.Trees.Add	FvSsz2.Proofs.Trees.Add	BinaryTree	-	false	notice	-
+T04	survived				differs	hold	notice	sappend 24, svalue 34, tadd 2652
+T05	noticed	FvSsz2.Proofs.Trees.Add	FvSsz2.Proofs.Trees.Add	BinaryTree, ProgressiveTree, ByteVector, ByteList, Bitvector, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T06	noticed	FvSsz2.Proofs.Trees.Add	FvSsz2.Proofs.Trees.Add	BinaryTree, ProgressiveTree, ByteVector, ByteList, Bitvector, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T07	noticed	FvSsz2.Proofs.Trees.Add	FvSsz2.Proofs.Trees.Add	BinaryTree, ProgressiveTree, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ListOf, VectorOf, ProgressiveListOf, SequenceErrors, ContainerOf, ContainerErrors, ProgressiveContainerOf, ProgressiveContainerErrors, Build, BuildRoot	-	false	notice	-
+T08	noticed	FvSsz2.Proofs.Trees.Add	FvSsz2.Proofs.Trees.Add	BinaryTree, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist	-	false	notice	-
+T09	noticed	FvSsz2.Proofs.Trees.Add	FvSsz2.Proofs.Trees.Add	ProgressiveTree, ProgressiveListOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T10	noticed	FvSsz2.Proofs.Trees.Add	FvSsz2.Proofs.Trees.Add		differs	hold	notice	tadd 162
+T11	noticed	FvSsz2.Proofs.Trees.Add	FvSsz2.Proofs.Trees.Add	ProgressiveTree	differs	false	notice	sappend 6, tadd 160
+T12	noticed	FvSsz2.Proofs.Trees.Frontier	FvSsz2.Proofs.Trees.Frontier		differs	hold	notice	sappend 2, tadd 700
+T13	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root	BinaryTree, ProgressiveTree, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T14	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root		differs	hold	notice	rbin 92, svalue 94, tbroot 2076, troot 1620
+T15	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root	BinaryTree, ProgressiveTree	-	false	notice	-
+T16	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root	BinaryTree	-	false	notice	-
+T17	survived				differs	hold	pass	
+T18	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root	BinaryTree, ProgressiveTree, ByteVector, ListOf, VectorOf, ContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T19	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root	BinaryTree, ProgressiveTree, ByteVector, ListOf, VectorOf, ContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T20	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root	BinaryTree, ProgressiveTree, ByteVector, ByteList, ProgressiveByteList, Bitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T21	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root	BinaryTree, ProgressiveTree, ByteVector, ByteList, ProgressiveByteList, Bitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T22	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root	BinaryTree, ProgressiveTree, ByteVector, ByteList, ProgressiveByteList, Bitlist, ListOf, VectorOf, ProgressiveListOf, ContainerOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T23	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root	BinaryTree, ProgressiveTree, ByteVector, ByteList, ListOf, ProgressiveListOf	-	false	notice	-
+T24	noticed	FvSsz2.Proofs.Trees.Progressive	FvSsz2.Proofs.Trees.Progressive	ProgressiveTree, ProgressiveListOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T25	noticed	FvSsz2.Proofs.Trees.Progressive	FvSsz2.Proofs.Trees.Progressive	ProgressiveTree, ProgressiveListOf, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T26	noticed	FvSsz2.Proofs.Hash.Count	FvSsz2.Proofs.Hash.Count	ChunkCount, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T27	noticed	FvSsz2.Proofs.Hash.Count	FvSsz2.Proofs.Hash.Count	ChunkCount, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, ListOf, VectorOf	-	false	notice	-
+T28	noticed	FvSsz2.Proofs.Hash.Count	FvSsz2.Proofs.Hash.Count	ChunkCount	-	false	notice	-
+T29	noticed	FvSsz2.Proofs.Hash.Count	FvSsz2.Proofs.Hash.Count	TreeDepth, ByteVector, ByteList, Bitvector, Bitlist, ListOf, VectorOf, ContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T30	noticed	FvSsz2.Proofs.Hash.Count	FvSsz2.Proofs.Hash.Count	TreeDepth, ByteList, Bitlist, ListOf	-	false	notice	-
+T31	noticed	FvSsz2.Proofs.Hash.MixIn	FvSsz2.Proofs.Hash.MixIn	MixIn, ByteList, ProgressiveByteList, Bitlist, ProgressiveBitlist, ListOf, ProgressiveListOf, UnionOf, CompatibleUnionOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T32	noticed	FvSsz2.Proofs.Hash.MixIn	FvSsz2.Proofs.Hash.MixIn	MixIn, ByteList, ProgressiveByteList, Bitlist, ProgressiveBitlist, ListOf, ProgressiveListOf, UnionOf, CompatibleUnionOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T33	noticed	FvSsz2.Proofs.Hash.MixIn	FvSsz2.Proofs.Hash.MixIn	MixIn, ByteList, Bitlist, ListOf, UnionOf	-	false	notice	-
+T34	noticed	FvSsz2.Proofs.Trees.Root	FvSsz2.Proofs.Trees.Root	BinaryTree, ListOf	-	false	notice	-
+T35	noticed	FvSsz2.Proofs.Hash.Count	FvSsz2.Proofs.Hash.Count	TreeDepth, ByteVector, ByteList, Bitvector, Bitlist, ListOf, VectorOf, ContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+T36	noticed	FvSsz2.Proofs.Trees.Stack	FvSsz2.Proofs.Trees.Stack		differs	hold	notice	svalue 24, tbroot 800, troot 992
+T37	survived				differs	hold	notice	rbin 170, svalue 48, tbroot 800, troot 952
+T38	survived				differs	hold	notice	rbin 142, svalue 2, tbroot 676, troot 360
+T39	survived				differs	hold	notice	troot 22
+R01	noticed	FvSsz2.Proofs.Reader.Next	FvSsz2.Proofs.Reader.Next	ByteList, ProgressiveByteList	-	false	notice	-
+R02	noticed	FvSsz2.Proofs.Reader.Next	FvSsz2.Proofs.Reader.Next	ByteList, ProgressiveByteList	-	false	notice	-
+R03	noticed	FvSsz2.Proofs.Reader.Next	FvSsz2.Proofs.Reader.Next	ByteList, ProgressiveByteList	-	false	notice	-
+R04	survived				differs	hold	notice	block 208, difftest 2, next 138, rbin 148, rprog 244
+R05	noticed	FvSsz2.Proofs.Reader.Next	FvSsz2.Proofs.Reader.Next	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, Build, BuildRoot	-	false	notice	-
+R06	noticed	FvSsz2.Proofs.Reader.Block	FvSsz2.Proofs.Reader.Block	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+R07	noticed	FvSsz2.Proofs.Reader.Block	FvSsz2.Proofs.Reader.Block	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+R08	noticed	FvSsz2.Proofs.Reader.Block	FvSsz2.Proofs.Reader.Block	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+R09	noticed	FvSsz2.Proofs.Reader.Block	FvSsz2.Proofs.Reader.Block	ByteVector, ByteList, ProgressiveByteList, Bitvector	-	false	notice	-
+R10	noticed	FvSsz2.Proofs.Reader.Block	FvSsz2.Proofs.Reader.Block	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+R11	noticed	FvSsz2.Proofs.Reader.Binary	FvSsz2.Proofs.Reader.Binary	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist	-	false	notice	-
+R12	noticed	FvSsz2.Proofs.Reader.Binary	FvSsz2.Proofs.Reader.Binary	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist	-	false	notice	-
+R13	noticed	FvSsz2.Proofs.Reader.Binary	FvSsz2.Proofs.Reader.Binary	ByteList, Bitlist	-	false	notice	-
+R14	noticed	FvSsz2.Proofs.Reader.Binary	FvSsz2.Proofs.Reader.Binary	ByteVector, ByteList, Bitvector	-	false	notice	-
+R15	noticed	FvSsz2.Proofs.Reader.Progressive	FvSsz2.Proofs.Reader.Progressive	ProgressiveByteList, ProgressiveBitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+R16	noticed	FvSsz2.Proofs.Reader.Progressive	FvSsz2.Proofs.Reader.Progressive	ProgressiveByteList, ProgressiveBitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+R17	noticed	FvSsz2.Proofs.Reader.Progressive	FvSsz2.Proofs.Reader.Progressive	ProgressiveByteList	-	false	pass	
+R18	noticed	FvSsz2.Proofs.Reader.Next	FvSsz2.Proofs.Reader.Next	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+R19	noticed	FvSsz2.Proofs.Hash.Pairs	FvSsz2.Proofs.Hash.Pairs	HashPairsGeneric, ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+R20	survived				differs	hold	notice	block 44, difftest 3
+R21	noticed	FvSsz2.Proofs.Reader.Block	FvSsz2.Proofs.Reader.Block		differs	hold	notice	block 42
+R22	noticed	FvSsz2.Proofs.Reader.Binary	FvSsz2.Proofs.Reader.Binary		differs	hold	notice	rbin 6
+R23	noticed	FvSsz2.Proofs.Reader.Next	FvSsz2.Proofs.Reader.Next	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, Build, BuildRoot	differs	false	notice	-
+R24	noticed	FvSsz2.Proofs.Reader.Next	FvSsz2.Proofs.Reader.Next	ByteVector, ByteList, ProgressiveByteList, Bitvector, Bitlist, ProgressiveBitlist, Build, BuildRoot	-	false	notice	-
+V01	noticed	FvSsz2.Proofs.Sequences.Basics	FvSsz2.Proofs.Sequences.Basics	Basics, BuildSound, BuildRootSound	-	false	notice	-
+V02	noticed	FvSsz2.Proofs.Sequences.Basics	FvSsz2.Proofs.Sequences.Basics	Basics	-	false	notice	-
+V03	noticed	FvSsz2.Proofs.Sequences.Basics	FvSsz2.Proofs.Sequences.Basics	Basics, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V04	noticed	FvSsz2.Proofs.Sequences.Basics	FvSsz2.Proofs.Sequences.Basics	Basics, Build	-	false	notice	-
+V05	noticed	FvSsz2.Proofs.Sequences.Basics	FvSsz2.Proofs.Sequences.Basics	Basics, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V06	noticed	FvSsz2.Proofs.Sequences.Basics	FvSsz2.Proofs.Sequences.Basics	Basics, Build	-	false	notice	-
+V07	noticed	FvSsz2.Proofs.Sequences.Basics	FvSsz2.Proofs.Sequences.Basics	Basics, Build, BuildRoot	-	false	notice	-
+V08	noticed	FvSsz2.Proofs.Sequences.Basics	FvSsz2.Proofs.Sequences.Basics	Basics, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V09	noticed	FvSsz2.Proofs.Sequences.Basics	FvSsz2.Proofs.Sequences.Basics	Basics	-	false	notice	-
+V10	noticed	FvSsz2.Proofs.Sequences.Basics	FvSsz2.Proofs.Sequences.Basics	Basics, Build, BuildRoot	-	false	notice	-
+V11	noticed	FvSsz2.Proofs.Reader.Numbers	FvSsz2.Proofs.Reader.Numbers	ByteList	-	false	notice	difftest 24, trace does not compile
+V12	noticed	FvSsz2.Proofs.Reader.Numbers	FvSsz2.Proofs.Reader.Numbers	ProgressiveByteList	differs	false	no program	trace does not compile
+V13	noticed	FvSsz2.Proofs.Reader.Numbers	FvSsz2.Proofs.Reader.Numbers		differs	hold	notice	difftest 4, trace does not compile
+V14	noticed	FvSsz2.Proofs.Reader.Bits	FvSsz2.Proofs.Reader.Bits	Bitvector, Bitlist, ProgressiveBitlist	-	false	notice	-
+V15	noticed	FvSsz2.Proofs.Reader.Bits	FvSsz2.Proofs.Reader.Bits	Bitvector, Bitlist, ProgressiveBitlist	-	false	notice	-
+V16	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	ByteVector	-	false	notice	-
+V17	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	ByteVector	-	false	notice	-
+V18	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	ByteVector	-	false	notice	-
+V19	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	ByteVector, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V20	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	ByteList, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V21	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	ByteList, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V22	noticed	FvSsz2.Proofs.Sequences.Lists	FvSsz2.Proofs.Sequences.Lists FvSsz2.Proofs.Reader.Values	ProgressiveByteList	differs	false	notice	difftest 18, longprog 80, seqprog 3000
+V23	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	ProgressiveByteList, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V24	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	Bitvector	-	false	notice	-
+V25	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	Bitlist	-	false	notice	-
+V26	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	Bitlist	-	false	notice	-
+V27	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	Bitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V28	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	ProgressiveBitlist, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V29	noticed	FvSsz2.Proofs.Composites.Containers	FvSsz2.Proofs.Composites.Containers	ContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V30	noticed	FvSsz2.Proofs.Composites.Containers	FvSsz2.Proofs.Composites.Containers	ContainerErrors	-	false	notice	-
+V31	noticed	FvSsz2.Proofs.Composites.Containers	FvSsz2.Proofs.Composites.Containers	ContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V32	noticed	FvSsz2.Proofs.Composites.Containers	FvSsz2.Proofs.Composites.Containers	ContainerErrors	-	false	notice	-
+V33	noticed	FvSsz2.Proofs.Composites.ActiveFields	FvSsz2.Proofs.Composites.ActiveFields	NewProgressiveContainerLegal, ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V34	noticed	FvSsz2.Proofs.Composites.ActiveFields	FvSsz2.Proofs.Composites.ActiveFields	NewProgressiveContainerPanics	-	false	notice	-
+V35	noticed	FvSsz2.Proofs.Composites.ActiveFields	FvSsz2.Proofs.Composites.ActiveFields	NewProgressiveContainerLegal	-	false	notice	-
+V36	noticed	FvSsz2.Proofs.Composites.ActiveFields	FvSsz2.Proofs.Composites.ActiveFields	NewProgressiveContainerPanics	-	false	notice	-
+V37	noticed	FvSsz2.Proofs.Composites.Progressive	FvSsz2.Proofs.Composites.Progressive	ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V38	survived				differs	hold	notice	pcval 142
+V39	noticed	FvSsz2.Proofs.Composites.Progressive	FvSsz2.Proofs.Composites.Progressive	ProgressiveContainerErrors	-	false	notice	-
+V40	noticed	FvSsz2.Proofs.Composites.Progressive	FvSsz2.Proofs.Composites.Progressive	ProgressiveContainerOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V41	noticed	FvSsz2.Proofs.Composites.Progressive	FvSsz2.Proofs.Composites.Progressive	ProgressiveContainerOf	-	false	notice	-
+V42	noticed	FvSsz2.Proofs.Composites.Selectors	FvSsz2.Proofs.Composites.Selectors	NewUnion, NewCompatibleUnion	-	false	notice	difftest 3, trace does not compile
+V43	no model				-	-	-	
+V44	noticed	FvSsz2.Proofs.Composites.Selectors	FvSsz2.Proofs.Composites.Selectors	NewUnion, NewCompatibleUnion, UnionOf, CompatibleUnionOf	-	false	notice	-
+V45	noticed	FvSsz2.Proofs.Composites.Selectors	FvSsz2.Proofs.Composites.Selectors	NewUnion	-	false	notice	-
+V46	noticed	FvSsz2.Proofs.Composites.Selectors	FvSsz2.Proofs.Composites.Selectors	NewUnion	-	false	notice	-
+V47	noticed	FvSsz2.Proofs.Composites.Selectors	FvSsz2.Proofs.Composites.Selectors	NewUnion, UnionOf	-	false	notice	-
+V48	noticed	FvSsz2.Proofs.Composites.Selectors	FvSsz2.Proofs.Composites.Selectors	NewCompatibleUnion	-	false	notice	-
+V49	noticed	FvSsz2.Proofs.Composites.Selectors	FvSsz2.Proofs.Composites.Selectors	NewCompatibleUnion	-	false	notice	-
+V50	noticed	FvSsz2.Proofs.Composites.Selectors	FvSsz2.Proofs.Composites.Selectors	NewCompatibleUnion	-	false	notice	-
+V51	noticed	FvSsz2.Proofs.Composites.Unions	FvSsz2.Proofs.Composites.Unions	UnionErrors	-	false	notice	-
+V52	noticed	FvSsz2.Proofs.Composites.Unions	FvSsz2.Proofs.Composites.Unions	UnionOf, CompatibleUnionOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V53	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Composites.Unions	ZeroUnion	differs	false	notice	-
+V54	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Composites.Unions	UnionOf, CompatibleUnionOf, BuildSound, ZeroUnion, BuildRootSound	-	false	notice	-
+V55	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Lists	VectorOf, Build, BuildSound, SequenceNew, BuildRoot, BuildRootSound	-	false	notice	-
+V56	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Lists	SequenceNew	differs	false	notice	-
+V57	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Lists	SequenceNew	differs	false	notice	-
+V58	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Lists	SequenceNew	differs	false	notice	-
+V59	noticed	FvSsz2.Proofs.Sequences.Lists	FvSsz2.Proofs.Sequences.Lists	ProgressiveListOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V60	noticed	FvSsz2.Proofs.Sequences.Append	FvSsz2.Proofs.Sequences.Append	SequenceErrors	-	false	notice	-
+V61	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Append	SequenceErrors	-	false	notice	-
+V62	noticed	FvSsz2.Proofs.Sequences.Append	FvSsz2.Proofs.Sequences.Append	VectorOf, SequenceErrors	-	false	notice	-
+V63	noticed	FvSsz2.Proofs.Sequences.Append	FvSsz2.Proofs.Sequences.Append	ListOf, VectorOf, ProgressiveListOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V64	noticed	FvSsz2.Proofs.Sequences.Append	FvSsz2.Proofs.Sequences.Append	ListOf, VectorOf, ProgressiveListOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V65	noticed	FvSsz2.Proofs.Sequences.Append	FvSsz2.Proofs.Sequences.Append	ListOf, VectorOf, ProgressiveListOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V66	survived				differs	hold	notice	sappend 60
+V67	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Append	SequenceErrors	-	false	notice	-
+V68	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Value	SequenceErrors, ZeroSequences	-	false	notice	-
+V69	noticed	FvSsz2.Proofs.Sequences.Value	FvSsz2.Proofs.Sequences.Value	VectorOf, SequenceErrors	-	false	notice	-
+V70	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Value	VectorOf, SequenceErrors, ZeroSequences	-	false	notice	-
+V71	noticed	FvSsz2.Proofs.Sequences.Value	FvSsz2.Proofs.Sequences.Value	VectorOf, SequenceErrors, BuildSound, BuildRootSound	-	false	notice	-
+V72	noticed	FvSsz2.Proofs.Sequences.Value	FvSsz2.Proofs.Sequences.Value	ListOf, VectorOf, ProgressiveListOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V73	noticed	FvSsz2.Proofs.Sequences.Value	FvSsz2.Proofs.Sequences.Value	ListOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V74	noticed	FvSsz2.Proofs.Sequences.Value	FvSsz2.Proofs.Sequences.Value	VectorOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V75	noticed	FvSsz2.Proofs.Sequences.Value	FvSsz2.Proofs.Sequences.Value	ListOf, ProgressiveListOf, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	-
+V76	noticed	FvSsz2.Proofs.Composites.Signing	FvSsz2.Proofs.Composites.Signing	SigningHash, SigHash	-	false	notice	-
+V77	noticed	FvSsz2.Proofs.Composites.Signing	FvSsz2.Proofs.Composites.Signing	SigningHash, SigHash	-	false	notice	-
+V78	noticed	FvSsz2.Proofs.Composites.Signing	FvSsz2.Proofs.Composites.Signing	SigningHash, SigHash	-	false	notice	-
+V79	noticed	FvSsz2.Proofs.Composites.Signing	FvSsz2.Proofs.Composites.Signing	SigHash	-	false	notice	-
+V80	survived				differs	hold	pass	
+V81	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Lists	SequenceNew	differs	false	notice	-
+V82	noticed	FvSsz2.Proofs.Reader.Numbers	FvSsz2.Proofs.Reader.Numbers	ByteList, ProgressiveByteList, Build, BuildSound, BuildRoot, BuildRootSound	-	false	notice	difftest 93, trace does not compile
+V83	noticed	FvSsz2.Proofs.Composites.Selectors	FvSsz2.Proofs.Composites.Selectors	NewUnion, UnionOf	-	false	notice	-
+V84	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Sequences.Append	SequenceErrors	-	false	notice	-
+V85	noticed	FvSsz2.Proofs.Sequences.Append	FvSsz2.Proofs.Sequences.Append	ListOf, SequenceErrors, BuildSound, BuildRootSound	-	false	notice	-
+V86	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface FvSsz2.Proofs.Composites.Unions	UnionOf, CompatibleUnionOf, ZeroUnion	-	false	notice	-
+V87	noticed	FvSsz2.Proofs.Composites.Progressive	FvSsz2.Proofs.Composites.Progressive	ProgressiveContainerOf, ProgressiveContainerErrors	-	false	notice	-
+V88	noticed	FvSsz2.Proofs.Reader.Values	FvSsz2.Proofs.Reader.Values	Bitlist, BuildSound, BuildRootSound	-	false	notice	-
+V89	noticed	FvSsz2.Proofs.Reader.Numbers	FvSsz2.Proofs.Reader.Numbers	ByteList, BuildSound, BuildRootSound	-	false	notice	difftest 19, trace does not compile
+V90	noticed	FvSsz2.Proofs.Composites.ActiveFields	FvSsz2.Proofs.Composites.ActiveFields		differs	hold	pass	
+V91	noticed	FvSsz2.Proofs.Composites.Progressive	FvSsz2.Proofs.Composites.Progressive		differs	hold	notice	pcval 4
+A01	noticed	FvSsz2.Proofs.Avx2.Rows	FvSsz2.Proofs.Avx2.Rows	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A02	noticed	FvSsz2.Proofs.Avx2.Permutation	FvSsz2.Proofs.Avx2.Permutation	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A03	noticed	FvSsz2.Proofs.Avx2.Round	FvSsz2.Proofs.Avx2.Round	KeccakF1600x4	-	false	notice	-
+A04	noticed	FvSsz2.Proofs.Avx2.Round	FvSsz2.Proofs.Avx2.Round	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A05	noticed	FvSsz2.Proofs.Avx2.Rows	FvSsz2.Proofs.Avx2.Rows	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A06	noticed	FvSsz2.Proofs.Avx2.Rows	FvSsz2.Proofs.Avx2.Rows	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A07	noticed	FvSsz2.Proofs.Avx2.Round	FvSsz2.Proofs.Avx2.Round	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A08	noticed	FvSsz2.Proofs.Avx2.Round	FvSsz2.Proofs.Avx2.Round	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A09	noticed	FvSsz2.Proofs.Avx2.Round	FvSsz2.Proofs.Avx2.Round	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A10	noticed	FvSsz2.Proofs.Avx2.Permutation	FvSsz2.Proofs.Avx2.Permutation	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A11	noticed	FvSsz2.Proofs.Avx2.Batch	FvSsz2.Proofs.Avx2.Batch	HashPairsAvx2, ByteVector	-	false	notice	-
+A12	noticed	FvSsz2.Proofs.Avx2.Batch	FvSsz2.Proofs.Avx2.Batch	HashPairsAvx2, ByteVector	-	false	notice	-
+A13	survived				differs	hold	pass	
+A14	noticed	FvSsz2.Proofs.Avx2.Pairs	FvSsz2.Proofs.Avx2.Pairs		differs	hold	pass	
+A15	noticed	FvSsz2.Proofs.Avx2.Pairs	FvSsz2.Proofs.Avx2.Pairs	HashPairsAvx2, ByteVector	-	false	notice	-
+A16	noticed	FvSsz2.Proofs.Avx2.Pairs	FvSsz2.Proofs.Avx2.Pairs	HashPairsAvx2, ByteVector	-	false	notice	-
+A17	noticed	FvSsz2.Proofs.Avx2.Pairs	FvSsz2.Proofs.Avx2.Pairs	HashPairsAvx2, ByteVector	-	false	notice	-
+A18	noticed	FvSsz2.Proofs.Avx2.Pairs	FvSsz2.Proofs.Avx2.Pairs	HashPairsAvx2	-	false	notice	-
+A19	noticed	FvSsz2.Proofs.Avx2.Rows	FvSsz2.Proofs.Avx2.Rows	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A20	noticed	FvSsz2.Proofs.Avx2.Round	FvSsz2.Proofs.Avx2.Round	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A21	noticed	FvSsz2.Proofs.Avx2.Rows	FvSsz2.Proofs.Avx2.Rows	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A22	noticed	FvSsz2.Proofs.Avx2.Round	FvSsz2.Proofs.Avx2.Round	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A23	noticed	FvSsz2.Proofs.Avx2.Round	FvSsz2.Proofs.Avx2.Round	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A24	noticed	FvSsz2.Proofs.Avx2.Round	FvSsz2.Proofs.Avx2.Round	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A25	noticed	FvSsz2.Proofs.Avx2.Round	FvSsz2.Proofs.Avx2.Round	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A26	noticed	FvSsz2.Proofs.Avx2.Permutation	FvSsz2.Proofs.Avx2.Permutation	HashPairsAvx2, KeccakF1600x4, ByteVector	-	false	notice	-
+A27	noticed	FvSsz2.Proofs.Avx2.Pairs	FvSsz2.Proofs.Avx2.Pairs		differs	hold	pass	
+A28	noticed	FvSsz2.Proofs.Avx2.Batch	FvSsz2.Proofs.Avx2.Batch		differs	hold	notice	difftest 1
+C01	noticed	FvSsz2.Proofs.Hash.MixIn	FvSsz2.Proofs.Hash.MixIn		-	hold	pass	
+C02	survived				-	hold	pass	
+C03	noticed	FvSsz2.Proofs.Surface	FvSsz2.Proofs.Surface		-	hold	pass	
+C04	noticed	FvSsz2.Proofs.Composites.ActiveFields	FvSsz2.Proofs.Composites.ActiveFields		-	hold	pass	
+C05	noticed	FvSsz2.Proofs.Composites.Selectors	FvSsz2.Proofs.Composites.Selectors		-	hold	pass	

@@ -1,0 +1,11 @@
+--- a/lean/FvSsz2/Proofs/Reader/Block.lean
++++ b/lean/FvSsz2/Proofs/Reader/Block.lean
+@@ -63,7 +63,7 @@
+         (Reader.levelLoop hp todo (level + 1) ((n + 1) / 2)) := by
+   rw [Reader.levelLoop, paired]
+   by_cases hodd : n % 2 = 1
+-  · simp only [hodd, ↓reduceIte, zeroRoots_getElem? lawful hlevel, Option.bind_eq_bind,
++  · simp only [hodd, ↓reduceIte, zeroRoots_getElem? lawful hlevel, Option.getD_some, Option.bind_eq_bind,
+       Option.bind_some, hsize, Array.size_setIfInBounds]
+     rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+   · simp only [hodd, ↓reduceIte, Option.bind_eq_bind, Option.bind_some, hsize]

@@ -1,0 +1,15 @@
+Id: A01
+Go: hash_amd64.s:70
+Fault: The operands of `VPANDN` are swapped.
+
+--- a/lean/FvSsz2/Model/Avx2.lean
++++ b/lean/FvSsz2/Model/Avx2.lean
+@@ -25,7 +25,7 @@
+ def vpor (a b : Ymm) : Ymm := Vector.zipWith (· ||| ·) a b
+ 
+ /-- `VPANDN c, b, dst`: `^b & c`. -/
+-def vpandn (b c : Ymm) : Ymm := Vector.zipWith (fun b c => ~~~b &&& c) b c
++def vpandn (b c : Ymm) : Ymm := Vector.zipWith (fun b c => b &&& ~~~c) b c
+ 
+ /-- `VPADDQ b, a, dst`. -/
+ def vpaddq (a b : Ymm) : Ymm := Vector.zipWith (· + ·) a b

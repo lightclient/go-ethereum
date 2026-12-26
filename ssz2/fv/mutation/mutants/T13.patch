@@ -1,0 +1,15 @@
+Id: T13
+Go: tree.go:98
+Fault: The trimming in `binaryRoot` drops one subtree too many.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -88,7 +88,7 @@
+       let node ← getInt stack top
+       let zero ← env.zeroRoots[trailingZeros64 count]?
+       if node = zero then trimLoop env stack fuel (top - 1) (count &&& (count - 1))
+-      else some (top, count)
++      else some (top - 1, count &&& (count - 1))
+ 
+ /-- The second loop of `binaryRoot` (tree.go:108-116), with `steps = depth - level` iterations left:
+ 

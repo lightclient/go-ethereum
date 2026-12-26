@@ -1,0 +1,15 @@
+Id: B25
+Go: value.go:102
+Fault: `firstError` looks at the first value only.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -163,7 +163,7 @@
+   | [] => none
+   | v :: vs => match v.Err with
+     | some err => some err
+-    | none => firstError vs
++    | none => none
+ 
+ /-- value.go:112 `func FromRoot(root Root) Value`. -/
+ def FromRoot (root : Root) : Value :=

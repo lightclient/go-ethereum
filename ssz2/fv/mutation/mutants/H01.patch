@@ -1,0 +1,15 @@
+Id: H01
+Go: hash.go:32
+Fault: The block size is that of SHAKE128.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -32,7 +32,7 @@
+   Lanes.ofState (keccakF a.toState)
+ 
+ /-- `blockSize` (hash.go:32): the rate of SHAKE256 in bytes. -/
+-def blockSize : Nat := 136
++def blockSize : Nat := 168
+ 
+ /-- `padFirst` (hash.go:36). -/
+ def padFirst : UInt8 := 0x1f

@@ -1,0 +1,15 @@
+Id: V27
+Go: value.go:235
+Fault: `Bitlist` mixes in the limit instead of the length.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -167,7 +167,7 @@
+       let chunks ← chunkCount length bitsPerChunk.toUInt64
+       let limitChunks ← chunkCount limit bitsPerChunk.toUInt64
+       let (_, root) ← r.binaryRoot hp chunks (treeDepth limitChunks)
+-      some (composite (mixIn root length))
++      some (composite (mixIn root limit))
+ 
+ /-- value.go:239 `func ProgressiveBitlist(length uint64, bits []byte) Value`. -/
+ def ProgressiveBitlist (hp : HashPairs) (length : UInt64) (bits : List UInt8) : Option Value := do

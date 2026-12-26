@@ -1,0 +1,23 @@
+Id: R20
+Go: tree.go:190
+Fault: `blockRoot` stops reading at the 64th chunk instead of panicking.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -80,10 +80,12 @@
+ -/
+ def Reader.readLoop : Nat → Nat → Reader → Array Root → Option (Reader × Array Root)
+   | 0, _, r, nodes => some (r, nodes)
+-  | todo + 1, i, r, nodes => do
+-    let chunk ← nodes[i]?
+-    let (r, chunk) ← r.next chunk
+-    readLoop todo (i + 1) r (nodes.setIfInBounds i chunk)
++  | todo + 1, i, r, nodes =>
++    match nodes[i]? with
++    | none => some (r, nodes)
++    | some chunk => do
++      let (r, chunk) ← r.next chunk
++      readLoop todo (i + 1) r (nodes.setIfInBounds i chunk)
+ 
+ /-- The second loop of `blockRoot` (tree.go:192-199), from `level` on, with `todo` iterations left:
+ 

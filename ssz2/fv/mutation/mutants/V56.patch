@@ -1,0 +1,15 @@
+Id: V56
+Go: tree.go:34
+Fault: `NewVector` has a stack of 63 slots.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -418,7 +418,7 @@
+ /-- list.go:26 `func NewVector(elem Kind, length uint64) Vector`. -/
+ def NewVector (elem : Kind) (length : UInt64) : Sequence :=
+   { kind := elem, vector := true, max := length, count := 0, err := none, chunk := Root.zero,
+-    used := 0, tree := Tree.new Root.zero 64 }
++    used := 0, tree := Tree.new Root.zero 63 }
+ 
+ /-- list.go:35 `func NewList(elem Kind, limit uint64) List`. -/
+ def NewList (elem : Kind) (limit : UInt64) : Sequence :=

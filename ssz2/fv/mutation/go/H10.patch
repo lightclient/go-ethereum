@@ -1,0 +1,11 @@
+--- a/ssz2/hash.go
++++ b/ssz2/hash.go
+@@ -85,7 +85,7 @@
+ 	)
+ 	block[copy(block[:], data)] = padFirst
+ 	block[blockSize-1] |= padLast
+-	for i := range blockSize / 8 {
++	for i := range blockSize/8 + 1 {
+ 		a[i] = binary.LittleEndian.Uint64(block[8*i:])
+ 	}
+ 	keccak.F1600(&a)

@@ -1,0 +1,21 @@
+Id: V90
+Go: value.go:309
+Fault: `NewProgressiveContainer` counts a 1 past the end of the chunk without setting a bit, instead of panicking.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -238,12 +238,12 @@
+     let entry ← activeFields[i]?
+     if entry = 0x30 then newProgressiveContainerLoop activeFields todo (i + 1) c
+     else if entry = 0x31 then do
+-      let byte ← c.active[i / 8]?
++      let byte ← some (c.active[i / 8]?.getD 0)
+       if h : i / 8 < 40 then
+         let active := c.active.set (i / 8) (byte ||| (1 : UInt8) <<< (i % 8).toUInt8)
+         newProgressiveContainerLoop activeFields todo (i + 1)
+           { c with active := active, fields := c.fields + 1 }
+-      else none
++      else newProgressiveContainerLoop activeFields todo (i + 1) { c with fields := c.fields + 1 }
+     else none
+ 
+ /-- value.go:300 `func NewProgressiveContainer(activeFields string) ProgressiveContainer`. -/

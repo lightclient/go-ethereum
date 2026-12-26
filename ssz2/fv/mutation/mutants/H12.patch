@@ -1,0 +1,15 @@
+Id: H12
+Go: hash.go:46
+Fault: The trees use a table `zeroRoots` that holds only zeroed chunks.
+
+--- a/lean/FvSsz2/Model/Hash.lean
++++ b/lean/FvSsz2/Model/Hash.lean
+@@ -107,7 +107,7 @@
+ 
+ /-- The nodes of package `ssz2`. -/
+ def rootEnv : Env Root :=
+-  { hash := hash, zero := Root.zero, zeroRoots := zeroRoots }
++  { hash := hash, zero := Root.zero, zeroRoots := Vector.replicate 65 Root.zero }
+ 
+ /-- hash_generic.go:23 `func hashPairs(dst, src []Root)`, for the only call of the package,
+ `hashPairs(nodes[:n], nodes[:2*n])` (tree.go:198), where `dst` is the start of `src`: the new

@@ -1,0 +1,15 @@
+Id: T25
+Go: tree.go:84
+Fault: `root` leaves out the zeroed chunk that ends the spine.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -144,7 +144,7 @@
+     -- var node Root
+     -- if t.count > 0 { last := t.binaryRoot(t.depth); hash(&node, &last, &node) }
+     let node ←
+-      if t.count > 0 then (t.binaryRoot env t.depth).map fun last => env.hash last env.zero
++      if t.count > 0 then t.binaryRoot env t.depth
+       else some env.zero
+     Tree.rootLoop env t.stack (t.depth / 2) node
+ 

@@ -1,0 +1,15 @@
+Id: B27
+Go: value.go:30
+Fault: The model of the zero `Value` is a composite value.
+
+--- a/lean/FvSsz2/Model/Basic.lean
++++ b/lean/FvSsz2/Model/Basic.lean
+@@ -138,7 +138,7 @@
+   deriving DecidableEq, Repr
+ 
+ /-- The zero `Value{}`. -/
+-def Value.zero : Value := ⟨Root.zero, 0, none⟩
++def Value.zero : Value := ⟨Root.zero, kindComposite, none⟩
+ 
+ /-- value.go:74 `func composite(root Root) Value`. -/
+ def composite (root : Root) : Value :=

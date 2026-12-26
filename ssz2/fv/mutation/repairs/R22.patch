@@ -1,0 +1,11 @@
+--- a/lean/FvSsz2/Proofs/Reader/Binary.lean
++++ b/lean/FvSsz2/Proofs/Reader/Binary.lean
+@@ -119,7 +119,7 @@
+   by_cases hzero : n = 0
+   · subst hzero
+     refine ⟨r, ?_, by simpa using h⟩
+-    rw [Reader.binaryRoot, ite_eq_left rfl, zeroRoots_getElem? lawful hdepth, Option.map_some,
++    rw [Reader.binaryRoot, ite_eq_left rfl, zeroRoots_getElem? lawful hdepth, Option.getD_some,
+       ← subtreeRoot_const_zero]
+     rfl
+   have hpos := toNat_pos hzero

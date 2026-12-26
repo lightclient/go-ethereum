@@ -1,0 +1,45 @@
+Id: V42
+Go: value.go:347
+Fault: The largest selector is 255. The array of options grows with it.
+
+--- a/lean/FvSsz2/Model/Value.lean
++++ b/lean/FvSsz2/Model/Value.lean
+@@ -300,24 +300,24 @@
+ /-! ## Unions (value.go:347-420) -/
+ 
+ /-- `maxSelector` (value.go:347). -/
+-def maxSelector : Nat := 127
++def maxSelector : Nat := 255
+ 
+ /-- `Union` (value.go:351). It is `UnionType` here, because Lean has a class `Union`. -/
+ structure UnionType where
+   /-- the bit of every selector that has a type -/
+-  options : Vector UInt64 2
++  options : Vector UInt64 4
+   /-- selector 0 stands for None (the field `none` of the Go struct) -/
+   hasNone : Bool
+   deriving DecidableEq, Repr
+ 
+ /-- The zero `Union{}`. -/
+-def UnionType.zero : UnionType := ⟨Vector.replicate 2 0, false⟩
++def UnionType.zero : UnionType := ⟨Vector.replicate 4 0, false⟩
+ 
+ /-- The index `selector/64` of `Union.has` is in range of `options [2]uint64`, given the check
+ `selector <= maxSelector` before it. -/
+ theorem UnionType.has_index {selector : UInt64} (le : selector ≤ maxSelector.toUInt64) :
+-    (selector / 64).toNat < 2 := by
+-  have : selector.toNat ≤ 127 := UInt64.le_iff_toNat_le.mp le
++    (selector / 64).toNat < 4 := by
++  have : selector.toNat ≤ 255 := UInt64.le_iff_toNat_le.mp le
+   rw [UInt64.toNat_div, show (64 : UInt64).toNat = 64 from rfl]
+   omega
+ 
+@@ -332,7 +332,7 @@
+ 
+ /-- `u.options[i/64] |= 1 << (i % 64)`. The index is in range for `i < 128`. -/
+ def UnionType.setOption (u : UnionType) (i : Nat) : Option UnionType :=
+-  if h : i / 64 < 2 then
++  if h : i / 64 < 4 then
+     some { u with options := u.options.set (i / 64) (u.options[i / 64] ||| (1 : UInt64) <<< (i % 64).toUInt64) }
+   else none
+ 

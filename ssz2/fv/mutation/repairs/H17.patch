@@ -1,0 +1,11 @@
+--- a/lean/FvSsz2/Proofs/Hash/Pairs.lean
++++ b/lean/FvSsz2/Proofs/Hash/Pairs.lean
+@@ -38,7 +38,7 @@
+     refine ⟨out, ?_, hout, fun j h1 h2 => ?_, fun j hj => ?_⟩
+     · rw [Model.hashPairsGeneric.go, hsame (2 * i) (by omega), hsame (2 * i + 1) (by omega),
+         hread _ (by omega), hread _ (by omega)]
+-      simp only [Option.bind_eq_bind, Option.bind_some]
++      simp only [Option.bind_eq_bind, Option.bind_some, Option.getD_some]
+       rw [ite_eq_right (by omega), hgo]
+     · by_cases hj : j = i
+       · subst hj

@@ -1,0 +1,11 @@
+--- a/ssz2/value.go
++++ b/ssz2/value.go
+@@ -76,7 +76,7 @@
+ }
+ 
+ func fail(err error) Value {
+-	return Value{err: err}
++	return Value{root: Root{1, 1, 1, 1}, err: err}
+ }
+ 
+ // Root returns hash_tree_root(v), or the error of [Value.Err].

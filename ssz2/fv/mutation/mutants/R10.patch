@@ -1,0 +1,15 @@
+Id: R10
+Go: tree.go:192
+Fault: `blockRoot` stops one level below the root.
+
+--- a/lean/FvSsz2/Model/Reader.lean
++++ b/lean/FvSsz2/Model/Reader.lean
+@@ -116,7 +116,7 @@
+   -- var nodes [1 << blockDepth]Root
+   let nodes : Array Root := Array.replicate (2 ^ blockDepth) Root.zero
+   let (r, nodes) ← Reader.readLoop n 0 r nodes
+-  let nodes ← Reader.levelLoop hp depth 0 n nodes
++  let nodes ← Reader.levelLoop hp (depth - 1) 0 n nodes
+   -- return nodes[0]
+   let root ← nodes[0]?
+   some (r, root)

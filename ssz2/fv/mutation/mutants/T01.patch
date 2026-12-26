@@ -1,0 +1,15 @@
+Id: T01
+Go: tree.go:48
+Fault: A progressive tree starts with a tree of 4 chunks instead of 1.
+
+--- a/lean/FvSsz2/Model/Tree.lean
++++ b/lean/FvSsz2/Model/Tree.lean
+@@ -26,7 +26,7 @@
+ 
+ /-- The zero value of `tree[S]` for a stack of `size` slots, or `tree[S]{progressive: true}`. -/
+ def Tree.new (zero : α) (size : Nat) (progressive : Bool := false) : Tree α :=
+-  { progressive := progressive, depth := 0, count := 0, nodes := 0,
++  { progressive := progressive, depth := if progressive then 2 else 0, count := 0, nodes := 0,
+     stack := Array.replicate size zero }
+ 
+ /-- `stack[i]` for an `int` index: a panic below zero or past the end. -/
